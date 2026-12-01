@@ -1,115 +1,177 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT Employee Lifecycle | Ms Maysa</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusIT | Smart School Ticket Triage & Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>نظام أتمتة حسابات الموظفين</h1>
-            <div class="dev-badge">برمجة وتصميم: Ms Maysa</div>
-        </header>
-
-        <!-- قسم الإدخال للـ HR -->
-        <section class="card">
-            <h2 class="section-title">📝 نموذج إضافة موظف (HR)</h2>
-            <form id="employeeForm">
-                <div class="grid-layout">
-                    <div class="input-group">
-                        <label>Employee ID</label>
-                        <input type="text" id="employeeId" placeholder="رقم الموظف" required>
-                    </div>
-                    <div class="input-group">
-                        <label>National/Iqama ID</label>
-                        <input type="text" id="nationalId" placeholder="رقم الهوية" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Full Name Arabic</label>
-                        <input type="text" id="fullNameAr" placeholder="الاسم بالعربي" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Full English Name</label>
-                        <input type="text" id="fullNameEn" placeholder="Name in English" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Telephone Number</label>
-                        <input type="tel" id="phoneNumber" placeholder="رقم التواصل" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Department</label>
-                        <select id="department" required>
-                            <option value="">اختر القسم</option>
-                            <option value="Academic">Academic</option>
-                            <option value="Admin">Admin</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label>Section</label>
-                        <select id="section" required>
-                            <option value="">اختر المرحلة</option>
-                            <option value="KG">KG</option>
-                            <option value="ES">ES</option>
-                            <option value="MS">MS</option>
-                            <option value="HS">HS</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label>Job Position</label>
-                        <select id="jobPosition" required>
-                            <option value="">اختر مادة التدريس / الوظيفة</option>
-                            <option value="Math">Math</option>
-                            <option value="Science">Science</option>
-                            <option value="English">English</option>
-                            <option value="ICT">ICT</option>
-                            <option value="Admin Role">Admin Role</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label>Type</label>
-                        <select id="empType" required>
-                            <option value="">اختر نوع التوظيف</option>
-                            <option value="AJEER TEACHER">AJEER TEACHER</option>
-                            <option value="Sponsored Teacher">Sponsored Teacher</option>
-                            <option value="Saudi Admin">Saudi Admin</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label>Joining Year</label>
-                        <input type="number" id="joiningYear" placeholder="2026">
-                    </div>
-                    <div class="input-group full-width">
-                        <label>School Email</label>
-                        <input type="email" id="schoolEmail" placeholder="example@school.com">
-                    </div>
-                </div>
-                <button type="submit" class="btn-main">إرسال الطلب للـ IT</button>
-            </form>
-        </section>
-
-        <!-- لوحة تحكم الـ IT -->
-        <section class="card">
-            <h2 class="section-title">🖥️ لوحة إدارة الـ IT</h2>
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>الاسم</th>
-                            <th>ID</th>
-                            <th>المرحلة</th>
-                            <th>الحالة</th>
-                            <th>الإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody"></tbody>
-                </table>
-            </div>
-        </section>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">IT</div>
+        <div>
+          <h1>CampusIT <span class="badge-pro">Smart Triage</span></h1>
+          <p>School Technical Support & Automated Routing System</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="btn btn-outline" title="Switch Light / Dark Theme">
+          🌙 Dark Mode
+        </button>
+        <button id="loadDemoBtn" class="btn btn-outline" title="Reset & load sample school tickets">
+          ⚡ Reset Demo Data
+        </button>
+        <button id="exportCsvBtn" class="btn btn-secondary" title="Download report as CSV">
+          📥 Export CSV
+        </button>
+      </div>
     </div>
-    <script type="module" src="script.js"></script>
+  </header>
+
+  <main class="container main-layout">
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Tickets</span>
+        <strong class="kpi-value" id="kpiTotal">0</strong>
+        <span class="kpi-sub">All logged requests</span>
+      </div>
+      <div class="kpi-card kpi-critical">
+        <span class="kpi-label">Critical / Urgent</span>
+        <strong class="kpi-value" id="kpiCritical">0</strong>
+        <span class="kpi-sub">Active classroom impact</span>
+      </div>
+      <div class="kpi-card kpi-open">
+        <span class="kpi-label">Open & In Progress</span>
+        <strong class="kpi-value" id="kpiOpen">0</strong>
+        <span class="kpi-sub">Pending technician action</span>
+      </div>
+      <div class="kpi-card kpi-resolved">
+        <span class="kpi-label">Resolved</span>
+        <strong class="kpi-value" id="kpiResolved">0</strong>
+        <span class="kpi-sub">Completed & verified</span>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Left Column: Smart Ticket Submission -->
+      <section class="card form-card">
+        <div class="card-header">
+          <h2>Submit IT Support Request</h2>
+          <p>Smart triage detects category, priority & quick fixes as you type.</p>
+        </div>
+
+        <form id="ticketForm">
+          <div class="form-group">
+            <label for="requesterName">Staff / Teacher Name *</label>
+            <input type="text" id="requesterName" placeholder="e.g., Sarah Al-Harbi" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="department">School Section *</label>
+              <select id="department" required>
+                <option value="Middle School">Middle School</option>
+                <option value="Upper School">Upper School</option>
+                <option value="Computer & Science Labs">Computer & Science Labs</option>
+                <option value="Administration">Administration</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="roomNumber">Room / Lab # *</label>
+              <input type="text" id="roomNumber" placeholder="e.g., Room 204 / Lab B" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="issueDescription">Issue Description *</label>
+            <textarea id="issueDescription" rows="4" placeholder="Describe the technical issue (e.g., SMART Board HDMI not displaying during exam, PowerSchool login error, Wi-Fi down in Lab)..." required></textarea>
+          </div>
+
+          <!-- Live Smart Triage Preview Box -->
+          <div id="triagePreview" class="triage-box hidden">
+            <div class="triage-header">
+              <span>🤖 Smart Triage Detection</span>
+              <span id="detectedPriorityBadge" class="pill pill-medium">Medium</span>
+            </div>
+            <div class="triage-meta">
+              <strong>Detected Category:</strong> <span id="detectedCategory">General IT Support</span>
+            </div>
+            <div class="triage-tip">
+              <strong>💡 Quick Self-Check:</strong>
+              <p id="detectedTip"></p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Submit Ticket to IT Queue</button>
+        </form>
+      </section>
+
+      <!-- Right Column: IT Admin Queue & Analytics -->
+      <section class="card queue-card">
+        <div class="card-header queue-header">
+          <div>
+            <h2>IT Support Queue</h2>
+            <p>Manage, filter, and update active campus support tickets.</p>
+          </div>
+          <div class="filters">
+            <select id="filterCategory">
+              <option value="ALL">All Categories</option>
+              <option value="Classroom AV & SMART Board">Classroom AV & SMART Board</option>
+              <option value="Network & Wi-Fi">Network & Wi-Fi</option>
+              <option value="SIS & Accounts">SIS & Accounts</option>
+              <option value="Hardware & Printers">Hardware & Printers</option>
+              <option value="General IT Support">General IT Support</option>
+            </select>
+            <select id="filterStatus">
+              <option value="ALL">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Distribution Chips -->
+        <div class="analytics-strip" id="categoryBreakdown"></div>
+
+        <!-- Chart Canvas -->
+        <div class="chart-box">
+          <canvas id="categoryChart" height="105"></canvas>
+        </div>
+
+        <!-- Tickets Table -->
+        <div class="table-wrapper">
+          <table class="tickets-table">
+            <thead>
+              <tr>
+                <th>ID & Location</th>
+                <th>Issue & Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state hidden">
+            <p>No tickets match your current filter. Click <strong>"Reset Demo Data"</strong> above to restore sample records.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>CampusIT Smart Triage System • Built for International School IT Operations</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
