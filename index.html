@@ -3,175 +3,1754 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusIT | Smart School Ticket Triage & Analytics</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>CampusOps IT | International School Enterprise IT Service Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg-app: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-sidebar: #0c1829;
+      --bg-sidebar-hover: #162842;
+      --bg-sidebar-active: #1d4ed8;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-sidebar: #cbd5e1;
+      --text-sidebar-active: #ffffff;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --critical: #dc2626;
+      --critical-bg: #fef2f2;
+      --critical-border: #fecaca;
+      --high: #d97706;
+      --high-bg: #fffbeb;
+      --high-border: #fde68a;
+      --medium: #2563eb;
+      --medium-bg: #eff6ff;
+      --medium-border: #bfdbfe;
+      --low: #475569;
+      --low-bg: #f1f5f9;
+      --low-border: #e2e8f0;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --sidebar-width: 252px;
+    }
+
+    body.dark {
+      --bg-app: #070c14;
+      --bg-surface: #0f172a;
+      --bg-subtle: #162033;
+      --bg-sidebar: #060a12;
+      --bg-sidebar-hover: #111b2e;
+      --bg-sidebar-active: #2563eb;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --critical: #f87171;
+      --critical-bg: rgba(239, 68, 68, 0.14);
+      --critical-border: rgba(248, 113, 113, 0.3);
+      --high: #fbbf24;
+      --high-bg: rgba(245, 158, 11, 0.14);
+      --high-border: rgba(251, 191, 36, 0.3);
+      --medium: #60a5fa;
+      --medium-bg: rgba(59, 130, 246, 0.14);
+      --medium-border: rgba(96, 165, 250, 0.3);
+      --low: #94a3b8;
+      --low-bg: rgba(148, 163, 184, 0.14);
+      --low-border: rgba(148, 163, 184, 0.25);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-brand {
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 0.98rem; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.72rem; color: #94a3b8; }
+
+    .sidebar-nav { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .nav-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      padding: 10px 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: none;
+      color: var(--text-sidebar);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .nav-item-left { display: flex; align-items: center; gap: 10px; }
+    .nav-item:hover { background-color: var(--bg-sidebar-hover); color: #fff; }
+    .nav-item.active { background-color: var(--bg-sidebar-active); color: var(--text-sidebar-active); font-weight: 600; }
+
+    .nav-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .nav-badge.alert { background: #ef4444; }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .campus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+
+    /* Main Content Wrapper */
+    .main-wrapper { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+    /* Top Header */
+    .top-header {
+      height: 64px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      gap: 16px;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .page-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+
+    .search-box { position: relative; width: 250px; }
+    .search-box input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--bg-surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+    .btn-secondary { background-color: var(--bg-surface); color: var(--text-primary); border-color: var(--border-color); }
+    .btn-secondary:hover { background-color: var(--bg-subtle); border-color: var(--border-strong); }
+    .btn-success-soft {
+      background-color: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+    .btn-success-soft:hover { filter: brightness(0.96); }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
+
+    /* Content Area */
+    .content-area { padding: 24px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .view-section { display: none; animation: fadeIn 0.2s ease; }
+    .view-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .kpi-title { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-tag { font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+    .kpi-tag.good { background: var(--success-bg); color: var(--success); }
+    .kpi-tag.warn { background: var(--critical-bg); color: var(--critical); }
+    .kpi-tag.info { background: var(--primary-soft); color: var(--primary); }
+
+    .kpi-num { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 4px; }
+    .kpi-desc { font-size: 0.76rem; color: var(--text-secondary); }
+
+    /* Dashboard Grids */
+    .charts-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 1024px) { .charts-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .panel-title { font-size: 0.94rem; font-weight: 700; }
+    .panel-sub { font-size: 0.76rem; color: var(--text-muted); }
+    .panel-body { padding: 18px; }
+
+    .bottom-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    @media (max-width: 1080px) { .bottom-grid { grid-template-columns: 1fr; } }
+
+    /* SLA Watchlist */
+    .sla-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      background: var(--bg-subtle);
+      gap: 12px;
+    }
+
+    .sla-item:last-child { margin-bottom: 0; }
+    .sla-meta { min-width: 0; }
+    .sla-id-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .sla-id { font-size: 0.76rem; font-weight: 700; color: var(--primary); }
+    .sla-room { font-size: 0.74rem; color: var(--text-muted); }
+    .sla-issue { font-size: 0.83rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+
+    .sla-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .countdown-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--critical-bg);
+      color: var(--critical);
+      border: 1px solid var(--critical-border);
+    }
+
+    .countdown-pill.safe {
+      background: var(--high-bg);
+      color: var(--high);
+      border-color: var(--high-border);
+    }
+
+    /* Zone Pressure Bars */
+    .zone-row { margin-bottom: 14px; }
+    .zone-row:last-child { margin-bottom: 0; }
+    .zone-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+    .zone-bar-bg { height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-color); }
+    .zone-bar-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Filters & Table */
+    .toolbar-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter-select {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+
+    .table-responsive { width: 100%; overflow-x: auto; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    table.data-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    table.data-table tbody tr { cursor: pointer; transition: background 0.12s ease; }
+    table.data-table tbody tr:hover { background: var(--bg-subtle); }
+
+    .tkt-code { font-weight: 700; color: var(--primary); font-size: 0.8rem; }
+    .tkt-title { font-weight: 600; color: var(--text-primary); display: block; margin-bottom: 2px; }
+    .tkt-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .b-critical { background: var(--critical-bg); color: var(--critical); border-color: var(--critical-border); }
+    .b-high { background: var(--high-bg); color: var(--high); border-color: var(--high-border); }
+    .b-medium { background: var(--medium-bg); color: var(--medium); border-color: var(--medium-border); }
+    .b-low { background: var(--low-bg); color: var(--low); border-color: var(--low-border); }
+    .b-open { background: var(--primary-soft); color: var(--primary); }
+    .b-progress { background: var(--high-bg); color: var(--high); }
+    .b-resolved { background: var(--success-bg); color: var(--success); }
+
+    /* Teacher Portal Layout */
+    .portal-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+    @media (max-width: 980px) { .portal-grid { grid-template-columns: 1fr; } }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+    .form-field { margin-bottom: 14px; }
+    .form-field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Triage & Troubleshooting Card */
+    .triage-card {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .triage-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .triage-heading { font-size: 0.82rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .triage-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: var(--bg-surface);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+    }
+
+    /* Interactive Troubleshooting Checklist */
+    .checklist-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .checklist-progress {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .step-item:hover { border-color: var(--primary); }
+    .step-item.checked {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text-secondary);
+    }
+
+    .step-item.checked .step-text { text-decoration: line-through; opacity: 0.85; }
+    .step-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .resolved-self-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-size: 0.79rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .portal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* Slide-over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-panel {
+      width: 460px;
+      max-width: 100%;
+      background: var(--bg-surface);
+      height: 100%;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-color);
+      animation: slideInRight 0.2s ease;
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body { padding: 20px; overflow-y: auto; flex: 1; }
+    .drawer-section { margin-bottom: 18px; }
+    .drawer-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+
+    .tried-steps-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.79rem;
+    }
+
+    .tried-steps-box ul { margin-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+    .audit-list { border-left: 2px solid var(--border-color); margin-left: 6px; padding-left: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .audit-entry { font-size: 0.8rem; }
+    .audit-time { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Toast Notification */
+    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--bg-sidebar);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--primary);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .main-wrapper { margin-left: 0; }
+      .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .search-box { width: 160px; }
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-icon">IT</div>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">CO</div>
         <div>
-          <h1>CampusIT <span class="badge-pro">Smart Triage</span></h1>
-          <p>School Technical Support & Automated Routing System</p>
+          <div class="brand-title">CampusOps IT</div>
+          <div class="brand-sub">Service Desk & Triage</div>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button id="themeToggleBtn" class="btn btn-outline" title="Switch Light / Dark Theme">
-          🌙 Dark Mode
-        </button>
-        <button id="loadDemoBtn" class="btn btn-outline" title="Reset & load sample school tickets">
-          ⚡ Reset Demo Data
-        </button>
-        <button id="exportCsvBtn" class="btn btn-secondary" title="Download report as CSV">
-          📥 Export CSV
-        </button>
-      </div>
-    </div>
-  </header>
 
-  <main class="container main-layout">
-    <!-- KPI Summary Row -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <span class="kpi-label">Total Tickets</span>
-        <strong class="kpi-value" id="kpiTotal">0</strong>
-        <span class="kpi-sub">All logged requests</span>
-      </div>
-      <div class="kpi-card kpi-critical">
-        <span class="kpi-label">Critical / Urgent</span>
-        <strong class="kpi-value" id="kpiCritical">0</strong>
-        <span class="kpi-sub">Active classroom impact</span>
-      </div>
-      <div class="kpi-card kpi-open">
-        <span class="kpi-label">Open & In Progress</span>
-        <strong class="kpi-value" id="kpiOpen">0</strong>
-        <span class="kpi-sub">Pending technician action</span>
-      </div>
-      <div class="kpi-card kpi-resolved">
-        <span class="kpi-label">Resolved</span>
-        <strong class="kpi-value" id="kpiResolved">0</strong>
-        <span class="kpi-sub">Completed & verified</span>
-      </div>
-    </section>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Operations</div>
+        <button class="nav-item active" data-view="command">
+          <span class="nav-item-left">📊 Command Center</span>
+        </button>
+        <button class="nav-item" data-view="tickets">
+          <span class="nav-item-left">🎫 Ticket Queue</span>
+          <span class="nav-badge alert" id="sidebarOpenCount">0</span>
+        </button>
 
-    <div class="workspace-grid">
-      <!-- Left Column: Smart Ticket Submission -->
-      <section class="card form-card">
-        <div class="card-header">
-          <h2>Submit IT Support Request</h2>
-          <p>Smart triage detects category, priority & quick fixes as you type.</p>
+        <div class="nav-section-label">Faculty Experience</div>
+        <button class="nav-item" data-view="portal">
+          <span class="nav-item-left">🍎 Teacher Portal</span>
+        </button>
+
+        <div class="nav-section-label">System Tools</div>
+        <button class="nav-item" id="resetDemoNavBtn">
+          <span class="nav-item-left">↺ Reset Sample Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Middle & Upper School IT</div>
+        <div class="campus-pill">
+          <span class="status-dot"></span> SLA Engine Active
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+          <h1 class="page-title" id="pageTitle">Command Center</h1>
         </div>
 
-        <form id="ticketForm">
-          <div class="form-group">
-            <label for="requesterName">Staff / Teacher Name *</label>
-            <input type="text" id="requesterName" placeholder="e.g., Sarah Al-Harbi" required />
+        <div class="header-right">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearch" placeholder="Search ticket, room, teacher..." />
+          </div>
+          <button class="btn btn-secondary btn-sm" id="exportCsvBtn">⬇ CSV</button>
+          <button class="btn btn-secondary btn-sm" id="themeToggleBtn">🌙</button>
+          <button class="btn btn-primary btn-sm" id="quickNewTicketBtn">+ New Ticket</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- VIEW 1: COMMAND CENTER -->
+        <section class="view-section active" id="view-command">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Active Queue</span>
+                <span class="kpi-tag info">Live</span>
+              </div>
+              <div class="kpi-num" id="kpiActiveTickets">0</div>
+              <div class="kpi-desc"><span id="kpiCriticalCount">0</span> critical classroom escalations</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">SLA Compliance</span>
+                <span class="kpi-tag good">Target 95%</span>
+              </div>
+              <div class="kpi-num" id="kpiSlaRate">96.4%</div>
+              <div class="kpi-desc">Avg response time: <strong>11 mins</strong></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Self-Service Saved</span>
+                <span class="kpi-tag good">Checklist</span>
+              </div>
+              <div class="kpi-num" id="kpiSelfResolved">0</div>
+              <div class="kpi-desc">Resolved via initial troubleshooting steps</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Resolved Today</span>
+                <span class="kpi-tag info">Completed</span>
+              </div>
+              <div class="kpi-num" id="kpiResolvedToday">0</div>
+              <div class="kpi-desc">Verified across school wings</div>
+            </div>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="department">School Section *</label>
-              <select id="department" required>
-                <option value="Middle School">Middle School</option>
-                <option value="Upper School">Upper School</option>
-                <option value="Computer & Science Labs">Computer & Science Labs</option>
-                <option value="Administration">Administration</option>
+          <div class="charts-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Tickets by Technical Domain</div>
+                  <div class="panel-sub">Automated classification breakdown</div>
+                </div>
+              </div>
+              <div class="panel-body">
+                <canvas id="domainChart" height="145"></canvas>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Workload by School Section</div>
+                  <div class="panel-sub">Active requests distribution</div>
+                </div>
+              </div>
+              <div class="panel-body">
+                <canvas id="sectionChart" height="145"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Priority SLA Countdown Watchlist</div>
+                  <div class="panel-sub">Urgent & high-impact tickets requiring immediate attention</div>
+                </div>
+              </div>
+              <div class="panel-body" id="slaWatchlist"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Campus Zone Pressure</div>
+                  <div class="panel-sub">Ticket concentration by building area</div>
+                </div>
+              </div>
+              <div class="panel-body" id="zonePressureList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: TICKET QUEUE -->
+        <section class="view-section" id="view-tickets">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Incident & Service Queue</div>
+                <div class="panel-sub">Click any row to inspect troubleshooting history, assign a technician, and log updates</div>
+              </div>
+              <div class="toolbar-filters">
+                <select class="filter-select" id="filterPriority">
+                  <option value="ALL">All Priorities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+                <select class="filter-select" id="filterStatus">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+                <select class="filter-select" id="filterSection">
+                  <option value="ALL">All Sections</option>
+                  <option value="Middle School">Middle School</option>
+                  <option value="Upper School">Upper School</option>
+                  <option value="STEM & Computer Labs">STEM & Computer Labs</option>
+                  <option value="Administration">Administration</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ticket</th>
+                    <th>Issue & Location</th>
+                    <th>Domain</th>
+                    <th>Priority</th>
+                    <th>SLA Timer</th>
+                    <th>Assignee</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ticketsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: TEACHER PORTAL WITH INTERACTIVE TROUBLESHOOTING -->
+        <section class="view-section" id="view-portal">
+          <div class="portal-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Report a Classroom or System Issue</div>
+                  <div class="panel-sub">Try the initial troubleshooting steps first or submit directly to IT</div>
+                </div>
+              </div>
+              <div class="panel-body">
+                <form id="teacherTicketForm">
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="tName">Teacher / Staff Name *</label>
+                      <input type="text" id="tName" placeholder="e.g., Layla Al-Ghamdi" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="tEmail">School Email</label>
+                      <input type="email" id="tEmail" placeholder="name@school.edu.sa" />
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="tSection">School Section *</label>
+                      <select id="tSection">
+                        <option value="Middle School">Middle School</option>
+                        <option value="Upper School">Upper School</option>
+                        <option value="STEM & Computer Labs">STEM & Computer Labs</option>
+                        <option value="Administration">Administration</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="tRoom">Classroom / Lab # *</label>
+                      <input type="text" id="tRoom" placeholder="e.g., Grade 8B / Lab 2" required />
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="tDesc">What is happening? *</label>
+                    <textarea id="tDesc" rows="3" placeholder="Example: SMART Board screen is black during class, or Wi-Fi keeps dropping on student laptops..." required></textarea>
+                  </div>
+
+                  <!-- Smart Triage + Interactive Initial Steps -->
+                  <div class="triage-card" id="liveTriageCard">
+                    <div class="triage-top">
+                      <span class="triage-heading">⚡ Smart Triage & Initial Troubleshooting</span>
+                      <span class="badge b-medium" id="livePriorityBadge">Medium Priority</span>
+                    </div>
+
+                    <div class="triage-specs">
+                      <div><strong>Domain:</strong> <span id="liveDomain">General IT & AV</span></div>
+                      <div><strong>Target SLA:</strong> <span id="liveSla">60 mins</span></div>
+                    </div>
+
+                    <div class="checklist-box">
+                      <div class="checklist-header">
+                        <span>Initial Steps to Try Before Escalating</span>
+                        <span class="checklist-progress" id="stepsProgressLabel">0 / 3 checked</span>
+                      </div>
+                      <ul class="step-list" id="troubleshootingStepsList"></ul>
+
+                      <div class="resolved-self-banner hidden" id="selfResolveBanner">
+                        <span>Did these steps fix your issue?</span>
+                        <button type="button" class="btn btn-success-soft btn-sm" id="markResolvedSelfBtn">
+                          ✓ Issue Resolved — Close Without Ticket
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="portal-actions">
+                    <button type="submit" class="btn btn-primary">Submit Ticket to IT Queue</button>
+                    <button type="button" class="btn btn-secondary" id="fillSampleIssueBtn">Test SMART Board Scenario</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Quick Self-Help Scenarios</div>
+                  <div class="panel-sub">Select a common classroom issue to load its initial checklist</div>
+                </div>
+              </div>
+              <div class="panel-body" style="display:flex; flex-direction:column; gap:10px;">
+                <button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="loadScenario('smartboard')">
+                  🖥️ SMART Board / Projector Not Displaying or Touch Off
+                </button>
+                <button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="loadScenario('wifi')">
+                  📶 Classroom Wi-Fi / Internet Dropping During Exam
+                </button>
+                <button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="loadScenario('sis')">
+                  🔐 PowerSchool / Schoology / Email Login Issue
+                </button>
+                <button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="loadScenario('printer')">
+                  🖨️ Printer Paper Jam / Laptop / Lab Cart Issue
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Ticket Details Drawer -->
+  <div class="drawer-backdrop" id="ticketDrawer">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <div>
+          <div class="tkt-code" id="drawerTicketId">TKT-0000</div>
+          <div class="panel-title" id="drawerTicketTitle">Ticket Details</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="closeDrawerBtn">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    const PLAYBOOKS = {
+      smartboard: {
+        domain: "Classroom AV & SMART Board",
+        keywords: ["smart board", "smartboard", "projector", "hdmi", "screen", "display", "touch", "audio", "speaker", "monitor"],
+        defaultPriority: "High",
+        slaMinutes: 25,
+        steps: [
+          "Check the wall/lectern HDMI or USB-C cable connection and press the Input/Source button to select the active HDMI port.",
+          "Verify the Smart Notebook / display power switch and ensure the USB touch cable is plugged into the teacher PC.",
+          "Restart the classroom display/projector (or toggle display projection via Win + P) and test audio volume."
+        ]
+      },
+      wifi: {
+        domain: "Network & Wi-Fi",
+        keywords: ["wifi", "wi-fi", "internet", "network", "offline", "disconnected", "slow", "lan", "connection", "portal"],
+        defaultPriority: "Critical",
+        slaMinutes: 15,
+        steps: [
+          "Toggle Wi-Fi off for 10 seconds and reconnect to the official school SSID.",
+          "Check whether a second device (phone or adjacent laptop) in the same room has internet access.",
+          "If using a lab cart or desktop, confirm the Ethernet/AP indicator is active and note the room number."
+        ]
+      },
+      sis: {
+        domain: "SIS, LMS & Identity",
+        keywords: ["powerschool", "schoology", "login", "password", "account", "grades", "attendance", "email", "microsoft", "teams", "sso"],
+        defaultPriority: "Medium",
+        slaMinutes: 45,
+        steps: [
+          "Confirm you are signing in with your full official school email address and current password.",
+          "Test logging in using an Incognito/Private browser window to rule out cached session or cookie conflicts.",
+          "Check Caps Lock and verify whether multifactor authentication (MFA) prompts appeared on your phone."
+        ]
+      },
+      printer: {
+        domain: "Hardware, Labs & Print",
+        keywords: ["printer", "print", "jam", "toner", "laptop", "ipad", "keyboard", "mouse", "cart", "battery"],
+        defaultPriority: "Low",
+        slaMinutes: 90,
+        steps: [
+          "Open the printer cover gently to clear any jammed paper and confirm paper is loaded in the tray.",
+          "Check power cables and verify the device is selected on the correct departmental queue.",
+          "Reboot the laptop or iPad once if an app or peripheral is unresponsive."
+        ]
+      }
+    };
+
+    const TECHNICIANS = ["Maysa Dbsawi", "Omar Al-Harbi", "Faisal Al-Qahtani", "Unassigned"];
+
+    const INITIAL_TICKETS = [
+      {
+        id: "TKT-9041",
+        title: "SMART Board no signal on HDMI 1 during Grade 9 Math",
+        description: "SMART Board shows blue screen with no signal when connecting teacher laptop via HDMI.",
+        requester: "Nadia Mansour",
+        section: "Upper School",
+        room: "Room 304",
+        domain: "Classroom AV & SMART Board",
+        priority: "High",
+        status: "In Progress",
+        assignee: "Maysa Dbsawi",
+        slaDeadline: Date.now() + 14 * 60 * 1000,
+        triedSteps: [
+          "Checked HDMI cable connection and switched input source",
+          "Tested Win + P projection mode"
+        ],
+        auditLog: [
+          { time: "08:42 AM", text: "Ticket auto-triaged as Classroom AV & SMART Board (High)" },
+          { time: "08:45 AM", text: "Assigned to Maysa Dbsawi — heading to Room 304" }
+        ]
+      },
+      {
+        id: "TKT-9038",
+        title: "Wi-Fi drop in Computer Lab B before MAP assessment",
+        description: "Student laptops losing Wi-Fi connection intermittently in Lab B prior to testing.",
+        requester: "Tariq Al-Zahrani",
+        section: "STEM & Computer Labs",
+        room: "Lab B",
+        domain: "Network & Wi-Fi",
+        priority: "Critical",
+        status: "Open",
+        assignee: "Unassigned",
+        slaDeadline: Date.now() + 9 * 60 * 1000,
+        triedSteps: [
+          "Toggled Wi-Fi off and on across two laptops",
+          "Verified adjacent hallway access is online"
+        ],
+        auditLog: [
+          { time: "08:50 AM", text: "Escalated to Critical due to assessment keyword" }
+        ]
+      },
+      {
+        id: "TKT-9032",
+        title: "PowerSchool gradebook sync delay for Middle School science",
+        description: "Term 1 assignment scores not reflecting immediately on teacher gradebook view.",
+        requester: "Huda Al-Qahtani",
+        section: "Middle School",
+        room: "Room 210",
+        domain: "SIS, LMS & Identity",
+        priority: "Medium",
+        status: "Open",
+        assignee: "Omar Al-Harbi",
+        slaDeadline: Date.now() + 38 * 60 * 1000,
+        triedSteps: [
+          "Tested in an Incognito browser window"
+        ],
+        auditLog: [
+          { time: "08:15 AM", text: "Routed to SIS, LMS & Identity queue" }
+        ]
+      },
+      {
+        id: "TKT-9025",
+        title: "Registrar office laser printer paper jam alert",
+        description: "Front tray reporting paper jam despite clear path.",
+        requester: "Lina Darwish",
+        section: "Administration",
+        room: "Admin Suite 1",
+        domain: "Hardware, Labs & Print",
+        priority: "Low",
+        status: "Resolved",
+        assignee: "Faisal Al-Qahtani",
+        slaDeadline: Date.now() + 60 * 60 * 1000,
+        triedSteps: [
+          "Opened cover and checked paper tray alignment"
+        ],
+        auditLog: [
+          { time: "07:40 AM", text: "Roller cleaned and print test passed — Resolved" }
+        ]
+      }
+    ];
+
+    let state = {
+      tickets: [],
+      selfResolvedCount: 3,
+      activeView: "command",
+      searchQuery: "",
+      filterPriority: "ALL",
+      filterStatus: "ALL",
+      filterSection: "ALL",
+      currentPlaybookKey: "smartboard",
+      checkedStepIndices: []
+    };
+
+    let domainChart = null;
+    let sectionChart = null;
+
+    function loadState() {
+      const saved = localStorage.getItem("campusops_it_v2");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          state.tickets = parsed.tickets || [...INITIAL_TICKETS];
+          state.selfResolvedCount = typeof parsed.selfResolvedCount === "number" ? parsed.selfResolvedCount : 3;
+          return;
+        } catch (e) {}
+      }
+      state.tickets = INITIAL_TICKETS.map(t => ({ ...t }));
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem("campusops_it_v2", JSON.stringify({
+        tickets: state.tickets,
+        selfResolvedCount: state.selfResolvedCount
+      }));
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function detectPlaybook(text) {
+      const lower = (text || "").toLowerCase();
+      let bestKey = "smartboard";
+      let maxHits = 0;
+
+      for (const [key, pb] of Object.entries(PLAYBOOKS)) {
+        const hits = pb.keywords.filter(kw => lower.includes(kw)).length;
+        if (hits > maxHits) {
+          maxHits = hits;
+          bestKey = key;
+        }
+      }
+
+      if (maxHits === 0) {
+        if (lower.includes("login") || lower.includes("password") || lower.includes("powerschool") || lower.includes("schoology")) {
+          bestKey = "sis";
+        } else if (lower.includes("wifi") || lower.includes("internet") || lower.includes("network")) {
+          bestKey = "wifi";
+        } else if (lower.includes("printer") || lower.includes("laptop") || lower.includes("cart")) {
+          bestKey = "printer";
+        } else {
+          bestKey = "smartboard";
+        }
+      }
+
+      const pb = PLAYBOOKS[bestKey];
+      let priority = pb.defaultPriority;
+      const urgentWords = ["exam", "test", "map", "urgent", "now", "class", "down", "outage"];
+      if (urgentWords.some(w => lower.includes(w)) && priority !== "Critical") {
+        priority = "Critical";
+      }
+
+      return { key: bestKey, domain: pb.domain, priority, slaMinutes: pb.slaMinutes, steps: pb.steps };
+    }
+
+    function renderTroubleshootingChecklist(steps) {
+      const listEl = document.getElementById("troubleshootingStepsList");
+      const progressEl = document.getElementById("stepsProgressLabel");
+      const bannerEl = document.getElementById("selfResolveBanner");
+
+      const checkedSet = new Set(state.checkedStepIndices);
+      progressEl.textContent = `${checkedSet.size} / ${steps.length} checked`;
+
+      if (checkedSet.size > 0) {
+        bannerEl.classList.remove("hidden");
+      } else {
+        bannerEl.classList.add("hidden");
+      }
+
+      listEl.innerHTML = steps.map((step, idx) => {
+        const isChecked = checkedSet.has(idx);
+        return `
+          <li class="step-item ${isChecked ? "checked" : ""}" onclick="toggleStep(${idx})">
+            <input type="checkbox" ${isChecked ? "checked" : ""} onclick="event.stopPropagation(); toggleStep(${idx});" />
+            <span class="step-text">${step}</span>
+          </li>
+        `;
+      }).join("");
+    }
+
+    window.toggleStep = function (idx) {
+      const pos = state.checkedStepIndices.indexOf(idx);
+      if (pos > -1) {
+        state.checkedStepIndices.splice(pos, 1);
+      } else {
+        state.checkedStepIndices.push(idx);
+      }
+      const pb = PLAYBOOKS[state.currentPlaybookKey];
+      renderTroubleshootingChecklist(pb.steps);
+    };
+
+    function syncLiveTriageFromText() {
+      const descVal = document.getElementById("tDesc").value;
+      const detected = detectPlaybook(descVal);
+      const prevKey = state.currentPlaybookKey;
+      state.currentPlaybookKey = detected.key;
+
+      if (prevKey !== detected.key && descVal.trim().length > 0) {
+        state.checkedStepIndices = [];
+      }
+
+      document.getElementById("liveDomain").textContent = detected.domain;
+      document.getElementById("liveSla").textContent = `${detected.slaMinutes} mins`;
+
+      const badge = document.getElementById("livePriorityBadge");
+      badge.textContent = `${detected.priority} Priority`;
+      badge.className = `badge b-${detected.priority.toLowerCase()}`;
+
+      renderTroubleshootingChecklist(detected.steps);
+    }
+
+    window.loadScenario = function (key) {
+      const scenarios = {
+        smartboard: {
+          name: "Layla Al-Ghamdi",
+          section: "Upper School",
+          room: "Room 304",
+          desc: "SMART Board screen has no signal and touch calibration is off during class."
+        },
+        wifi: {
+          name: "Tariq Al-Zahrani",
+          section: "STEM & Computer Labs",
+          room: "Lab B",
+          desc: "Wi-Fi keeps disconnecting on student laptops during an online exam."
+        },
+        sis: {
+          name: "Huda Al-Qahtani",
+          section: "Middle School",
+          room: "Room 210",
+          desc: "Cannot log in to PowerSchool gradebook portal after password update."
+        },
+        printer: {
+          name: "Lina Darwish",
+          section: "Administration",
+          room: "Admin Suite 1",
+          desc: "Department printer showing paper jam error before morning reports."
+        }
+      };
+
+      const s = scenarios[key];
+      if (!s) return;
+      document.getElementById("tName").value = s.name;
+      document.getElementById("tSection").value = s.section;
+      document.getElementById("tRoom").value = s.room;
+      document.getElementById("tDesc").value = s.desc;
+      state.checkedStepIndices = [];
+      syncLiveTriageFromText();
+      showToast(`Loaded ${key.toUpperCase()} scenario checklist`);
+    };
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `view-${viewName}`);
+      });
+
+      const titles = {
+        command: "Command Center",
+        tickets: "Ticket Queue",
+        portal: "Teacher Self-Service Portal"
+      };
+      document.getElementById("pageTitle").textContent = titles[viewName] || "CampusOps IT";
+      document.getElementById("sidebar").classList.remove("mobile-open");
+
+      if (viewName === "command") {
+        renderCharts();
+      }
+      if (viewName === "portal") {
+        syncLiveTriageFromText();
+      }
+    }
+
+    function formatRemaining(deadlineMs) {
+      const diffSec = Math.floor((deadlineMs - Date.now()) / 1000);
+      if (diffSec <= 0) return { label: "SLA BREACHED", urgent: true };
+      const mins = Math.floor(diffSec / 60);
+      const secs = diffSec % 60;
+      return {
+        label: `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`,
+        urgent: mins < 15
+      };
+    }
+
+    function priorityBadgeClass(p) {
+      return `b-${(p || "medium").toLowerCase()}`;
+    }
+
+    function statusBadgeClass(s) {
+      if (s === "Resolved") return "b-resolved";
+      if (s === "In Progress") return "b-progress";
+      return "b-open";
+    }
+
+    function renderAll() {
+      const activeTickets = state.tickets.filter(t => t.status !== "Resolved");
+      const criticalActive = activeTickets.filter(t => t.priority === "Critical");
+      const resolvedCount = state.tickets.filter(t => t.status === "Resolved").length;
+
+      document.getElementById("sidebarOpenCount").textContent = activeTickets.length;
+      document.getElementById("kpiActiveTickets").textContent = activeTickets.length;
+      document.getElementById("kpiCriticalCount").textContent = criticalActive.length;
+      document.getElementById("kpiSelfResolved").textContent = state.selfResolvedCount;
+      document.getElementById("kpiResolvedToday").textContent = resolvedCount;
+
+      renderSlaWatchlist(activeTickets);
+      renderZonePressure(state.tickets);
+      renderTicketsTable();
+      if (state.activeView === "command") {
+        renderCharts();
+      }
+    }
+
+    function renderSlaWatchlist(activeTickets) {
+      const el = document.getElementById("slaWatchlist");
+      const urgentList = activeTickets
+        .filter(t => t.priority === "Critical" || t.priority === "High")
+        .slice(0, 4);
+
+      if (!urgentList.length) {
+        el.innerHTML = `<div class="panel-sub">No urgent or high-priority tickets in active queue.</div>`;
+        return;
+      }
+
+      el.innerHTML = urgentList.map(t => {
+        const rem = formatRemaining(t.slaDeadline);
+        return `
+          <div class="sla-item" onclick="openDrawer('${t.id}')" style="cursor:pointer;">
+            <div class="sla-meta">
+              <div class="sla-id-row">
+                <span class="sla-id">${t.id}</span>
+                <span class="badge ${priorityBadgeClass(t.priority)}">${t.priority}</span>
+                <span class="sla-room">${t.section} • ${t.room}</span>
+              </div>
+              <div class="sla-issue">${t.title}</div>
+            </div>
+            <div class="sla-right">
+              <span class="countdown-pill ${rem.urgent ? "" : "safe"}">${rem.label}</span>
+              ${t.assignee === "Unassigned"
+                ? `<button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); claimTicket('${t.id}');">Claim</button>`
+                : `<span class="tkt-sub">${t.assignee.split(" ")[0]}</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderZonePressure(allTickets) {
+      const el = document.getElementById("zonePressureList");
+      const sections = ["Middle School", "Upper School", "STEM & Computer Labs", "Administration"];
+      const total = Math.max(allTickets.length, 1);
+
+      el.innerHTML = sections.map(sec => {
+        const count = allTickets.filter(t => t.section === sec).length;
+        const pct = Math.round((count / total) * 100);
+        return `
+          <div class="zone-row">
+            <div class="zone-top">
+              <span>${sec}</span>
+              <span>${count} tickets (${pct}%)</span>
+            </div>
+            <div class="zone-bar-bg">
+              <div class="zone-bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getFilteredTickets() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.tickets.filter(t => {
+        if (state.filterPriority !== "ALL" && t.priority !== state.filterPriority) return false;
+        if (state.filterStatus !== "ALL" && t.status !== state.filterStatus) return false;
+        if (state.filterSection !== "ALL" && t.section !== state.filterSection) return false;
+        if (q) {
+          const hay = `${t.id} ${t.title} ${t.description} ${t.requester} ${t.room} ${t.section} ${t.domain}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTicketsTable() {
+      const tbody = document.getElementById("ticketsTableBody");
+      const list = getFilteredTickets();
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">No matching tickets found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(t => {
+        const rem = t.status === "Resolved"
+          ? { label: "Done", urgent: false }
+          : formatRemaining(t.slaDeadline);
+
+        return `
+          <tr onclick="openDrawer('${t.id}')">
+            <td><span class="tkt-code">${t.id}</span></td>
+            <td>
+              <span class="tkt-title">${t.title}</span>
+              <span class="tkt-sub">${t.section} • ${t.room} • ${t.requester}</span>
+            </td>
+            <td><span class="tkt-sub" style="font-weight:600; color:var(--text-secondary);">${t.domain}</span></td>
+            <td><span class="badge ${priorityBadgeClass(t.priority)}">${t.priority}</span></td>
+            <td>
+              ${t.status === "Resolved"
+                ? `<span class="badge b-resolved">Completed</span>`
+                : `<span class="countdown-pill ${rem.urgent ? "" : "safe"}">${rem.label}</span>`
+              }
+            </td>
+            <td><span class="tkt-sub">${t.assignee}</span></td>
+            <td><span class="badge ${statusBadgeClass(t.status)}">${t.status}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCharts() {
+      const ctxDomain = document.getElementById("domainChart");
+      const ctxSection = document.getElementById("sectionChart");
+      if (!ctxDomain || !ctxSection || typeof Chart === "undefined") return;
+
+      const isDark = document.body.classList.contains("dark");
+      const tickColor = isDark ? "#cbd5e1" : "#475569";
+      const gridColor = isDark ? "rgba(148,163,184,0.14)" : "rgba(15,23,42,0.08)";
+
+      const domains = Object.values(PLAYBOOKS).map(p => p.domain);
+      const domainCounts = domains.map(d => state.tickets.filter(t => t.domain === d).length);
+
+      const sections = ["Middle School", "Upper School", "STEM & Computer Labs", "Administration"];
+      const sectionCounts = sections.map(s => state.tickets.filter(t => t.section === s).length);
+
+      if (domainChart) domainChart.destroy();
+      if (sectionChart) sectionChart.destroy();
+
+      domainChart = new Chart(ctxDomain, {
+        type: "bar",
+        data: {
+          labels: ["AV / SMART", "Network / Wi-Fi", "SIS / Identity", "Hardware / Print"],
+          datasets: [{
+            label: "Tickets",
+            data: domainCounts,
+            backgroundColor: ["#2563eb", "#dc2626", "#0ea5e9", "#10b981"],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickColor, font: { size: 11 } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { stepSize: 1, color: tickColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+
+      sectionChart = new Chart(ctxSection, {
+        type: "doughnut",
+        data: {
+          labels: sections,
+          datasets: [{
+            data: sectionCounts,
+            backgroundColor: ["#1d4ed8", "#0ea5e9", "#f59e0b", "#10b981"],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: "bottom", labels: { color: tickColor, boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    window.claimTicket = function (id) {
+      const tkt = state.tickets.find(t => t.id === id);
+      if (!tkt) return;
+      tkt.assignee = "Maysa Dbsawi";
+      tkt.status = "In Progress";
+      tkt.auditLog.push({ time: "Just now", text: "Claimed by Maysa Dbsawi" });
+      saveState();
+      renderAll();
+      showToast(`Claimed ${id}`);
+    };
+
+    window.openDrawer = function (id) {
+      const t = state.tickets.find(item => item.id === id);
+      if (!t) return;
+
+      document.getElementById("drawerTicketId").textContent = t.id;
+      document.getElementById("drawerTicketTitle").textContent = t.title;
+
+      const triedHtml = (t.triedSteps && t.triedSteps.length)
+        ? `<ul>${t.triedSteps.map(s => `<li>${s}</li>`).join("")}</ul>`
+        : `<span class="tkt-sub">No initial troubleshooting steps marked prior to submission.</span>`;
+
+      document.getElementById("drawerBody").innerHTML = `
+        <div class="drawer-section">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <span class="badge ${priorityBadgeClass(t.priority)}">${t.priority}</span>
+            <span class="badge ${statusBadgeClass(t.status)}">${t.status}</span>
+            <span class="badge b-low">${t.domain}</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-secondary);">${t.description}</p>
+          <div class="tkt-sub" style="margin-top:8px;"><strong>Requester:</strong> ${t.requester} • <strong>Location:</strong> ${t.section} (${t.room})</div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="drawer-label">Initial Steps Tried by Requester</div>
+          <div class="tried-steps-box">${triedHtml}</div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="drawer-label">Technician Assignment & Status</div>
+          <div class="form-grid-2">
+            <div>
+              <label class="tkt-sub" style="display:block; margin-bottom:4px;">Assignee</label>
+              <select class="filter-select" style="width:100%;" onchange="updateTicketField('${t.id}', 'assignee', this.value)">
+                ${TECHNICIANS.map(tech => `<option value="${tech}" ${t.assignee === tech ? "selected" : ""}>${tech}</option>`).join("")}
               </select>
             </div>
-            <div class="form-group">
-              <label for="roomNumber">Room / Lab # *</label>
-              <input type="text" id="roomNumber" placeholder="e.g., Room 204 / Lab B" required />
+            <div>
+              <label class="tkt-sub" style="display:block; margin-bottom:4px;">Status</label>
+              <select class="filter-select" style="width:100%;" onchange="updateTicketField('${t.id}', 'status', this.value)">
+                <option value="Open" ${t.status === "Open" ? "selected" : ""}>Open</option>
+                <option value="In Progress" ${t.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                <option value="Resolved" ${t.status === "Resolved" ? "selected" : ""}>Resolved</option>
+              </select>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="issueDescription">Issue Description *</label>
-            <textarea id="issueDescription" rows="4" placeholder="Describe the technical issue (e.g., SMART Board HDMI not displaying during exam, PowerSchool login error, Wi-Fi down in Lab)..." required></textarea>
-          </div>
-
-          <!-- Live Smart Triage Preview Box -->
-          <div id="triagePreview" class="triage-box hidden">
-            <div class="triage-header">
-              <span>🤖 Smart Triage Detection</span>
-              <span id="detectedPriorityBadge" class="pill pill-medium">Medium</span>
-            </div>
-            <div class="triage-meta">
-              <strong>Detected Category:</strong> <span id="detectedCategory">General IT Support</span>
-            </div>
-            <div class="triage-tip">
-              <strong>💡 Quick Self-Check:</strong>
-              <p id="detectedTip"></p>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-block">Submit Ticket to IT Queue</button>
-        </form>
-      </section>
-
-      <!-- Right Column: IT Admin Queue & Analytics -->
-      <section class="card queue-card">
-        <div class="card-header queue-header">
-          <div>
-            <h2>IT Support Queue</h2>
-            <p>Manage, filter, and update active campus support tickets.</p>
-          </div>
-          <div class="filters">
-            <select id="filterCategory">
-              <option value="ALL">All Categories</option>
-              <option value="Classroom AV & SMART Board">Classroom AV & SMART Board</option>
-              <option value="Network & Wi-Fi">Network & Wi-Fi</option>
-              <option value="SIS & Accounts">SIS & Accounts</option>
-              <option value="Hardware & Printers">Hardware & Printers</option>
-              <option value="General IT Support">General IT Support</option>
-            </select>
-            <select id="filterStatus">
-              <option value="ALL">All Statuses</option>
-              <option value="Open">Open</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Resolved">Resolved</option>
-            </select>
           </div>
         </div>
 
-        <!-- Category Distribution Chips -->
-        <div class="analytics-strip" id="categoryBreakdown"></div>
-
-        <!-- Chart Canvas -->
-        <div class="chart-box">
-          <canvas id="categoryChart" height="105"></canvas>
-        </div>
-
-        <!-- Tickets Table -->
-        <div class="table-wrapper">
-          <table class="tickets-table">
-            <thead>
-              <tr>
-                <th>ID & Location</th>
-                <th>Issue & Category</th>
-                <th>Priority</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="ticketsTableBody"></tbody>
-          </table>
-          <div id="emptyState" class="empty-state hidden">
-            <p>No tickets match your current filter. Click <strong>"Reset Demo Data"</strong> above to restore sample records.</p>
+        <div class="drawer-section">
+          <div class="drawer-label">Audit Timeline</div>
+          <div class="audit-list">
+            ${t.auditLog.map(entry => `
+              <div class="audit-entry">
+                <div class="audit-time">${entry.time}</div>
+                <div>${entry.text}</div>
+              </div>
+            `).join("")}
           </div>
         </div>
-      </section>
-    </div>
-  </main>
+      `;
 
-  <footer class="footer">
-    <div class="container">
-      <p>CampusIT Smart Triage System • Built for International School IT Operations</p>
-    </div>
-  </footer>
+      document.getElementById("ticketDrawer").classList.add("open");
+    };
 
-  <script src="app.js"></script>
+    window.updateTicketField = function (id, field, value) {
+      const t = state.tickets.find(item => item.id === id);
+      if (!t) return;
+      t[field] = value;
+      t.auditLog.push({ time: "Just now", text: `Updated ${field} to "${value}"` });
+      saveState();
+      renderAll();
+      openDrawer(id);
+      showToast(`${id} updated`);
+    };
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      document.getElementById("ticketDrawer").classList.remove("open");
+    });
+
+    document.getElementById("ticketDrawer").addEventListener("click", () => {
+      document.getElementById("ticketDrawer").classList.remove("open");
+    });
+
+    // Self-Service Resolution Handler
+    document.getElementById("markResolvedSelfBtn").addEventListener("click", () => {
+      state.selfResolvedCount += 1;
+      saveState();
+      renderAll();
+      document.getElementById("teacherTicketForm").reset();
+      state.checkedStepIndices = [];
+      syncLiveTriageFromText();
+      showToast("Great! Issue marked as self-resolved via initial troubleshooting steps.");
+    });
+
+    // Teacher Ticket Submission Handler
+    document.getElementById("teacherTicketForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("tName").value.trim();
+      const section = document.getElementById("tSection").value;
+      const room = document.getElementById("tRoom").value.trim();
+      const desc = document.getElementById("tDesc").value.trim();
+
+      const detected = detectPlaybook(desc);
+      const triedLabels = state.checkedStepIndices
+        .map(idx => detected.steps[idx])
+        .filter(Boolean);
+
+      const newTicket = {
+        id: "TKT-" + Math.floor(1000 + Math.random() * 9000),
+        title: desc.length > 68 ? desc.slice(0, 65) + "..." : desc,
+        description: desc,
+        requester: name,
+        section,
+        room,
+        domain: detected.domain,
+        priority: detected.priority,
+        status: "Open",
+        assignee: "Unassigned",
+        slaDeadline: Date.now() + detected.slaMinutes * 60 * 1000,
+        triedSteps: triedLabels,
+        auditLog: [
+          { time: "Just now", text: `Submitted via Teacher Portal (${detected.domain} • ${detected.priority})` },
+          ...(triedLabels.length ? [{ time: "Just now", text: `Attached ${triedLabels.length} verified troubleshooting step(s)` }] : [])
+        ]
+      };
+
+      state.tickets.unshift(newTicket);
+      saveState();
+      renderAll();
+
+      e.target.reset();
+      state.checkedStepIndices = [];
+      syncLiveTriageFromText();
+      showToast(`Ticket ${newTicket.id} created & routed to ${detected.domain}`);
+      switchView("tickets");
+    });
+
+    document.getElementById("tDesc").addEventListener("input", syncLiveTriageFromText);
+    document.getElementById("fillSampleIssueBtn").addEventListener("click", () => loadScenario("smartboard"));
+
+    document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById("quickNewTicketBtn").addEventListener("click", () => switchView("portal"));
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("mobile-open");
+    });
+
+    document.getElementById("globalSearch").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderTicketsTable();
+    });
+
+    document.getElementById("filterPriority").addEventListener("change", (e) => {
+      state.filterPriority = e.target.value;
+      renderTicketsTable();
+    });
+
+    document.getElementById("filterStatus").addEventListener("change", (e) => {
+      state.filterStatus = e.target.value;
+      renderTicketsTable();
+    });
+
+    document.getElementById("filterSection").addEventListener("change", (e) => {
+      state.filterSection = e.target.value;
+      renderTicketsTable();
+    });
+
+    document.getElementById("resetDemoNavBtn").addEventListener("click", () => {
+      state.tickets = INITIAL_TICKETS.map(t => ({ ...t, slaDeadline: Date.now() + 25 * 60 * 1000 }));
+      state.selfResolvedCount = 3;
+      saveState();
+      renderAll();
+      showToast("Sample school data restored");
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      renderCharts();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["ID", "Title", "Requester", "Section", "Room", "Domain", "Priority", "Status", "Assignee"];
+      const rows = state.tickets.map(t => [
+        t.id,
+        `"${t.title.replace(/"/g, '""')}"`,
+        `"${t.requester}"`,
+        `"${t.section}"`,
+        `"${t.room}"`,
+        `"${t.domain}"`,
+        t.priority,
+        t.status,
+        `"${t.assignee}"`
+      ]);
+      const csv = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const link = document.createElement("a");
+      link.href = encodeURI(csv);
+      link.download = "CampusOps_IT_Tickets.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast("Exported tickets to CSV");
+    });
+
+    setInterval(() => {
+      if (state.activeView === "command" || state.activeView === "tickets") {
+        const activeTickets = state.tickets.filter(t => t.status !== "Resolved");
+        renderSlaWatchlist(activeTickets);
+        renderTicketsTable();
+      }
+    }, 1000);
+
+    loadState();
+    syncLiveTriageFromText();
+    renderAll();
+  </script>
 </body>
 </html>
