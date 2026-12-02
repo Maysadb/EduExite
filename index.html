@@ -1,987 +1,1101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusOps IT | Visual Troubleshooting & Service Desk</title>
+  <title>EduDesk IT | بوابة الدعم الفني الذكية للفصول الدراسية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F8F7F4',
+            surface: '#FFFFFF',
+            ink: '#18181B',
+            muted: '#52525B',
+            subtle: '#E4E4E7',
+            brand: '#0D9488',
+            brandDark: '#0F766E',
+            brandSoft: '#CCFBF1',
+            accent: '#D97706',
+            accentSoft: '#FEF3C7',
+          },
+          fontFamily: {
+            ar: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            en: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(24, 24, 27, 0.05)',
+            card: '0 10px 30px -5px rgba(24, 24, 27, 0.07)',
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg-app: #f4f6f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-sidebar: #0c1829;
-      --bg-sidebar-hover: #162842;
-      --bg-sidebar-active: #1d4ed8;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --text-sidebar: #cbd5e1;
-      --border-color: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --critical: #dc2626;
-      --critical-bg: #fef2f2;
-      --critical-border: #fecaca;
-      --high: #d97706;
-      --high-bg: #fffbeb;
-      --high-border: #fde68a;
-      --medium: #2563eb;
-      --medium-bg: #eff6ff;
-      --medium-border: #bfdbfe;
-      --low: #475569;
-      --low-bg: #f1f5f9;
-      --low-border: #e2e8f0;
-      --success: #059669;
-      --success-bg: #ecfdf5;
-      --success-border: #a7f3d0;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --sidebar-width: 248px;
-    }
-
-    body.dark {
-      --bg-app: #070c14;
-      --bg-surface: #0f172a;
-      --bg-subtle: #162033;
-      --bg-sidebar: #060a12;
-      --bg-sidebar-hover: #111b2e;
-      --bg-sidebar-active: #2563eb;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border-color: #1e293b;
-      --border-strong: #334155;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --primary-soft: rgba(59, 130, 246, 0.14);
-      --critical: #f87171;
-      --critical-bg: rgba(239, 68, 68, 0.14);
-      --critical-border: rgba(248, 113, 113, 0.3);
-      --high: #fbbf24;
-      --high-bg: rgba(245, 158, 11, 0.14);
-      --high-border: rgba(251, 191, 36, 0.3);
-      --medium: #60a5fa;
-      --medium-bg: rgba(59, 130, 246, 0.14);
-      --medium-border: rgba(96, 165, 250, 0.3);
-      --low: #94a3b8;
-      --low-bg: rgba(148, 163, 184, 0.14);
-      --low-border: rgba(148, 163, 184, 0.25);
-      --success: #34d399;
-      --success-bg: rgba(16, 185, 129, 0.14);
-      --success-border: rgba(52, 211, 153, 0.3);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-app);
-      color: var(--text-primary);
-      line-height: 1.5;
-      overflow-x: hidden;
+      background-color: #F8F7F4;
+      color: #18181B;
+      scroll-behavior: smooth;
     }
-
-    .app-shell { display: flex; min-height: 100vh; }
-
-    .sidebar {
-      width: var(--sidebar-width);
-      background-color: var(--bg-sidebar);
-      color: var(--text-sidebar);
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      z-index: 40;
-      transition: transform 0.25s ease;
+    html[lang="ar"] body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
     }
-
-    .sidebar-brand {
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: #fff;
-      font-size: 0.92rem;
+    .issue-card {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .brand-title { font-size: 0.96rem; font-weight: 700; color: #fff; }
-    .brand-sub { font-size: 0.72rem; color: #94a3b8; }
-
-    .sidebar-nav { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
-    .nav-section-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #64748b;
-      padding: 10px 10px 6px;
+    .issue-card:hover {
+      transform: translateY(-3px);
     }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      border: none;
-      color: var(--text-sidebar);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
+    .issue-card.active {
+      border-color: #0D9488;
+      background-color: #FFFFFF;
+      box-shadow: 0 12px 28px -6px rgba(13, 148, 136, 0.16);
     }
-
-    .nav-item:hover { background-color: var(--bg-sidebar-hover); color: #fff; }
-    .nav-item.active { background-color: var(--bg-sidebar-active); color: #fff; font-weight: 600; }
-
-    .nav-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #ef4444;
-      color: #fff;
-    }
-
-    .main-wrapper { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; min-width: 0; }
-
-    .top-header {
-      height: 62px;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      gap: 12px;
-    }
-
-    .header-left { display: flex; align-items: center; gap: 12px; }
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-    }
-
-    .page-title { font-size: 1.05rem; font-weight: 700; }
-    .header-right { display: flex; align-items: center; gap: 8px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-    }
-
-    .btn-primary { background-color: var(--primary); color: #fff; }
-    .btn-primary:hover { background-color: var(--primary-hover); }
-    .btn-secondary { background-color: var(--bg-surface); color: var(--text-primary); border-color: var(--border-color); }
-    .btn-secondary:hover { background-color: var(--bg-subtle); }
-    .btn-success { background-color: var(--success-bg); color: var(--success); border-color: var(--success-border); }
-    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
-
-    .content-area { padding: 22px 24px; max-width: 1400px; width: 100%; margin: 0 auto; }
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-
-    .portal-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; align-items: start; }
-    @media (max-width: 980px) { .portal-grid { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .panel-header {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .panel-title { font-size: 0.94rem; font-weight: 700; }
-    .panel-sub { font-size: 0.76rem; color: var(--text-muted); }
-    .panel-body { padding: 18px; }
-
-    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 720px) { .form-grid-3 { grid-template-columns: 1fr; } }
-
-    .form-field { margin-bottom: 14px; }
-    .form-field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
-    .form-field input, .form-field select, .form-field textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.85rem;
-    }
-
-    .guide-box {
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      border-radius: var(--radius-md);
-      padding: 15px;
-      margin-bottom: 14px;
-    }
-
-    .guide-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .guide-label { font-size: 0.84rem; font-weight: 700; color: var(--primary); }
-
-    .visual-check-grid {
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 14px;
-      align-items: center;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 11px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 600px) { .visual-check-grid { grid-template-columns: 1fr; } }
-
-    .visual-frame {
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 92px;
-    }
-
-    .visual-caption-title { font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
-    .visual-caption-text { font-size: 0.77rem; color: var(--text-secondary); }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      border: 1px solid transparent;
-    }
-
-    .b-critical { background: var(--critical-bg); color: var(--critical); border-color: var(--critical-border); }
-    .b-high { background: var(--high-bg); color: var(--high); border-color: var(--high-border); }
-    .b-medium { background: var(--medium-bg); color: var(--medium); border-color: var(--medium-border); }
-    .b-low { background: var(--low-bg); color: var(--low); border-color: var(--low-border); }
-    .b-open { background: var(--primary-soft); color: var(--primary); }
-    .b-progress { background: var(--high-bg); color: var(--high); }
-    .b-resolved { background: var(--success-bg); color: var(--success); }
-
-    .step-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .step-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 9px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      font-size: 0.81rem;
-      cursor: pointer;
-    }
-
-    .step-item.checked { background: var(--success-bg); border-color: var(--success-border); }
-    .step-item.checked .step-text { text-decoration: line-through; color: var(--text-muted); }
-    .step-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      accent-color: var(--success);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .self-fix-bar {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success);
-      font-size: 0.8rem;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .hidden { display: none !important; }
-
-    .table-responsive { width: 100%; overflow-x: auto; }
-    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    table.data-table th {
-      text-align: left;
-      padding: 10px 14px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    table.data-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-color);
-      vertical-align: middle;
-    }
-
-    table.data-table tbody tr { cursor: pointer; }
-    table.data-table tbody tr:hover { background: var(--bg-subtle); }
-
-    .tkt-code { font-weight: 700; color: var(--primary); font-size: 0.8rem; }
-    .tkt-title { font-weight: 600; display: block; margin-bottom: 2px; }
-    .tkt-sub { font-size: 0.75rem; color: var(--text-muted); }
-
-    .filter-select {
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.8rem;
-    }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 60;
-      display: none;
-      justify-content: flex-end;
-    }
-
-    .drawer-backdrop.open { display: flex; }
-
-    .drawer-panel {
-      width: 440px;
-      max-width: 100%;
-      background: var(--bg-surface);
-      height: 100%;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      border-left: 1px solid var(--border-color);
-    }
-
-    .drawer-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .drawer-body { padding: 20px; overflow-y: auto; flex: 1; }
-    .drawer-section { margin-bottom: 18px; }
-    .drawer-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
-
-    .tried-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.8rem;
-    }
-
-    .tried-box ul { margin-left: 16px; display: flex; flex-direction: column; gap: 4px; }
-
-    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
-    .toast {
-      background: var(--bg-sidebar);
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 500;
-      box-shadow: var(--shadow-lg);
-      border-left: 4px solid var(--primary);
-    }
-
-    @media (max-width: 860px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.mobile-open { transform: translateX(0); }
-      .main-wrapper { margin-left: 0; }
-      .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+    .step-checkbox:checked + .step-label {
+      text-decoration: line-through;
+      color: #71717A;
     }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-mark">CO</div>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-subtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          IT
+        </div>
         <div>
-          <div class="brand-title">CampusOps IT</div>
-          <div class="brand-sub">School IT Service Desk</div>
+          <span class="font-bold text-lg tracking-tight text-ink block leading-none" data-i18n="brandName">EduDesk IT</span>
+          <span class="text-xs text-muted mt-0.5 block" data-i18n="brandSub">مركز الحلول السريعة للفصول الدراسية</span>
         </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <div class="nav-section-label">Workspace</div>
-        <button class="nav-item active" data-view="portal">
-          <span>🍎 Teacher Support</span>
-        </button>
-        <button class="nav-item" data-view="tickets">
-          <span>🎫 IT Ticket Queue</span>
-          <span class="nav-badge" id="sidebarOpenCount">0</span>
-        </button>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
+        <a href="#categories-section" class="hover:text-brand transition-colors" data-i18n="navIssues">الأعطال الشائعة</a>
+        <a href="#diagnostic-studio" class="hover:text-brand transition-colors" data-i18n="navSteps">خطوات الحل</a>
+        <a href="#ticket-backend" class="hover:text-brand transition-colors flex items-center gap-1.5">
+          <span data-i18n="navQueue">سجل التذاكر (IT Admin)</span>
+          <span id="nav-open-badge" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-semibold">0</span>
+        </a>
       </nav>
-    </aside>
 
-    <div class="main-wrapper">
-      <header class="top-header">
-        <div class="header-left">
-          <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-          <h1 class="page-title" id="pageTitle">Teacher Support</h1>
-        </div>
-        <div class="header-right">
-          <button class="btn btn-secondary btn-sm" id="themeToggleBtn">🌙</button>
-        </div>
-      </header>
-
-      <main class="content-area">
-        <section class="view-section active" id="view-portal">
-          <div class="portal-grid">
-            <div class="panel">
-              <div class="panel-header">
-                <div>
-                  <div class="panel-title">Classroom Issue & Guided Visual Checks</div>
-                  <div class="panel-sub">Enter details and describe the issue to check lights, cables, and steps first</div>
-                </div>
-              </div>
-              <div class="panel-body">
-                <form id="teacherForm">
-                  <div class="form-grid-3">
-                    <div class="form-field">
-                      <label for="teacherName">Teacher Name *</label>
-                      <input type="text" id="teacherName" placeholder="e.g., Sarah Al-Harbi" required />
-                    </div>
-                    <div class="form-field">
-                      <label for="roomNumber">Room Number *</label>
-                      <input type="text" id="roomNumber" placeholder="e.g., Room 204" required />
-                    </div>
-                    <div class="form-field">
-                      <label for="schoolSection">School Section *</label>
-                      <select id="schoolSection">
-                        <option value="Middle School">Middle School</option>
-                        <option value="Upper School">Upper School</option>
-                        <option value="Computer & Science Labs">Computer & Science Labs</option>
-                        <option value="Administration">Administration</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="form-field">
-                    <label for="issueDescription">Issue Description *</label>
-                    <textarea id="issueDescription" rows="3" placeholder="e.g., SMART Board PC not turning on, printer not printing, or no internet on device..." required></textarea>
-                  </div>
-
-                  <div class="guide-box">
-                    <div class="guide-top">
-                      <span class="guide-label" id="topicTitle">Guided Checks: SMART Board PC & Power</span>
-                      <span class="badge b-high" id="topicBadge">High Priority</span>
-                    </div>
-
-                    <div class="visual-check-grid">
-                      <div class="visual-frame" id="visualIllustration"></div>
-                      <div>
-                        <div class="visual-caption-title" id="visualTitle">Check PC & UPS Lighting</div>
-                        <div class="visual-caption-text" id="visualDesc">Look for power LED lighting on the PC case and UPS unit before pressing power.</div>
-                      </div>
-                    </div>
-
-                    <ul class="step-list" id="stepsList"></ul>
-
-                    <div class="self-fix-bar hidden" id="selfFixBar">
-                      <span>Did these checks fix the issue?</span>
-                      <button type="button" class="btn btn-success btn-sm" id="selfResolveBtn">
-                        ✓ Fixed — Close Without Ticket
-                      </button>
-                    </div>
-                  </div>
-
-                  <button type="submit" class="btn btn-primary">Not Fixed — Send Ticket to IT</button>
-                </form>
-              </div>
-            </div>
-
-            <div class="panel">
-              <div class="panel-header">
-                <div>
-                  <div class="panel-title">Quick Issue Scenarios</div>
-                  <div class="panel-sub">Click to test each fault & visual guide</div>
-                </div>
-              </div>
-              <div class="panel-body" style="display:flex; flex-direction:column; gap:9px;">
-                <button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="loadFault('smartboard_pc')">
-                  🖥️ SMART Board PC Not Turning On (UPS & Light Check)
-                </button>
-                <button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="loadFault('printer')">
-                  🖨️ Printer Issue (Cable, Lights, Paper & Queue)
-                </button>
-                <button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="loadFault('internet')">
-                  🌐 No Internet on Device (Port Light & Wi-Fi Check)
-                </button>
-                <button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="loadFault('obs')">
-                  🎥 OBS / PC Mode Issue
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="view-section" id="view-tickets">
-          <div class="panel">
-            <div class="panel-header">
-              <div>
-                <div class="panel-title">Escalated IT Tickets</div>
-                <div class="panel-sub">Click any row to inspect checks tried by the teacher</div>
-              </div>
-              <select class="filter-select" id="filterStatus">
-                <option value="ALL">All Statuses</option>
-                <option value="Open">Open</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Resolved">Resolved</option>
-              </select>
-            </div>
-
-            <div class="table-responsive">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Teacher & Room</th>
-                    <th>Issue</th>
-                    <th>Checks Tried</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="ticketsBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <div class="drawer-backdrop" id="drawerBackdrop">
-    <div class="drawer-panel" onclick="event.stopPropagation()">
-      <div class="drawer-header">
-        <div>
-          <div class="tkt-code" id="drawerId">TKT-0000</div>
-          <div class="panel-title" id="drawerTitle">Ticket Details</div>
-        </div>
-        <button class="btn btn-secondary btn-sm" id="closeDrawerBtn">✕</button>
+      <div class="flex items-center gap-2.5">
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-xl border border-subtle bg-white hover:bg-zinc-50 text-xs font-semibold text-ink transition-colors shadow-xs">
+          English
+        </button>
+        <a href="#ticket-backend" class="px-4 py-2 rounded-xl bg-ink hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium transition-colors shadow-xs" data-i18n="btnOpenTicket">
+          فتح تذكرة دعم
+        </a>
       </div>
-      <div class="drawer-body" id="drawerBody"></div>
     </div>
-  </div>
+  </header>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <!-- Hero Section -->
+  <section class="pt-10 pb-8 sm:pt-14 sm:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-soft relative overflow-hidden">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandSoft text-brandDark text-xs font-semibold mb-4">
+            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+            <span data-i18n="heroBadge">بوابة الخدمة الذاتية ونظام التذاكر الذكي للمعلمين</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold text-ink tracking-tight leading-tight mb-3" data-i18n="heroTitle">
+            حلّ أعطال الفصل التقنية في ثوانٍ، أو أرسل تذكرة مباشرة لفريق الـ IT
+          </h1>
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-6" data-i18n="heroDesc">
+            اختر الجهاز أو المشكلة التي تواجهك في الفصل لتظهر لك خطوات الفحص السريعة والمجربة. إذا استمرت المشكلة بعد تجربة الخطوات، يمكنك إرسال تذكرة فورية إلى لوحة تحكم الـ IT Admin مع تحديد رقم الغرفة والفصل.
+          </p>
+
+          <!-- Live Stats Strip -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl pt-2 border-t border-zinc-100">
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-brand" id="stat-deflected">14</div>
+              <div class="text-xs text-muted" data-i18n="statSelfFixed">مشكلة حُلّت ذاتياً</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-accent" id="stat-open">0</div>
+              <div class="text-xs text-muted" data-i18n="statOpenTickets">تذاكر مفتوحة حالياً</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-ink" id="stat-resolved">0</div>
+              <div class="text-xs text-muted" data-i18n="statResolvedTickets">تذاكر تم إغلاقها</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 1: 6 Technical Categories Grid -->
+  <section id="categories-section" class="py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand" data-i18n="step1Label">الخطوة الأولى</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink" data-i18n="step1Title">اختر نوع المشكلة التقنية في الفصل</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-muted" data-i18n="step1Hint">اضغط على أي بطاقة لعرض الحالات والحلول المخصصة لها</p>
+      </div>
+
+      <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Interactive Diagnostic & Checklist Studio -->
+  <section id="diagnostic-studio" class="py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-subtle shadow-card overflow-hidden">
+        <!-- Studio Header -->
+        <div class="p-6 sm:p-8 border-b border-subtle bg-zinc-50/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div id="selected-cat-icon" class="w-12 h-12 rounded-2xl bg-brandSoft text-brandDark flex items-center justify-center shrink-0">
+              <!-- Icon -->
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-brandSoft text-brandDark" data-i18n="step2Label">الخطوة الثانية: التشخيص والحل</span>
+                <span id="selected-cat-tag" class="text-xs text-muted"></span>
+              </div>
+              <h3 id="selected-cat-title" class="text-xl sm:text-2xl font-bold text-ink mt-1"></h3>
+              <p id="selected-cat-desc" class="text-sm text-muted mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- Sub-issue Selector Pills -->
+          <div id="subissue-tabs" class="flex flex-wrap gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Studio Body: Checklist + Escalation Prompt -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Checklist Column -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="subissue-heading" class="text-base sm:text-lg font-bold text-ink"></h4>
+              <span id="checklist-progress-text" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-muted">0 / 0</span>
+            </div>
+
+            <div id="steps-container" class="space-y-3">
+              <!-- Checklist items rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Action & Escalation Card -->
+          <div class="lg:col-span-5 flex flex-col justify-between bg-alabaster rounded-2xl border border-subtle p-6">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-brandDark bg-brandSoft px-2.5 py-1 rounded-md mb-3">
+                <span data-i18n="verifyBadge">تأكيد النتيجة</span>
+              </div>
+              <h4 class="text-lg font-bold text-ink mb-2" data-i18n="didItWorkTitle">هل تم حل المشكلة بعد تجربة الخطوات؟</h4>
+              <p class="text-sm text-muted leading-relaxed mb-5" data-i18n="didItWorkDesc">
+                جرّب الخطوات الموضحة بالترتيب. إذا عاد الجهاز للعمل بشكل طبيعي اضغط "تم الحل"، أو أرسل تذكرة فورية ليصلك الدعم الفني في الفصل.
+              </p>
+
+              <!-- Quick Pro Tip Box -->
+              <div id="pro-tip-box" class="p-3.5 rounded-xl bg-white border border-subtle text-xs text-muted leading-relaxed mb-6">
+                <strong class="text-ink block mb-1" data-i18n="proTipLabel">ملاحظة تقنية:</strong>
+                <span id="pro-tip-text"></span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <button onclick="markSelfResolved()" class="w-full py-3 px-4 rounded-xl bg-brand hover:bg-brandDark text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span data-i18n="btnSolved">نعم، تم حل المشكلة بنجاح</span>
+              </button>
+
+              <button onclick="scrollToTicketForm()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-amber-50 text-ink border border-subtle hover:border-amber-300 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                <span data-i18n="btnEscalate">لم تُحل المشكلة — إرسال تذكرة للـ IT</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: Frontend Ticket Submission + Simulated IT Admin Backend Queue -->
+  <section id="ticket-backend" class="py-8 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-accent" data-i18n="step3Label">الخطوة الثالثة: نظام التذاكر (Frontend + Admin Backend)</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-ink" data-i18n="step3Title">إرسال بلاغ صيانة ومتابعة حالة التذاكر</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left/Start: Teacher Ticket Creation Form -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-subtle p-6 sm:p-7 shadow-soft">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-lg font-bold text-ink" data-i18n="formTitle">نموذج فتح تذكرة دعم فني</h3>
+            <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-100 text-muted font-medium" data-i18n="formTeacherTag">واجهة المعلم</span>
+          </div>
+
+          <form id="ticket-form" onsubmit="submitTicket(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblTeacherName">اسم المعلم / المعلمة *</label>
+              <input type="text" id="inp-teacher" required placeholder="مثال: أ. سارة المنصور" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblRoom">رقم الغرفة (Room) *</label>
+                <input type="text" id="inp-room" required placeholder="مثال: Room 204" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblClass">اسم الصف / الشعبة *</label>
+                <input type="text" id="inp-class" required placeholder="مثال: Grade 8-B" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblCategory">تصنيف المشكلة</label>
+                <select id="inp-category" onchange="syncFormSubissues()" class="w-full px-3 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblPriority">درجة الأهمية</label>
+                <select id="inp-priority" class="w-full px-3 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm">
+                  <option value="high" data-i18n="prioHigh">عاجل (حصة جارية الآن)</option>
+                  <option value="medium" selected data-i18n="prioMed">متوسط</option>
+                  <option value="low" data-i18n="prioLow">عادي</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblSubissue">نوع العطل المحدد</label>
+              <input type="text" id="inp-subissue" required class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblNotes">تفاصيل إضافية (اختياري)</label>
+              <textarea id="inp-notes" rows="2" placeholder="اكتب أي ملاحظة إضافية أو رسالة خطأ ظهرت على الشاشة..." class="w-full px-3.5 py-2 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm"></textarea>
+            </div>
+
+            <div class="p-3 rounded-xl bg-zinc-50 border border-subtle flex items-center justify-between text-xs">
+              <span class="text-muted" data-i18n="checkedStepsLabel">الخطوات التي تم فحصها قبل الإرسال:</span>
+              <span id="form-checked-summary" class="font-bold text-brandDark">0 / 0</span>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-ink hover:bg-zinc-800 text-white font-semibold text-sm transition-colors shadow-xs" data-i18n="btnSubmitTicket">
+              إرسال التذكرة إلى IT Admin
+            </button>
+          </form>
+        </div>
+
+        <!-- Right/End: Simulated IT Admin Backend Queue -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-subtle p-6 sm:p-7 shadow-soft">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-subtle">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-bold text-ink" data-i18n="adminQueueTitle">لوحة تحكم التذاكر (IT Admin Queue)</h3>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">LocalStorage DB</span>
+              </div>
+              <p class="text-xs text-muted mt-0.5" data-i18n="adminQueueSub">تصل التذاكر هنا فوراً مع ملخص الخطوات التي جربها المعلم</p>
+            </div>
+
+            <div class="flex items-center gap-1.5 bg-alabaster p-1 rounded-xl border border-subtle">
+              <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-ink shadow-2xs" data-i18n="filterAll">الكل</button>
+              <button onclick="setFilter('open')" id="filter-open" class="px-3 py-1 rounded-lg text-xs font-semibold text-muted hover:text-ink" data-i18n="filterOpen">مفتوحة</button>
+              <button onclick="setFilter('resolved')" id="filter-resolved" class="px-3 py-1 rounded-lg text-xs font-semibold text-muted hover:text-ink" data-i18n="filterResolved">محلولة</button>
+            </div>
+          </div>
+
+          <div id="tickets-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+            <!-- Tickets rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-ink text-white text-sm font-medium shadow-xl">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg"></span>
+  </div>
 
   <script>
-    const FAULTS = {
-      smartboard_pc: {
-        topic: "SMART Board PC & Power",
-        priority: "High",
-        visualTitle: "PC & UPS Power Light Check",
-        visualDesc: "Check if the UPS and PC power lights are glowing (lighting) or completely dark (no lighting).",
-        svg: `
-          <svg width="136" height="82" viewBox="0 0 136 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="14" width="44" height="54" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
-            <circle cx="22" cy="26" r="4" fill="#22c55e"/>
-            <text x="16" y="42" fill="#cbd5e1" font-size="8" font-family="Inter, sans-serif">UPS</text>
-            <rect x="66" y="18" width="60" height="44" rx="5" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
-            <circle cx="77" cy="52" r="3.5" fill="#38bdf8"/>
-            <text x="84" y="40" fill="#e2e8f0" font-size="8" font-family="Inter, sans-serif">SMART PC</text>
-            <path d="M54 40H66" stroke="#94a3b8" stroke-width="2"/>
-          </svg>
-        `,
-        steps: [
-          "Check if the UPS (battery backup) has a power light (lighting) or no light at all; restart the UPS if needed.",
-          "Check if the SMART Board PC power LED is lighting; if no light appears, check power cable and outlet.",
-          "Perform a restart on the PC/UPS and verify the SMART Board display input is set to PC/HDMI."
-        ]
+    let currentLang = 'ar';
+    let selectedCategoryId = 'smartboard';
+    let selectedSubissueIndex = 0;
+    let checkedStepsState = {};
+    let currentTicketFilter = 'all';
+    let selfResolvedCount = parseInt(localStorage.getItem('edudesk_deflected') || '14', 10);
+
+    const i18n = {
+      ar: {
+        brandName: 'EduDesk IT',
+        brandSub: 'مركز الحلول السريعة للفصول الدراسية',
+        navIssues: 'الأعطال الشائعة',
+        navSteps: 'خطوات الحل',
+        navQueue: 'سجل التذاكر (IT Admin)',
+        btnOpenTicket: 'فتح تذكرة دعم',
+        heroBadge: 'بوابة الخدمة الذاتية ونظام التذاكر الذكي للمعلمين',
+        heroTitle: 'حلّ أعطال الفصل التقنية في ثوانٍ، أو أرسل تذكرة مباشرة لفريق الـ IT',
+        heroDesc: 'اختر الجهاز أو المشكلة التي تواجهك في الفصل لتظهر لك خطوات الفحص السريعة والمجربة. إذا استمرت المشكلة بعد تجربة الخطوات، يمكنك إرسال تذكرة فورية إلى لوحة تحكم الـ IT Admin مع تحديد رقم الغرفة والفصل.',
+        statSelfFixed: 'مشكلة حُلّت ذاتياً',
+        statOpenTickets: 'تذاكر مفتوحة حالياً',
+        statResolvedTickets: 'تذاكر تم إغلاقها',
+        step1Label: 'الخطوة الأولى',
+        step1Title: 'اختر نوع المشكلة التقنية في الفصل',
+        step1Hint: 'اضغط على أي بطاقة لعرض الحالات والحلول المخصصة لها',
+        step2Label: 'الخطوة الثانية: التشخيص والحل',
+        verifyBadge: 'تأكيد النتيجة',
+        didItWorkTitle: 'هل تم حل المشكلة بعد تجربة الخطوات؟',
+        didItWorkDesc: 'جرّب الخطوات الموضحة بالترتيب. إذا عاد الجهاز للعمل بشكل طبيعي اضغط "تم الحل"، أو أرسل تذكرة فورية ليصلك الدعم الفني في الفصل.',
+        proTipLabel: 'ملاحظة تقنية:',
+        btnSolved: 'نعم، تم حل المشكلة بنجاح',
+        btnEscalate: 'لم تُحل المشكلة — إرسال تذكرة للـ IT',
+        step3Label: 'الخطوة الثالثة: نظام التذاكر (Frontend + Admin Backend)',
+        step3Title: 'إرسال بلاغ صيانة ومتابعة حالة التذاكر',
+        formTitle: 'نموذج فتح تذكرة دعم فني',
+        formTeacherTag: 'واجهة المعلم',
+        lblTeacherName: 'اسم المعلم / المعلمة *',
+        lblRoom: 'رقم الغرفة (Room) *',
+        lblClass: 'اسم الصف / الشعبة *',
+        lblCategory: 'تصنيف المشكلة',
+        lblPriority: 'درجة الأهمية',
+        prioHigh: 'عاجل (حصة جارية الآن)',
+        prioMed: 'متوسط',
+        prioLow: 'عادي',
+        lblSubissue: 'نوع العطل المحدد',
+        lblNotes: 'تفاصيل إضافية (اختياري)',
+        checkedStepsLabel: 'الخطوات التي تم فحصها قبل الإرسال:',
+        btnSubmitTicket: 'إرسال التذكرة إلى IT Admin',
+        adminQueueTitle: 'لوحة تحكم التذاكر (IT Admin Queue)',
+        adminQueueSub: 'تصل التذاكر هنا فوراً مع ملخص الخطوات التي جربها المعلم',
+        filterAll: 'الكل',
+        filterOpen: 'مفتوحة',
+        filterResolved: 'محلولة',
+        statusOpen: 'قيد المعالجة',
+        statusResolved: 'تم الحل',
+        btnMarkResolved: 'إغلاق التذكرة (تم الحل)',
+        btnReopen: 'إعادة فتح',
+        btnDelete: 'حذف',
+        emptyTickets: 'لا توجد تذاكر في هذا القسم حالياً.',
+        toastSolved: 'رائع! تم تسجيل حل المشكلة ذاتياً وتحديث الإحصائيات.',
+        toastSubmitted: 'تم إرسال التذكرة بنجاح إلى قائمة الـ IT Admin!',
+        toastUpdated: 'تم تحديث حالة التذكرة.',
+        stepsCountSuffix: 'خطوات'
       },
-      printer: {
-        topic: "Printer Hardware & Queue",
-        priority: "Low",
-        visualTitle: "Printer Cable, Lights & Paper Check",
-        visualDesc: "Verify power/ready lights, cable connection, paper tray, and print queue status.",
-        svg: `
-          <svg width="136" height="82" viewBox="0 0 136 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="34" y="10" width="68" height="18" rx="2" fill="#e2e8f0" stroke="#64748b"/>
-            <rect x="22" y="26" width="92" height="34" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
-            <circle cx="98" cy="36" r="3.5" fill="#22c55e"/>
-            <rect x="38" y="52" width="60" height="18" rx="2" fill="#ffffff" stroke="#94a3b8"/>
-            <text x="32" y="42" fill="#e2e8f0" font-size="8" font-family="Inter, sans-serif">PRINTER</text>
-          </svg>
-        `,
-        steps: [
-          "Check the USB or network cable connecting the printer and verify power/ready indicator lights are on.",
-          "Open the cover to check for paper jams, confirm paper is loaded, and check error lights.",
-          "Check the computer print queue to ensure the job is not paused and the right printer is selected."
-        ]
-      },
-      internet: {
-        topic: "Device Internet & Network",
-        priority: "Critical",
-        visualTitle: "Network Port LED & Wi-Fi Check",
-        visualDesc: "Check if the Ethernet port LED is lighting or blinking, or if Wi-Fi is connected.",
-        svg: `
-          <svg width="136" height="82" viewBox="0 0 136 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="16" width="96" height="50" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
-            <rect x="32" y="28" width="26" height="22" rx="3" fill="#1e293b" stroke="#94a3b8"/>
-            <circle cx="70" cy="34" r="3.5" fill="#22c55e"/>
-            <circle cx="70" cy="46" r="3.5" fill="#f59e0b"/>
-            <text x="80" y="42" fill="#e2e8f0" font-size="8" font-family="Inter, sans-serif">LAN / Wi-Fi</text>
-          </svg>
-        `,
-        steps: [
-          "If using a cable, check if the Ethernet port light (LED) is lighting or blinking; reseat the cable if dark.",
-          "If using Wi-Fi, toggle Wi-Fi off and on and test whether another device in the room has internet.",
-          "Restart the device network connection and note whether the whole room is affected."
-        ]
-      },
-      obs: {
-        topic: "OBS & PC Mode",
-        priority: "High",
-        visualTitle: "OBS Studio & PC Mode Check",
-        visualDesc: "Ensure OBS is turned on, active source is selected, and display is switched to PC Mode.",
-        svg: `
-          <svg width="136" height="82" viewBox="0 0 136 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="22" y="14" width="92" height="52" rx="6" fill="#0f172a" stroke="#2563eb" stroke-width="1.5"/>
-            <circle cx="68" cy="40" r="13" stroke="#38bdf8" stroke-width="2.5"/>
-            <circle cx="68" cy="40" r="5" fill="#38bdf8"/>
-            <text x="48" y="75" fill="#64748b" font-size="8" font-family="Inter, sans-serif">OBS / PC MODE</text>
-          </svg>
-        `,
-        steps: [
-          "Turn on OBS Studio and verify the Scene and Display/Window source are visible.",
-          "Switch the display/presentation device to PC Mode and check the active input.",
-          "Test scene switching and restart OBS if the preview freezes."
-        ]
+      en: {
+        brandName: 'EduDesk IT',
+        brandSub: 'Classroom Quick-Fix & Ticket Hub',
+        navIssues: 'Common Issues',
+        navSteps: 'Guided Fixes',
+        navQueue: 'Ticket Queue (IT Admin)',
+        btnOpenTicket: 'Open Support Ticket',
+        heroBadge: 'Teacher Self-Service & Smart IT Ticketing Portal',
+        heroTitle: 'Fix classroom tech glitches in seconds, or dispatch a ticket to IT',
+        heroDesc: 'Select the classroom device or issue below to follow verified step-by-step checks. If the issue persists after trying the steps, escalate a ticket directly to the IT Admin console with your room and class details.',
+        statSelfFixed: 'Self-Resolved Issues',
+        statOpenTickets: 'Open Tickets',
+        statResolvedTickets: 'Resolved Tickets',
+        step1Label: 'Step 1',
+        step1Title: 'Select the Classroom Technical Issue',
+        step1Hint: 'Click any tile to view specific scenarios and troubleshooting steps',
+        step2Label: 'Step 2: Guided Troubleshooting',
+        verifyBadge: 'Verify Outcome',
+        didItWorkTitle: 'Did these steps resolve the issue?',
+        didItWorkDesc: 'Follow the checklist in order. If everything works normally now, mark it resolved—otherwise submit a ticket for on-site IT support.',
+        proTipLabel: 'IT Admin Note:',
+        btnSolved: 'Yes, Issue Resolved',
+        btnEscalate: 'Still Not Working — Send IT Ticket',
+        step3Label: 'Step 3: Ticketing System (Frontend + Admin Backend)',
+        step3Title: 'Submit a Support Ticket & Monitor Admin Queue',
+        formTitle: 'Create IT Support Ticket',
+        formTeacherTag: 'Teacher View',
+        lblTeacherName: 'Teacher Name *',
+        lblRoom: 'Room Number *',
+        lblClass: 'Class / Section *',
+        lblCategory: 'Issue Category',
+        lblPriority: 'Priority Level',
+        prioHigh: 'Urgent (Class in Session)',
+        prioMed: 'Medium',
+        prioLow: 'Low',
+        lblSubissue: 'Specific Issue',
+        lblNotes: 'Additional Notes (Optional)',
+        checkedStepsLabel: 'Troubleshooting steps verified:',
+        btnSubmitTicket: 'Submit Ticket to IT Admin',
+        adminQueueTitle: 'IT Admin Ticket Queue',
+        adminQueueSub: 'Tickets arrive here immediately with teacher troubleshooting logs',
+        filterAll: 'All',
+        filterOpen: 'Open',
+        filterResolved: 'Resolved',
+        statusOpen: 'Open',
+        statusResolved: 'Resolved',
+        btnMarkResolved: 'Mark Resolved',
+        btnReopen: 'Reopen',
+        btnDelete: 'Delete',
+        emptyTickets: 'No tickets found in this view.',
+        toastSolved: 'Great! Logged as self-resolved and updated stats.',
+        toastSubmitted: 'Ticket submitted to the IT Admin queue!',
+        toastUpdated: 'Ticket status updated.',
+        stepsCountSuffix: 'steps'
       }
     };
 
-    let tickets = JSON.parse(localStorage.getItem("campusops_visual_tickets") || "null") || [
+    const categoriesData = [
       {
-        id: "TKT-5101",
-        teacher: "Nadia Mansour",
-        room: "Room 204",
-        section: "Middle School",
-        description: "SMART Board PC not turning on; UPS light is off.",
-        topic: "SMART Board PC & Power",
-        priority: "High",
-        status: "Open",
-        triedSteps: [
-          "Check if the UPS (battery backup) has a power light (lighting) or no light at all; restart the UPS if needed."
+        id: 'smartboard',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+        ar: {
+          title: 'السمارت بورد (Smart Board)',
+          tag: 'Android & OPS PC',
+          desc: 'حلول تعليق الشاشة (Factory Reset) وأعطال نظام الويندوز المدمج (OPS).'
+        },
+        en: {
+          title: 'Smart Board',
+          tag: 'Android & OPS PC',
+          desc: 'Fixes for screen freezing (Factory Reset) and built-in OPS PC mode failures.'
+        },
+        subissues: [
+          {
+            ar: {
+              title: 'السمارت بورد يعلّق أو لا يستجيب للمس',
+              tip: 'إجراء Factory Reset يعيد ضبط نظام الأندرويد في السمارت بورد ويعمل إعادة تشغيل تلقائية لحل التعليق.',
+              steps: [
+                'افتح قائمة الإعدادات (Settings) في نظام السمارت بورد.',
+                'انتقل إلى قسم النظام (System).',
+                'اختر إعادة ضبط المصنع (Factory Reset) وأكّد العملية.',
+                'انتظر حتى يقوم السمارت بورد بعمل Restart تلقائي ويعود للعمل بسلاسة.'
+              ]
+            },
+            en: {
+              title: 'Smart Board is freezing or unresponsive',
+              tip: 'Performing a Factory Reset refreshes the Smart Board Android OS and automatically restarts the board.',
+              steps: [
+                'Open Settings on the Smart Board.',
+                'Navigate to System.',
+                'Select Factory Reset and confirm the prompt.',
+                'Wait for the Smart Board to automatically restart and boot back up.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'خيار الـ PC لا يعمل (مشكلة OPS)',
+              tip: 'وحدة الـ OPS هي الكمبيوتر المدمج داخل السمارت بورد؛ يجب التأكد من إضاءة لمبة التشغيل الخاصة بها.',
+              steps: [
+                'تأكد أن جهاز الـ OPS المثبّت في جانب/خلف السمارت بورد شغّال (اللمبة مضيئة).',
+                'إذا كان الـ OPS طافئاً، اضغط زر التشغيل الخاص به لتشغيله.',
+                'إذا كان شغالاً لكن الشاشة سوداء أو لا يفتح نظام الكمبيوتر، اعمل Restart للـ OPS.',
+                'تأكد من اختيار مصدر الإدخال (Input / Source) على خيار PC / OPS.'
+              ]
+            },
+            en: {
+              title: 'PC Mode is broken / not loading (OPS Issue)',
+              tip: 'The OPS module runs the Windows PC environment inside the Smart Board.',
+              steps: [
+                'Check the OPS unit slotted into the Smart Board to verify it is powered ON.',
+                'If the OPS is off, press its power button to boot the PC system.',
+                'If it is on but frozen/blank, restart the OPS unit and test again.',
+                'Verify the Smart Board Input/Source is switched to PC / OPS.'
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'printer',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+        ar: {
+          title: 'الطابعة (Printer)',
+          tag: 'طباعة وشبكة',
+          desc: 'الطابعة لا تطبع، تطبع ورقاً فارغاً، أو غير متصلة بالشبكة.'
+        },
+        en: {
+          title: 'Printer',
+          tag: 'Print & Network',
+          desc: 'Printer offline, blank pages, or paper jam troubleshooting.'
+        },
+        subissues: [
+          {
+            ar: {
+              title: 'الطابعة لا تطبع أو تظهر Offline',
+              tip: 'تأكد من اختيار اسم الطابعة الصحيح الخاص بالقسم وليس طابعة افتراضية مثل Microsoft Print to PDF.',
+              steps: [
+                'تأكد أن الطابعة موصولة بالكهرباء وتعمل بدون رسائل تحذير على شاشتها.',
+                'تأكد من توصيل سلك الشبكة (Ethernet) أو اتصال الطابعة بالواي فاي.',
+                'من الكمبيوتر اختر الطابعة الصحيحة وتأكد أنها ليست على وضع Use Printer Offline.',
+                'أعد تشغيل الطابعة (Off ثم On) وأعد إرسال أمر الطباعة.'
+              ]
+            },
+            en: {
+              title: 'Printer not printing or showing Offline',
+              tip: 'Verify the exact classroom/department printer is selected rather than a virtual PDF printer.',
+              steps: [
+                'Verify the printer is powered on with no warning alerts on its display.',
+                'Check that the network cable (Ethernet) or Wi-Fi connection is active.',
+                'Ensure "Use Printer Offline" is unchecked in the Windows print queue.',
+                'Power-cycle the printer (Off/On) and resend the print job.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'الطابعة تطبع ورقاً فارغاً (Blank Pages)',
+              tip: 'غالباً ما يكون السبب نفاد الحبر أو وجود شريط حماية على خرطوشة الحبر الجديدة.',
+              steps: [
+                'افتح غطاء الطابعة وتأكد من وجود حبر (Toner / Ink) كافٍ.',
+                'أخرج خرطوشة الحبر وهزّها بلطف أفقياً ثم أعد تركيبها بإحكام.',
+                'تأكد من عدم وجود ورق محشور أو شريط برتقالي عالق على الحبر.',
+                'اطبع صفحة اختبار (Test Page) للتأكد من وضوح الطباعة.'
+              ]
+            },
+            en: {
+              title: 'Printer outputs blank pages',
+              tip: 'Usually caused by an empty toner cartridge or protective seal left on a new cartridge.',
+              steps: [
+                'Open the printer cover and check toner/ink levels.',
+                'Remove the toner cartridge, gently rock it side-to-side, and reseat it.',
+                'Verify no protective tape remains on the cartridge drum.',
+                'Run a Test Page print to verify output quality.'
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'internet',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>`,
+        ar: {
+          title: 'الإنترنت والشبكة (Internet)',
+          tag: 'Ethernet & Wi-Fi',
+          desc: 'انقطاع الإنترنت عن السمارت بورد أو جهاز الكمبيوتر في الفصل.'
+        },
+        en: {
+          title: 'Internet & Network',
+          tag: 'Ethernet & Wi-Fi',
+          desc: 'No internet access on Smart Board or classroom desktop PC.'
+        },
+        subissues: [
+          {
+            ar: {
+              title: 'لا يوجد إنترنت في الفصل',
+              tip: 'في الفصول الدراسية يُفضّل الاعتماد على كيبل الشبكة (Ethernet) وإغلاق الواي فاي لتجنب التعارض.',
+              steps: [
+                'تأكد أن لمبة منفذ الإنترنت (Internet Lighting) مضيئة عند مدخل السلك.',
+                'تأكد أن كيبل الإنترنت موصول بإحكام في مقبس الجدار وفي السمارت بورد/الكمبيوتر.',
+                'افتح إعدادات الشبكة واجعل الـ Wi-Fi في وضع إيقاف (OFF).',
+                'تأكد أن خيار السلكي (Ethernet) في وضع تشغيل (ON) ثم افتح المتصفح للتجربة.'
+              ]
+            },
+            en: {
+              title: 'No internet connection in classroom',
+              tip: 'Wired Ethernet provides stable classroom connectivity; disable Wi-Fi to avoid routing conflicts.',
+              steps: [
+                'Check that the Ethernet port link light (Internet lighting) is blinking.',
+                'Confirm the Ethernet cable is firmly plugged into both the wall jack and the board/PC.',
+                'Open Network Settings and switch Wi-Fi to OFF.',
+                'Ensure Ethernet is switched ON and test loading a webpage.'
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'password',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>`,
+        ar: {
+          title: 'الحساب وكلمة المرور (Password)',
+          tag: 'تسجيل الدخول',
+          desc: 'نسيان كلمة المرور، قفل الحساب، أو تعذر الدخول للمنصة.'
+        },
+        en: {
+          title: 'Account & Password',
+          tag: 'Login & Access',
+          desc: 'Forgotten password, locked account, or portal sign-in errors.'
+        },
+        subissues: [
+          {
+            ar: {
+              title: 'نسيت كلمة المرور أو الحساب مقفل (Locked)',
+              tip: 'إدخال كلمة المرور بشكل خاطئ أكثر من 5 مرات يقفل الحساب مؤقتاً لحمايته.',
+              steps: [
+                'تأكد أن زر الحروف الكبيرة (Caps Lock) مغلق وأن لغة لوحة المفاتيح إنجليزية (EN).',
+                'أعد تشغيل الجهاز (Restart) لتحديث جلسة الدخول على الشبكة.',
+                'إذا استمرت رسالة كلمة المرور خاطئة أو الحساب مقفل، أرسل تذكرة لعمل Password Reset.'
+              ]
+            },
+            en: {
+              title: 'Forgot password or account locked',
+              tip: 'More than 5 failed login attempts temporarily locks the domain account.',
+              steps: [
+                'Verify Caps Lock is OFF and the keyboard input language is set to English (EN).',
+                'Restart the PC to refresh domain authentication.',
+                'If the account remains locked or password is forgotten, submit a ticket for a Password Reset.'
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'pc',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 12h6"/></svg>`,
+        ar: {
+          title: 'كمبيوتر الفصل والآي بي فون (PC & IP Phone)',
+          tag: 'أجهزة المكتب',
+          desc: 'بطء الكمبيوتر، عدم وجود صوت، أو تعطل هاتف الفصل الداخلي.'
+        },
+        en: {
+          title: 'Classroom PC & IP Phone',
+          tag: 'Desk Hardware',
+          desc: 'PC sluggishness, audio routing, or IP phone dial-tone issues.'
+        },
+        subissues: [
+          {
+            ar: {
+              title: 'الكمبيوتر بطيء أو لا يوجد صوت',
+              tip: 'تأكد من اختيار مخرج الصوت الصحيح (السماعات الخارجية أو السمارت بورد) من أيقونة الصوت.',
+              steps: [
+                'اضغط على أيقونة الصوت بجانب الساعة واختر السماعة الصحيحة (Speakers / Smart Board).',
+                'تأكد من توصيل سلك الصوت (AUX / HDMI) بإحكام وعدم وجود كتم (Mute).',
+                'أغلق البرامج غير المستخدمة واعمل Restart للكمبيوتر.'
+              ]
+            },
+            en: {
+              title: 'PC is slow or has no audio',
+              tip: 'Check the Windows taskbar audio output selector to ensure external speakers are active.',
+              steps: [
+                'Click the speaker icon on the taskbar and select the correct output device.',
+                'Verify AUX/HDMI audio cables are firmly connected and unmuted.',
+                'Close unused applications and restart the PC.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'الآي بي فون (IP Phone) لا يستقبل أو يرسل مكالمات',
+              tip: 'يعمل الآي بي فون عبر كيبل الشبكة (PoE)؛ فصل السلك وإعادته يعيد تشغيل الهاتف.',
+              steps: [
+                'تأكد أن شاشة الهاتف مضيئة وأن زر عدم الإزعاج (DND) غير مفعّل.',
+                'افصل سلك الشبكة (LAN) من خلف الهاتف لمدة 5 ثوانٍ ثم أعد توصيله.',
+                'انتظر دقيقة حتى يأخذ الهاتف رقم التحويلة (Extension) ويعود للعمل.'
+              ]
+            },
+            en: {
+              title: 'IP Phone not receiving or placing calls',
+              tip: 'IP Phones run on Power-over-Ethernet (PoE); replugging the LAN cable reboots the phone.',
+              steps: [
+                'Check that the phone screen is lit and Do Not Disturb (DND) is disabled.',
+                'Unplug the LAN cable from the back of the phone for 5 seconds, then reconnect.',
+                'Wait 60 seconds for the extension number to re-register.'
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'display',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
+        ar: {
+          title: 'الشاشة والعرض (Display & HDMI)',
+          tag: 'صورة وكوابل',
+          desc: 'رسالة No Signal، عدم تطابق الشاشة، أو اهتزاز الصورة.'
+        },
+        en: {
+          title: 'Display & HDMI',
+          tag: 'Video & Cables',
+          desc: 'No Signal message, duplicate/extend screen settings, or flickering.'
+        },
+        subissues: [
+          {
+            ar: {
+              title: 'الشاشة سوداء وتظهر رسالة No Signal',
+              tip: 'استخدم اختصار Windows + P للتبديل السريع بين وضع التكرار (Duplicate) والتمديد.',
+              steps: [
+                'تأكد أن الشاشة موصولة بالكهرباء ولمبة التشغيل مضيئة.',
+                'افصل كيبل HDMI / DisplayPort من الطرفين وأعد تثبيته بإحكام.',
+                'من لوحة المفاتيح اضغط (Windows + P) واختر Duplicate لعرض الصورة.'
+              ]
+            },
+            en: {
+              title: 'Screen is black / shows "No Signal"',
+              tip: 'Press Windows + P to quickly toggle between Duplicate and Extend display modes.',
+              steps: [
+                'Verify the display power cable is connected and the power LED is lit.',
+                'Unplug and firmly reseat the HDMI / DisplayPort cable at both ends.',
+                'Press Windows + P on the keyboard and select Duplicate.'
+              ]
+            }
+          }
         ]
       }
     ];
 
-    let currentFaultKey = "smartboard_pc";
-    let checkedSteps = [];
-    let activeFilterStatus = "ALL";
+    const defaultTickets = [
+      {
+        id: 'TKT-1042',
+        teacher: 'أ. ريم العتيبي',
+        room: 'Room 108',
+        className: 'Grade 5-A',
+        categoryId: 'smartboard',
+        subissue: 'خيار الـ PC لا يعمل (مشكلة OPS)',
+        priority: 'high',
+        notes: 'تم تشغيل الـ OPS وعمل Restart لكن لا يزال يعطي شاشة سوداء.',
+        checkedSteps: '4 / 4',
+        status: 'open',
+        createdAt: '08:15 AM'
+      },
+      {
+        id: 'TKT-1041',
+        teacher: 'أ. طارق الحربي',
+        room: 'Room 212',
+        className: 'Grade 9-C',
+        categoryId: 'printer',
+        subissue: 'الطابعة لا تطبع أو تظهر Offline',
+        priority: 'medium',
+        notes: 'طابعة قسم العلوم لا تستجيب لأوامر الطباعة.',
+        checkedSteps: '4 / 4',
+        status: 'resolved',
+        createdAt: '07:45 AM'
+      }
+    ];
+
+    let tickets = JSON.parse(localStorage.getItem('edudesk_tickets') || 'null') || defaultTickets;
 
     function saveTickets() {
-      localStorage.setItem("campusops_visual_tickets", JSON.stringify(tickets));
+      localStorage.setItem('edudesk_tickets', JSON.stringify(tickets));
+      updateStats();
     }
 
-    function showToast(msg) {
-      const box = document.getElementById("toastContainer");
-      const div = document.createElement("div");
-      div.className = "toast";
-      div.textContent = msg;
-      box.appendChild(div);
-      setTimeout(() => div.remove(), 3000);
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+      applyTranslations();
+      renderCategories();
+      renderStudio();
+      populateCategoryDropdown();
+      renderTickets();
     }
 
-    function detectFault(text) {
-      const t = (text || "").toLowerCase();
-      if (t.includes("print")) return "printer";
-      if (t.includes("internet") || t.includes("wifi") || t.includes("wi-fi") || t.includes("network") || t.includes("lan")) return "internet";
-      if (t.includes("obs") || t.includes("pc mode")) return "obs";
-      if (t.includes("smart") || t.includes("pc") || t.includes("ups") || t.includes("board") || t.includes("power")) return "smartboard_pc";
-      return currentFaultKey;
+    function applyTranslations() {
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
     }
 
-    function renderFaultGuide() {
-      const f = FAULTS[currentFaultKey];
-      document.getElementById("topicTitle").textContent = `Guided Checks: ${f.topic}`;
-      const badge = document.getElementById("topicBadge");
-      badge.textContent = `${f.priority} Priority`;
-      badge.className = `badge b-${f.priority.toLowerCase()}`;
-
-      document.getElementById("visualIllustration").innerHTML = f.svg;
-      document.getElementById("visualTitle").textContent = f.visualTitle;
-      document.getElementById("visualDesc").textContent = f.visualDesc;
-
-      const bar = document.getElementById("selfFixBar");
-      if (checkedSteps.length > 0) bar.classList.remove("hidden");
-      else bar.classList.add("hidden");
-
-      document.getElementById("stepsList").innerHTML = f.steps.map((step, idx) => {
-        const isChecked = checkedSteps.includes(idx);
+    function renderCategories() {
+      const grid = document.getElementById('category-grid');
+      grid.innerHTML = categoriesData.map(cat => {
+        const active = cat.id === selectedCategoryId;
+        const localized = cat[currentLang];
         return `
-          <li class="step-item ${isChecked ? "checked" : ""}" onclick="toggleCheck(${idx})">
-            <input type="checkbox" ${isChecked ? "checked" : ""} onclick="event.stopPropagation(); toggleCheck(${idx});" />
-            <span class="step-text">${step}</span>
-          </li>
+          <button onclick="selectCategory('${cat.id}')" class="issue-card text-start p-5 rounded-2xl border ${active ? 'active border-brand bg-white' : 'border-subtle bg-white/80 hover:bg-white'} flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl ${active ? 'bg-brand text-white' : 'bg-alabaster text-ink'} flex items-center justify-center shrink-0 transition-colors">
+              ${cat.icon}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-zinc-100 text-muted">${localized.tag}</span>
+                <span class="text-xs text-muted">${cat.subissues.length} ${currentLang === 'ar' ? 'حالات' : 'cases'}</span>
+              </div>
+              <h3 class="font-bold text-base text-ink mt-1.5 truncate">${localized.title}</h3>
+              <p class="text-xs text-muted mt-1 line-clamp-2 leading-relaxed">${localized.desc}</p>
+            </div>
+          </button>
         `;
-      }).join("");
+      }).join('');
     }
 
-    window.toggleCheck = function (idx) {
-      if (checkedSteps.includes(idx)) {
-        checkedSteps = checkedSteps.filter(i => i !== idx);
-      } else {
-        checkedSteps.push(idx);
-      }
-      renderFaultGuide();
-    };
+    function selectCategory(catId) {
+      selectedCategoryId = catId;
+      selectedSubissueIndex = 0;
+      renderCategories();
+      renderStudio();
+      populateCategoryDropdown();
+    }
 
-    window.loadFault = function (key) {
-      const samples = {
-        smartboard_pc: { name: "Sarah Al-Harbi", room: "Room 204", section: "Middle School", desc: "SMART Board PC not turning on, checking UPS lighting and restart." },
-        printer: { name: "Lina Darwish", room: "Room 108", section: "Administration", desc: "Printer not printing, checking cable, lights, and queue." },
-        internet: { name: "Tariq Al-Zahrani", room: "Lab 2", section: "Computer & Science Labs", desc: "No internet on device, checking port lighting and Wi-Fi." },
-        obs: { name: "Omar Al-Ghamdi", room: "Room 302", section: "Upper School", desc: "OBS PC mode not showing display source." }
+    function selectSubissue(idx) {
+      selectedSubissueIndex = idx;
+      renderStudio();
+      syncFormInputsWithCurrentSelection();
+    }
+
+    function getStepKey(catId, subIdx, stepIdx) {
+      return `${catId}_${subIdx}_${stepIdx}`;
+    }
+
+    function toggleStep(stepIdx) {
+      const key = getStepKey(selectedCategoryId, selectedSubissueIndex, stepIdx);
+      checkedStepsState[key] = !checkedStepsState[key];
+      updateChecklistProgress();
+    }
+
+    function updateChecklistProgress() {
+      const cat = categoriesData.find(c => c.id === selectedCategoryId);
+      const sub = cat.subissues[selectedSubissueIndex];
+      const total = sub[currentLang].steps.length;
+      let checked = 0;
+      for (let i = 0; i < total; i++) {
+        if (checkedStepsState[getStepKey(selectedCategoryId, selectedSubissueIndex, i)]) checked++;
+      }
+      const text = `${checked} / ${total}`;
+      document.getElementById('checklist-progress-text').textContent = text;
+      document.getElementById('form-checked-summary').textContent = text;
+    }
+
+    function renderStudio() {
+      const cat = categoriesData.find(c => c.id === selectedCategoryId);
+      const localizedCat = cat[currentLang];
+      const sub = cat.subissues[selectedSubissueIndex][currentLang];
+
+      document.getElementById('selected-cat-icon').innerHTML = cat.icon;
+      document.getElementById('selected-cat-tag').textContent = localizedCat.tag;
+      document.getElementById('selected-cat-title').textContent = localizedCat.title;
+      document.getElementById('selected-cat-desc').textContent = localizedCat.desc;
+
+      // Render sub-issue tabs
+      const tabsEl = document.getElementById('subissue-tabs');
+      tabsEl.innerHTML = cat.subissues.map((s, idx) => {
+        const isActive = idx === selectedSubissueIndex;
+        return `
+          <button onclick="selectSubissue(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive ? 'bg-ink text-white shadow-2xs' : 'bg-white text-muted border border-subtle hover:text-ink'}">
+            ${s[currentLang].title}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('subissue-heading').textContent = sub.title;
+      document.getElementById('pro-tip-text').textContent = sub.tip;
+
+      const stepsContainer = document.getElementById('steps-container');
+      stepsContainer.innerHTML = sub.steps.map((stepText, idx) => {
+        const key = getStepKey(selectedCategoryId, selectedSubissueIndex, idx);
+        const isChecked = !!checkedStepsState[key];
+        return `
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-subtle bg-alabaster/50 hover:bg-alabaster cursor-pointer transition-colors">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleStep(${idx})" class="step-checkbox mt-1 w-4 h-4 rounded border-zinc-300 text-brand focus:ring-brand accent-teal-600" />
+            <div class="step-label flex-1 text-sm leading-relaxed text-ink">
+              <span class="inline-block font-bold text-brandDark ml-1.5 mr-1.5">${idx + 1}.</span>
+              ${stepText}
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      updateChecklistProgress();
+      syncFormInputsWithCurrentSelection();
+    }
+
+    function populateCategoryDropdown() {
+      const sel = document.getElementById('inp-category');
+      sel.innerHTML = categoriesData.map(c => `
+        <option value="${c.id}" ${c.id === selectedCategoryId ? 'selected' : ''}>${c[currentLang].title}</option>
+      `).join('');
+      syncFormInputsWithCurrentSelection();
+    }
+
+    function syncFormSubissues() {
+      const catId = document.getElementById('inp-category').value;
+      const cat = categoriesData.find(c => c.id === catId);
+      if (cat && cat.subissues[0]) {
+        document.getElementById('inp-subissue').value = cat.subissues[0][currentLang].title;
+      }
+    }
+
+    function syncFormInputsWithCurrentSelection() {
+      const sel = document.getElementById('inp-category');
+      if (sel) sel.value = selectedCategoryId;
+      const cat = categoriesData.find(c => c.id === selectedCategoryId);
+      if (cat && cat.subissues[selectedSubissueIndex]) {
+        document.getElementById('inp-subissue').value = cat.subissues[selectedSubissueIndex][currentLang].title;
+      }
+    }
+
+    function markSelfResolved() {
+      selfResolvedCount++;
+      localStorage.setItem('edudesk_deflected', String(selfResolvedCount));
+      updateStats();
+      showToast(i18n[currentLang].toastSolved);
+    }
+
+    function scrollToTicketForm() {
+      document.getElementById('ticket-backend').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('inp-teacher').focus();
+    }
+
+    function submitTicket(e) {
+      e.preventDefault();
+      const teacher = document.getElementById('inp-teacher').value.trim();
+      const room = document.getElementById('inp-room').value.trim();
+      const className = document.getElementById('inp-class').value.trim();
+      const categoryId = document.getElementById('inp-category').value;
+      const priority = document.getElementById('inp-priority').value;
+      const subissue = document.getElementById('inp-subissue').value.trim();
+      const notes = document.getElementById('inp-notes').value.trim();
+      const checkedSteps = document.getElementById('form-checked-summary').textContent;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const newTicket = {
+        id: 'TKT-' + Math.floor(1050 + Math.random() * 8900),
+        teacher,
+        room,
+        className,
+        categoryId,
+        subissue,
+        priority,
+        notes,
+        checkedSteps,
+        status: 'open',
+        createdAt: timeStr
       };
-      const s = samples[key];
-      document.getElementById("teacherName").value = s.name;
-      document.getElementById("roomNumber").value = s.room;
-      document.getElementById("schoolSection").value = s.section;
-      document.getElementById("issueDescription").value = s.desc;
-      currentFaultKey = key;
-      checkedSteps = [];
-      renderFaultGuide();
-    };
+
+      tickets.unshift(newTicket);
+      saveTickets();
+      renderTickets();
+
+      document.getElementById('inp-notes').value = '';
+      showToast(i18n[currentLang].toastSubmitted);
+    }
+
+    function toggleTicketStatus(id) {
+      tickets = tickets.map(t => {
+        if (t.id === id) {
+          return { ...t, status: t.status === 'open' ? 'resolved' : 'open' };
+        }
+        return t;
+      });
+      saveTickets();
+      renderTickets();
+      showToast(i18n[currentLang].toastUpdated);
+    }
+
+    function deleteTicket(id) {
+      tickets = tickets.filter(t => t.id !== id);
+      saveTickets();
+      renderTickets();
+    }
+
+    function setFilter(filter) {
+      currentTicketFilter = filter;
+      ['all', 'open', 'resolved'].forEach(f => {
+        const btn = document.getElementById('filter-' + f);
+        if (f === filter) {
+          btn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-ink shadow-2xs';
+        } else {
+          btn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-muted hover:text-ink';
+        }
+      });
+      renderTickets();
+    }
 
     function renderTickets() {
-      const openCount = tickets.filter(t => t.status !== "Resolved").length;
-      document.getElementById("sidebarOpenCount").textContent = openCount;
+      const container = document.getElementById('tickets-list');
+      const dict = i18n[currentLang];
 
-      const list = tickets.filter(t => activeFilterStatus === "ALL" || t.status === activeFilterStatus);
-      const tbody = document.getElementById("ticketsBody");
+      const filtered = tickets.filter(t => {
+        if (currentTicketFilter === 'all') return true;
+        return t.status === currentTicketFilter;
+      });
 
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:22px; color:var(--text-muted);">No tickets yet.</td></tr>`;
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-sm text-muted bg-alabaster/60 rounded-2xl border border-dashed border-subtle">${dict.emptyTickets}</div>`;
         return;
       }
 
-      tbody.innerHTML = list.map(t => {
-        const stClass = t.status === "Resolved" ? "b-resolved" : (t.status === "In Progress" ? "b-progress" : "b-open");
+      container.innerHTML = filtered.map(t => {
+        const cat = categoriesData.find(c => c.id === t.categoryId);
+        const catName = cat ? cat[currentLang].title : t.categoryId;
+        const isOpen = t.status === 'open';
+
+        const prioBadge = t.priority === 'high'
+          ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">${dict.prioHigh}</span>`
+          : t.priority === 'medium'
+          ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">${dict.prioMed}</span>`
+          : `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-zinc-100 text-zinc-600">${dict.prioLow}</span>`;
+
         return `
-          <tr onclick="openDrawer('${t.id}')">
-            <td><span class="tkt-code">${t.id}</span></td>
-            <td>
-              <span class="tkt-title">${t.teacher}</span>
-              <span class="tkt-sub">${t.room} • ${t.section}</span>
-            </td>
-            <td>
-              <span class="tkt-title">${t.description}</span>
-              <span class="tkt-sub">${t.topic}</span>
-            </td>
-            <td><span class="tkt-sub">${t.triedSteps.length} check(s)</span></td>
-            <td><span class="badge ${stClass}">${t.status}</span></td>
-          </tr>
+          <div class="p-4 rounded-2xl border ${isOpen ? 'border-subtle bg-alabaster/40' : 'border-emerald-200/70 bg-emerald-50/20'} transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-ink bg-white px-2 py-0.5 rounded border border-subtle">${t.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isOpen ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                  ${isOpen ? dict.statusOpen : dict.statusResolved}
+                </span>
+                ${prioBadge}
+              </div>
+              <span class="text-xs text-muted">${t.createdAt}</span>
+            </div>
+
+            <div class="mb-2">
+              <div class="text-sm font-bold text-ink">${t.subissue}</div>
+              <div class="text-xs text-muted mt-0.5">
+                <strong class="text-ink">${t.teacher}</strong> • ${t.room} (${t.className}) • <span class="text-brandDark font-medium">${catName}</span>
+              </div>
+            </div>
+
+            ${t.notes ? `<p class="text-xs text-muted bg-white p-2.5 rounded-xl border border-subtle mb-3">${t.notes}</p>` : ''}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-subtle/70 text-xs">
+              <span class="text-muted">${dict.checkedStepsLabel} <strong class="text-ink">${t.checkedSteps}</strong></span>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleTicketStatus('${t.id}')" class="px-3 py-1.5 rounded-lg font-semibold ${isOpen ? 'bg-brand text-white hover:bg-brandDark' : 'bg-white border border-subtle text-ink hover:bg-zinc-50'} transition-colors">
+                  ${isOpen ? dict.btnMarkResolved : dict.btnReopen}
+                </button>
+                <button onclick="deleteTicket('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 font-medium transition-colors">
+                  ${dict.btnDelete}
+                </button>
+              </div>
+            </div>
+          </div>
         `;
-      }).join("");
+      }).join('');
     }
 
-    window.openDrawer = function (id) {
-      const t = tickets.find(x => x.id === id);
-      if (!t) return;
-      document.getElementById("drawerId").textContent = t.id;
-      document.getElementById("drawerTitle").textContent = `${t.teacher} • ${t.room}`;
+    function updateStats() {
+      const openCount = tickets.filter(t => t.status === 'open').length;
+      const resolvedCount = tickets.filter(t => t.status === 'resolved').length;
 
-      const triedHtml = t.triedSteps.length
-        ? `<ul>${t.triedSteps.map(s => `<li>${s}</li>`).join("")}</ul>`
-        : `<span class="tkt-sub">No steps checked before sending ticket.</span>`;
+      document.getElementById('stat-deflected').textContent = selfResolvedCount;
+      document.getElementById('stat-open').textContent = openCount;
+      document.getElementById('stat-resolved').textContent = resolvedCount;
+      document.getElementById('nav-open-badge').textContent = openCount;
+    }
 
-      document.getElementById("drawerBody").innerHTML = `
-        <div class="drawer-section">
-          <div class="drawer-label">Issue Details</div>
-          <p style="font-size:0.84rem; margin-bottom:6px;">${t.description}</p>
-          <div class="tkt-sub">${t.section} • ${t.room} • ${t.topic}</div>
-        </div>
-        <div class="drawer-section">
-          <div class="drawer-label">Checks Tried First</div>
-          <div class="tried-box">${triedHtml}</div>
-        </div>
-        <div class="drawer-section">
-          <div class="drawer-label">Status</div>
-          <select class="filter-select" style="width:100%;" onchange="updateStatus('${t.id}', this.value)">
-            <option value="Open" ${t.status === "Open" ? "selected" : ""}>Open</option>
-            <option value="In Progress" ${t.status === "In Progress" ? "selected" : ""}>In Progress</option>
-            <option value="Resolved" ${t.status === "Resolved" ? "selected" : ""}>Resolved</option>
-          </select>
-        </div>
-      `;
-      document.getElementById("drawerBackdrop").classList.add("open");
-    };
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
 
-    window.updateStatus = function (id, status) {
-      const t = tickets.find(x => x.id === id);
-      if (!t) return;
-      t.status = status;
-      saveTickets();
-      renderTickets();
-      showToast(`${id} updated to ${status}`);
-    };
-
-    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
-      document.getElementById("drawerBackdrop").classList.remove("open");
-    });
-
-    document.getElementById("drawerBackdrop").addEventListener("click", () => {
-      document.getElementById("drawerBackdrop").classList.remove("open");
-    });
-
-    document.getElementById("selfResolveBtn").addEventListener("click", () => {
-      document.getElementById("teacherForm").reset();
-      checkedSteps = [];
-      renderFaultGuide();
-      showToast("Marked as fixed by teacher without creating a ticket.");
-    });
-
-    document.getElementById("teacherForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const teacher = document.getElementById("teacherName").value.trim();
-      const room = document.getElementById("roomNumber").value.trim();
-      const section = document.getElementById("schoolSection").value;
-      const description = document.getElementById("issueDescription").value.trim();
-
-      const f = FAULTS[currentFaultKey];
-      const triedLabels = checkedSteps.map(i => f.steps[i]).filter(Boolean);
-
-      tickets.unshift({
-        id: "TKT-" + Math.floor(1000 + Math.random() * 9000),
-        teacher,
-        room,
-        section,
-        description,
-        topic: f.topic,
-        priority: f.priority,
-        status: "Open",
-        triedSteps: triedLabels
-      });
-
-      saveTickets();
-      renderTickets();
-      e.target.reset();
-      checkedSteps = [];
-      renderFaultGuide();
-
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === "tickets"));
-      document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === "view-tickets"));
-      document.getElementById("pageTitle").textContent = "IT Ticket Queue";
-      showToast("Ticket sent to IT queue with checked steps.");
-    });
-
-    document.getElementById("issueDescription").addEventListener("input", (e) => {
-      const nextKey = detectFault(e.target.value);
-      if (nextKey !== currentFaultKey) {
-        currentFaultKey = nextKey;
-        checkedSteps = [];
-      }
-      renderFaultGuide();
-    });
-
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const v = btn.dataset.view;
-        document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${v}`));
-        document.getElementById("pageTitle").textContent = v === "tickets" ? "IT Ticket Queue" : "Teacher Support";
-        document.getElementById("sidebar").classList.remove("mobile-open");
-      });
-    });
-
-    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("mobile-open");
-    });
-
-    document.getElementById("filterStatus").addEventListener("change", (e) => {
-      activeFilterStatus = e.target.value;
-      renderTickets();
-    });
-
-    document.getElementById("themeToggleBtn").addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-    });
-
-    renderFaultGuide();
+    // Initialize App
+    applyTranslations();
+    renderCategories();
+    renderStudio();
+    populateCategoryDropdown();
     renderTickets();
+    updateStats();
   </script>
 </body>
 </html>
