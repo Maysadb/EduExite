@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduDesk IT | بوابة الدعم الفني الذكية للفصول الدراسية</title>
+  <title>EduDesk IT Pro | مركز التشخيص الذكي وتذاكر الدعم الفني</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,24 +13,22 @@
       theme: {
         extend: {
           colors: {
-            alabaster: '#F8F7F4',
-            surface: '#FFFFFF',
-            ink: '#18181B',
-            muted: '#52525B',
-            subtle: '#E4E4E7',
-            brand: '#0D9488',
-            brandDark: '#0F766E',
-            brandSoft: '#CCFBF1',
-            accent: '#D97706',
-            accentSoft: '#FEF3C7',
+            canvas: '#F4F6F9',
+            panel: '#FFFFFF',
+            navy: '#0F172A',
+            slateText: '#475569',
+            borderLine: '#E2E8F0',
+            primary: '#2563EB',
+            primaryDark: '#1D4ED8',
+            primarySoft: '#EFF6FF',
+            emeraldBrand: '#059669',
+            emeraldSoft: '#ECFDF5',
+            amberBrand: '#D97706',
+            amberSoft: '#FFFBEB',
           },
           fontFamily: {
             ar: ['"IBM Plex Sans Arabic"', 'sans-serif'],
             en: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 4px 20px -2px rgba(24, 24, 27, 0.05)',
-            card: '0 10px 30px -5px rgba(24, 24, 27, 0.07)',
           }
         }
       }
@@ -38,476 +36,615 @@
   </script>
   <style>
     body {
-      background-color: #F8F7F4;
-      color: #18181B;
+      background-color: #F4F6F9;
+      color: #0F172A;
       scroll-behavior: smooth;
     }
-    html[lang="ar"] body {
-      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    html[lang="ar"] body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+    html[lang="en"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .cat-btn {
+      transition: all 0.2s ease;
     }
-    html[lang="en"] body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .cat-btn.active {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.35);
     }
-    .issue-card {
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    .cat-btn.active .cat-badge {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
     }
-    .issue-card:hover {
-      transform: translateY(-3px);
+    .cat-btn.active .cat-sub {
+      color: #DBEAFE;
     }
-    .issue-card.active {
-      border-color: #0D9488;
-      background-color: #FFFFFF;
-      box-shadow: 0 12px 28px -6px rgba(13, 148, 136, 0.16);
+    .step-card {
+      transition: all 0.18s ease;
     }
-    .step-checkbox:checked + .step-label {
+    .step-card.done {
+      background-color: #F8FAFC;
+      border-color: #CBD5E1;
+    }
+    .step-card.done .step-text {
       text-decoration: line-through;
-      color: #71717A;
+      color: #64748B;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-subtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <!-- Top Command Header -->
+  <header class="sticky top-0 z-40 bg-navy text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-bold text-lg shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center font-bold text-base tracking-wider shadow-inner">
           IT
         </div>
         <div>
-          <span class="font-bold text-lg tracking-tight text-ink block leading-none" data-i18n="brandName">EduDesk IT</span>
-          <span class="text-xs text-muted mt-0.5 block" data-i18n="brandSub">مركز الحلول السريعة للفصول الدراسية</span>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base sm:text-lg tracking-tight" data-i18n="appTitle">EduDesk IT Pro</span>
+            <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 font-medium" data-i18n="appBadge">Command Center</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block" data-i18n="appSubtitle">نظام تشخيص أعطال الفصول الذكية وإدارة تذاكر الدعم الفني</p>
         </div>
       </div>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
-        <a href="#categories-section" class="hover:text-brand transition-colors" data-i18n="navIssues">الأعطال الشائعة</a>
-        <a href="#diagnostic-studio" class="hover:text-brand transition-colors" data-i18n="navSteps">خطوات الحل</a>
-        <a href="#ticket-backend" class="hover:text-brand transition-colors flex items-center gap-1.5">
-          <span data-i18n="navQueue">سجل التذاكر (IT Admin)</span>
-          <span id="nav-open-badge" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-semibold">0</span>
-        </a>
-      </nav>
+      <!-- Live Global Search Bar -->
+      <div class="flex-1 max-w-md hidden md:block">
+        <div class="relative">
+          <input
+            type="text"
+            id="global-search"
+            oninput="handleGlobalSearch(this.value)"
+            placeholder="ابحث عن عطل (مثال: Yealink, OPS, Factory Reset, بلوك, طابعة...)"
+            class="w-full bg-slate-800/90 text-white placeholder-slate-400 text-xs rounded-xl py-2.5 px-4 border border-slate-700 focus:outline-none focus:border-blue-400"
+          />
+        </div>
+      </div>
 
       <div class="flex items-center gap-2.5">
-        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-xl border border-subtle bg-white hover:bg-zinc-50 text-xs font-semibold text-ink transition-colors shadow-xs">
+        <button onclick="toggleLanguage()" id="lang-btn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700 transition-colors">
           English
         </button>
-        <a href="#ticket-backend" class="px-4 py-2 rounded-xl bg-ink hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium transition-colors shadow-xs" data-i18n="btnOpenTicket">
-          فتح تذكرة دعم
+        <a href="#ticketing-hub" class="px-3.5 py-2 rounded-xl bg-primary hover:bg-primaryDark text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
+          <span data-i18n="navTicketsBtn">التذاكر</span>
+          <span id="header-open-count" class="px-1.5 py-0.2 rounded-full bg-white text-primary font-bold text-[11px]">0</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="pt-10 pb-8 sm:pt-14 sm:pb-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-soft relative overflow-hidden">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandSoft text-brandDark text-xs font-semibold mb-4">
-            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-            <span data-i18n="heroBadge">بوابة الخدمة الذاتية ونظام التذاكر الذكي للمعلمين</span>
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-bold text-ink tracking-tight leading-tight mb-3" data-i18n="heroTitle">
-            حلّ أعطال الفصل التقنية في ثوانٍ، أو أرسل تذكرة مباشرة لفريق الـ IT
-          </h1>
-          <p class="text-sm sm:text-base text-muted leading-relaxed mb-6" data-i18n="heroDesc">
-            اختر الجهاز أو المشكلة التي تواجهك في الفصل لتظهر لك خطوات الفحص السريعة والمجربة. إذا استمرت المشكلة بعد تجربة الخطوات، يمكنك إرسال تذكرة فورية إلى لوحة تحكم الـ IT Admin مع تحديد رقم الغرفة والفصل.
-          </p>
+  <!-- Mobile Search Strip -->
+  <div class="md:hidden bg-navy px-4 pb-3">
+    <input
+      type="text"
+      id="mobile-search"
+      oninput="handleGlobalSearch(this.value)"
+      placeholder="ابحث عن عطل أو حل سريع..."
+      class="w-full bg-slate-800 text-white placeholder-slate-400 text-xs rounded-xl py-2.5 px-3.5 border border-slate-700 focus:outline-none focus:border-blue-400"
+    />
+  </div>
 
-          <!-- Live Stats Strip -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl pt-2 border-t border-zinc-100">
-            <div>
-              <div class="text-xl sm:text-2xl font-bold text-brand" id="stat-deflected">14</div>
-              <div class="text-xs text-muted" data-i18n="statSelfFixed">مشكلة حُلّت ذاتياً</div>
-            </div>
-            <div>
-              <div class="text-xl sm:text-2xl font-bold text-accent" id="stat-open">0</div>
-              <div class="text-xs text-muted" data-i18n="statOpenTickets">تذاكر مفتوحة حالياً</div>
-            </div>
-            <div>
-              <div class="text-xl sm:text-2xl font-bold text-ink" id="stat-resolved">0</div>
-              <div class="text-xs text-muted" data-i18n="statResolvedTickets">تذاكر تم إغلاقها</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
-  <!-- Step 1: 6 Technical Categories Grid -->
-  <section id="categories-section" class="py-4">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2">
+    <!-- Top KPI / Status Bar -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="bg-panel rounded-2xl p-4 border border-borderLine shadow-2xs flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand" data-i18n="step1Label">الخطوة الأولى</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-ink" data-i18n="step1Title">اختر نوع المشكلة التقنية في الفصل</h2>
+          <span class="text-xs text-slateText block" data-i18n="kpiCategories">الأقسام التقنية</span>
+          <span class="text-2xl font-bold text-navy mt-0.5 block">7</span>
         </div>
-        <p class="text-xs sm:text-sm text-muted" data-i18n="step1Hint">اضغط على أي بطاقة لعرض الحالات والحلول المخصصة لها</p>
+        <div class="w-10 h-10 rounded-xl bg-primarySoft text-primary flex items-center justify-center font-bold text-sm">IT</div>
       </div>
-
-      <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Rendered dynamically by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Step 2: Interactive Diagnostic & Checklist Studio -->
-  <section id="diagnostic-studio" class="py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-3xl border border-subtle shadow-card overflow-hidden">
-        <!-- Studio Header -->
-        <div class="p-6 sm:p-8 border-b border-subtle bg-zinc-50/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div id="selected-cat-icon" class="w-12 h-12 rounded-2xl bg-brandSoft text-brandDark flex items-center justify-center shrink-0">
-              <!-- Icon -->
-            </div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-brandSoft text-brandDark" data-i18n="step2Label">الخطوة الثانية: التشخيص والحل</span>
-                <span id="selected-cat-tag" class="text-xs text-muted"></span>
-              </div>
-              <h3 id="selected-cat-title" class="text-xl sm:text-2xl font-bold text-ink mt-1"></h3>
-              <p id="selected-cat-desc" class="text-sm text-muted mt-0.5"></p>
-            </div>
-          </div>
-
-          <!-- Sub-issue Selector Pills -->
-          <div id="subissue-tabs" class="flex flex-wrap gap-2">
-            <!-- Rendered by JS -->
-          </div>
+      <div class="bg-panel rounded-2xl p-4 border border-borderLine shadow-2xs flex items-center justify-between">
+        <div>
+          <span class="text-xs text-slateText block" data-i18n="kpiScenarios">حالات الأعطال المغطاة</span>
+          <span class="text-2xl font-bold text-navy mt-0.5 block" id="kpi-total-cases">22</span>
         </div>
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">+20</div>
+      </div>
+      <div class="bg-panel rounded-2xl p-4 border border-borderLine shadow-2xs flex items-center justify-between">
+        <div>
+          <span class="text-xs text-slateText block" data-i18n="kpiSelfFixed">تم حلها ذاتياً</span>
+          <span class="text-2xl font-bold text-emeraldBrand mt-0.5 block" id="kpi-self-fixed">19</span>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-emeraldSoft text-emeraldBrand flex items-center justify-center font-bold text-sm">✓</div>
+      </div>
+      <div class="bg-panel rounded-2xl p-4 border border-borderLine shadow-2xs flex items-center justify-between">
+        <div>
+          <span class="text-xs text-slateText block" data-i18n="kpiOpenTickets">تذاكر مفتوحة (Admin)</span>
+          <span class="text-2xl font-bold text-amberBrand mt-0.5 block" id="kpi-open-tickets">0</span>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-amberSoft text-amberBrand flex items-center justify-center font-bold text-sm">!</div>
+      </div>
+    </section>
 
-        <!-- Studio Body: Checklist + Escalation Prompt -->
-        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Checklist Column -->
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex items-center justify-between">
-              <h4 id="subissue-heading" class="text-base sm:text-lg font-bold text-ink"></h4>
-              <span id="checklist-progress-text" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-muted">0 / 0</span>
-            </div>
+    <!-- Search Results Banner (Visible only when searching) -->
+    <section id="search-results-panel" class="hidden bg-panel rounded-3xl border-2 border-primary p-5 sm:p-6 shadow-md">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base sm:text-lg font-bold text-navy" id="search-results-heading">نتائج البحث الفوري</h2>
+        <button onclick="clearSearch()" class="text-xs font-semibold text-primary hover:underline" data-i18n="clearSearch">إغلاق البحث</button>
+      </div>
+      <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
 
-            <div id="steps-container" class="space-y-3">
-              <!-- Checklist items rendered by JS -->
-            </div>
+    <!-- Interactive Command Center: Sidebar Categories + Active Troubleshooter -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left/Start Navigation Rail: 7 Technical Categories -->
+      <aside class="lg:col-span-4 space-y-2.5">
+        <div class="px-1 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-navy uppercase tracking-wide" data-i18n="sidebarTitle">1. اختر الجهاز أو النظام المتعطل</h2>
+          <span class="text-xs text-slateText" data-i18n="sidebarHint">7 أنظمة</span>
+        </div>
+        <div id="category-rail" class="space-y-2">
+          <!-- Rendered dynamically -->
+        </div>
+      </aside>
+
+      <!-- Right/Main Interactive Troubleshooting Stage -->
+      <div class="lg:col-span-8 bg-panel rounded-3xl border border-borderLine shadow-xs overflow-hidden">
+        <!-- Active Category Banner -->
+        <div class="p-6 sm:p-7 bg-slate-900 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <span id="stage-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30"></span>
+            <span id="stage-case-counter" class="text-xs text-slate-400"></span>
           </div>
+          <h1 id="stage-title" class="text-xl sm:text-2xl font-bold tracking-tight"></h1>
+          <p id="stage-desc" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
 
-          <!-- Action & Escalation Card -->
-          <div class="lg:col-span-5 flex flex-col justify-between bg-alabaster rounded-2xl border border-subtle p-6">
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-brandDark bg-brandSoft px-2.5 py-1 rounded-md mb-3">
-                <span data-i18n="verifyBadge">تأكيد النتيجة</span>
-              </div>
-              <h4 class="text-lg font-bold text-ink mb-2" data-i18n="didItWorkTitle">هل تم حل المشكلة بعد تجربة الخطوات؟</h4>
-              <p class="text-sm text-muted leading-relaxed mb-5" data-i18n="didItWorkDesc">
-                جرّب الخطوات الموضحة بالترتيب. إذا عاد الجهاز للعمل بشكل طبيعي اضغط "تم الحل"، أو أرسل تذكرة فورية ليصلك الدعم الفني في الفصل.
-              </p>
-
-              <!-- Quick Pro Tip Box -->
-              <div id="pro-tip-box" class="p-3.5 rounded-xl bg-white border border-subtle text-xs text-muted leading-relaxed mb-6">
-                <strong class="text-ink block mb-1" data-i18n="proTipLabel">ملاحظة تقنية:</strong>
-                <span id="pro-tip-text"></span>
-              </div>
-            </div>
-
-            <div class="space-y-3">
-              <button onclick="markSelfResolved()" class="w-full py-3 px-4 rounded-xl bg-brand hover:bg-brandDark text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span data-i18n="btnSolved">نعم، تم حل المشكلة بنجاح</span>
-              </button>
-
-              <button onclick="scrollToTicketForm()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-amber-50 text-ink border border-subtle hover:border-amber-300 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
-                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-                <span data-i18n="btnEscalate">لم تُحل المشكلة — إرسال تذكرة للـ IT</span>
-              </button>
+          <!-- Sub-issue Pills Selector -->
+          <div class="mt-5 pt-4 border-t border-slate-800">
+            <span class="text-[11px] font-semibold text-slate-400 block mb-2.5" data-i18n="selectCaseLabel">2. حدد المشكلة الدقيقة التي تظهر لك:</span>
+            <div id="subissue-pills" class="flex flex-wrap gap-2">
+              <!-- Pills rendered by JS -->
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Step 3: Frontend Ticket Submission + Simulated IT Admin Backend Queue -->
-  <section id="ticket-backend" class="py-8 pb-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-6">
-        <span class="text-xs font-bold uppercase tracking-wider text-accent" data-i18n="step3Label">الخطوة الثالثة: نظام التذاكر (Frontend + Admin Backend)</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-ink" data-i18n="step3Title">إرسال بلاغ صيانة ومتابعة حالة التذاكر</h2>
+        <!-- Interactive Checklist & Progress Bar -->
+        <div class="p-6 sm:p-7 space-y-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 id="active-case-title" class="text-base sm:text-lg font-bold text-navy"></h3>
+              <span id="progress-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-primarySoft text-primary">0%</span>
+            </div>
+            <!-- Interactive Progress Bar -->
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="progress-bar-fill" class="h-full bg-primary transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Clickable Step Cards -->
+          <div id="checklist-cards" class="space-y-2.5">
+            <!-- Step cards rendered by JS -->
+          </div>
+
+          <!-- Technical Note Callout -->
+          <div class="p-4 rounded-2xl bg-amberSoft/70 border border-amber-200/80 flex items-start gap-3">
+            <div class="w-7 h-7 rounded-lg bg-amber-100 text-amberBrand flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+              IT
+            </div>
+            <div class="text-xs leading-relaxed text-slate-700">
+              <strong class="text-navy block mb-0.5" data-i18n="adminTipTitle">ملاحظة فنية من قسم الـ IT:</strong>
+              <span id="active-case-tip"></span>
+            </div>
+          </div>
+
+          <!-- Outcome Action Buttons -->
+          <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="confirmSelfFix()" class="py-3.5 px-4 rounded-2xl bg-emeraldBrand hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-xs">
+              <span>✓</span>
+              <span data-i18n="btnFixed">تم حل المشكلة بنجاح</span>
+            </button>
+            <button onclick="escalateToForm()" class="py-3.5 px-4 rounded-2xl bg-navy hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-xs">
+              <span>!</span>
+              <span data-i18n="btnNeedTicket">لم تُحل — إرسال تذكرة للـ IT Admin</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticketing System: Frontend Submission + Admin Backend Queue -->
+    <section id="ticketing-hub" class="pt-4 pb-12">
+      <div class="mb-5">
+        <span class="text-xs font-bold text-primary uppercase tracking-wider" data-i18n="ticketSectionTag">نظام البلاغات والصيانة</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-navy" data-i18n="ticketSectionTitle">إرسال تذكرة دعم فني ومتابعة لوحة تحكم الـ IT Admin</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left/Start: Teacher Ticket Creation Form -->
-        <div class="lg:col-span-5 bg-white rounded-3xl border border-subtle p-6 sm:p-7 shadow-soft">
-          <div class="flex items-center justify-between mb-5">
-            <h3 class="text-lg font-bold text-ink" data-i18n="formTitle">نموذج فتح تذكرة دعم فني</h3>
-            <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-100 text-muted font-medium" data-i18n="formTeacherTag">واجهة المعلم</span>
+        <!-- Teacher Ticket Form -->
+        <div class="lg:col-span-5 bg-panel rounded-3xl border border-borderLine p-6 shadow-xs">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-borderLine">
+            <h3 class="font-bold text-base text-navy" data-i18n="formHeader">فتح تذكرة جديدة (واجهة المعلم)</h3>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-primarySoft text-primary" data-i18n="autoFilledBadge">مرتبط بالتشخيص</span>
           </div>
 
-          <form id="ticket-form" onsubmit="submitTicket(event)" class="space-y-4">
+          <form onsubmit="createNewTicket(event)" class="space-y-3.5">
             <div>
-              <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblTeacherName">اسم المعلم / المعلمة *</label>
-              <input type="text" id="inp-teacher" required placeholder="مثال: أ. سارة المنصور" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm" />
+              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblName">اسم المعلم / المعلمة *</label>
+              <input type="text" id="t-name" required placeholder="مثال: أ. محمد العتيبي" class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblRoom">رقم الغرفة (Room) *</label>
-                <input type="text" id="inp-room" required placeholder="مثال: Room 204" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm" />
+                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblRoom">رقم الغرفة (Room) *</label>
+                <input type="text" id="t-room" required placeholder="Room 105" class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblClass">اسم الصف / الشعبة *</label>
-                <input type="text" id="inp-class" required placeholder="مثال: Grade 8-B" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm" />
+                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblClass">اسم الصف / الشعبة *</label>
+                <input type="text" id="t-class" required placeholder="Grade 7-A" class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblCategory">تصنيف المشكلة</label>
-                <select id="inp-category" onchange="syncFormSubissues()" class="w-full px-3 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm">
-                  <!-- Populated by JS -->
-                </select>
+                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblCat">القسم التقني</label>
+                <select id="t-cat" onchange="syncFormCaseInput()" class="w-full px-3 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm"></select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblPriority">درجة الأهمية</label>
-                <select id="inp-priority" class="w-full px-3 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm">
-                  <option value="high" data-i18n="prioHigh">عاجل (حصة جارية الآن)</option>
-                  <option value="medium" selected data-i18n="prioMed">متوسط</option>
-                  <option value="low" data-i18n="prioLow">عادي</option>
+                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblUrgency">الأولوية</label>
+                <select id="t-priority" class="w-full px-3 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm">
+                  <option value="high" data-i18n="urgHigh">عاجل (حصة حالية)</option>
+                  <option value="medium" selected data-i18n="urgMed">متوسط</option>
+                  <option value="low" data-i18n="urgLow">عادي</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblSubissue">نوع العطل المحدد</label>
-              <input type="text" id="inp-subissue" required class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm" />
+              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblIssue">المشكلة المحددة *</label>
+              <input type="text" id="t-issue" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-ink mb-1.5" data-i18n="lblNotes">تفاصيل إضافية (اختياري)</label>
-              <textarea id="inp-notes" rows="2" placeholder="اكتب أي ملاحظة إضافية أو رسالة خطأ ظهرت على الشاشة..." class="w-full px-3.5 py-2 rounded-xl border border-subtle bg-alabaster/60 focus:bg-white focus:outline-none focus:border-brand text-sm"></textarea>
+              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblDetails">ملاحظات إضافية أو رقم تحويلة الهاتف / اسم المستخدم</label>
+              <textarea id="t-notes" rows="2" placeholder="اكتب أي تفاصيل تساعد فني الـ IT..." class="w-full px-3.5 py-2 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm"></textarea>
             </div>
 
-            <div class="p-3 rounded-xl bg-zinc-50 border border-subtle flex items-center justify-between text-xs">
-              <span class="text-muted" data-i18n="checkedStepsLabel">الخطوات التي تم فحصها قبل الإرسال:</span>
-              <span id="form-checked-summary" class="font-bold text-brandDark">0 / 0</span>
+            <div class="p-3 rounded-xl bg-slate-50 border border-borderLine flex items-center justify-between text-xs">
+              <span class="text-slateText" data-i18n="stepsTestedLabel">الخطوات التي تم فحصها:</span>
+              <span id="form-steps-status" class="font-bold text-primary">0 / 0</span>
             </div>
 
-            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-ink hover:bg-zinc-800 text-white font-semibold text-sm transition-colors shadow-xs" data-i18n="btnSubmitTicket">
+            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-primary hover:bg-primaryDark text-white font-semibold text-sm transition-colors shadow-xs" data-i18n="submitBtn">
               إرسال التذكرة إلى IT Admin
             </button>
           </form>
         </div>
 
-        <!-- Right/End: Simulated IT Admin Backend Queue -->
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-subtle p-6 sm:p-7 shadow-soft">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-subtle">
+        <!-- IT Admin Backend Queue -->
+        <div class="lg:col-span-7 bg-panel rounded-3xl border border-borderLine p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-borderLine">
             <div>
               <div class="flex items-center gap-2">
-                <h3 class="text-lg font-bold text-ink" data-i18n="adminQueueTitle">لوحة تحكم التذاكر (IT Admin Queue)</h3>
-                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">LocalStorage DB</span>
+                <h3 class="font-bold text-base text-navy" data-i18n="adminPanelTitle">لوحة تحكم الـ IT Admin (Ticket Queue)</h3>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emeraldSoft text-emeraldBrand border border-emerald-200">Live Storage</span>
               </div>
-              <p class="text-xs text-muted mt-0.5" data-i18n="adminQueueSub">تصل التذاكر هنا فوراً مع ملخص الخطوات التي جربها المعلم</p>
+              <p class="text-xs text-slateText mt-0.5" data-i18n="adminPanelSub">إدارة البلاغات الواردة وتحديث حالتها فور الإصلاح</p>
             </div>
 
-            <div class="flex items-center gap-1.5 bg-alabaster p-1 rounded-xl border border-subtle">
-              <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-ink shadow-2xs" data-i18n="filterAll">الكل</button>
-              <button onclick="setFilter('open')" id="filter-open" class="px-3 py-1 rounded-lg text-xs font-semibold text-muted hover:text-ink" data-i18n="filterOpen">مفتوحة</button>
-              <button onclick="setFilter('resolved')" id="filter-resolved" class="px-3 py-1 rounded-lg text-xs font-semibold text-muted hover:text-ink" data-i18n="filterResolved">محلولة</button>
+            <div class="flex items-center gap-1 bg-canvas p-1 rounded-xl border border-borderLine">
+              <button onclick="filterTickets('all')" id="flt-all" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-navy shadow-2xs" data-i18n="fltAll">الكل</button>
+              <button onclick="filterTickets('open')" id="flt-open" class="px-3 py-1 rounded-lg text-xs font-semibold text-slateText" data-i18n="fltOpen">مفتوحة</button>
+              <button onclick="filterTickets('resolved')" id="flt-resolved" class="px-3 py-1 rounded-lg text-xs font-semibold text-slateText" data-i18n="fltResolved">مغلقة</button>
             </div>
           </div>
 
-          <div id="tickets-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
-            <!-- Tickets rendered by JS -->
+          <div id="admin-ticket-list" class="space-y-3 max-h-[560px] overflow-y-auto pr-1">
+            <!-- Tickets rendered dynamically -->
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-ink text-white text-sm font-medium shadow-xl">
+  <!-- Toast Alert -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-navy text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-msg"></span>
+    <span id="toast-text"></span>
   </div>
 
   <script>
-    let currentLang = 'ar';
-    let selectedCategoryId = 'smartboard';
-    let selectedSubissueIndex = 0;
-    let checkedStepsState = {};
-    let currentTicketFilter = 'all';
-    let selfResolvedCount = parseInt(localStorage.getItem('edudesk_deflected') || '14', 10);
+    let lang = 'ar';
+    let activeCatId = 'smartboard';
+    let activeCaseIdx = 0;
+    let stepChecks = {};
+    let ticketFilter = 'all';
+    let selfFixedCounter = parseInt(localStorage.getItem('edudesk_pro_fixed') || '19', 10);
 
-    const i18n = {
+    const uiText = {
       ar: {
-        brandName: 'EduDesk IT',
-        brandSub: 'مركز الحلول السريعة للفصول الدراسية',
-        navIssues: 'الأعطال الشائعة',
-        navSteps: 'خطوات الحل',
-        navQueue: 'سجل التذاكر (IT Admin)',
-        btnOpenTicket: 'فتح تذكرة دعم',
-        heroBadge: 'بوابة الخدمة الذاتية ونظام التذاكر الذكي للمعلمين',
-        heroTitle: 'حلّ أعطال الفصل التقنية في ثوانٍ، أو أرسل تذكرة مباشرة لفريق الـ IT',
-        heroDesc: 'اختر الجهاز أو المشكلة التي تواجهك في الفصل لتظهر لك خطوات الفحص السريعة والمجربة. إذا استمرت المشكلة بعد تجربة الخطوات، يمكنك إرسال تذكرة فورية إلى لوحة تحكم الـ IT Admin مع تحديد رقم الغرفة والفصل.',
-        statSelfFixed: 'مشكلة حُلّت ذاتياً',
-        statOpenTickets: 'تذاكر مفتوحة حالياً',
-        statResolvedTickets: 'تذاكر تم إغلاقها',
-        step1Label: 'الخطوة الأولى',
-        step1Title: 'اختر نوع المشكلة التقنية في الفصل',
-        step1Hint: 'اضغط على أي بطاقة لعرض الحالات والحلول المخصصة لها',
-        step2Label: 'الخطوة الثانية: التشخيص والحل',
-        verifyBadge: 'تأكيد النتيجة',
-        didItWorkTitle: 'هل تم حل المشكلة بعد تجربة الخطوات؟',
-        didItWorkDesc: 'جرّب الخطوات الموضحة بالترتيب. إذا عاد الجهاز للعمل بشكل طبيعي اضغط "تم الحل"، أو أرسل تذكرة فورية ليصلك الدعم الفني في الفصل.',
-        proTipLabel: 'ملاحظة تقنية:',
-        btnSolved: 'نعم، تم حل المشكلة بنجاح',
-        btnEscalate: 'لم تُحل المشكلة — إرسال تذكرة للـ IT',
-        step3Label: 'الخطوة الثالثة: نظام التذاكر (Frontend + Admin Backend)',
-        step3Title: 'إرسال بلاغ صيانة ومتابعة حالة التذاكر',
-        formTitle: 'نموذج فتح تذكرة دعم فني',
-        formTeacherTag: 'واجهة المعلم',
-        lblTeacherName: 'اسم المعلم / المعلمة *',
+        appTitle: 'EduDesk IT Pro',
+        appBadge: 'Command Center',
+        appSubtitle: 'نظام تشخيص أعطال الفصول الذكية وإدارة تذاكر الدعم الفني',
+        navTicketsBtn: 'التذاكر',
+        kpiCategories: 'الأقسام التقنية',
+        kpiScenarios: 'حالات الأعطال المغطاة',
+        kpiSelfFixed: 'تم حلها ذاتياً',
+        kpiOpenTickets: 'تذاكر مفتوحة (Admin)',
+        clearSearch: 'إغلاق البحث',
+        sidebarTitle: '1. اختر الجهاز أو النظام المتعطل',
+        sidebarHint: '7 أنظمة',
+        selectCaseLabel: '2. حدد المشكلة الدقيقة التي تظهر لك:',
+        adminTipTitle: 'ملاحظة فنية من قسم الـ IT:',
+        btnFixed: 'تم حل المشكلة بنجاح',
+        btnNeedTicket: 'لم تُحل — إرسال تذكرة للـ IT Admin',
+        ticketSectionTag: 'نظام البلاغات والصيانة',
+        ticketSectionTitle: 'إرسال تذكرة دعم فني ومتابعة لوحة تحكم الـ IT Admin',
+        formHeader: 'فتح تذكرة جديدة (واجهة المعلم)',
+        autoFilledBadge: 'مرتبط بالتشخيص',
+        lblName: 'اسم المعلم / المعلمة *',
         lblRoom: 'رقم الغرفة (Room) *',
         lblClass: 'اسم الصف / الشعبة *',
-        lblCategory: 'تصنيف المشكلة',
-        lblPriority: 'درجة الأهمية',
-        prioHigh: 'عاجل (حصة جارية الآن)',
-        prioMed: 'متوسط',
-        prioLow: 'عادي',
-        lblSubissue: 'نوع العطل المحدد',
-        lblNotes: 'تفاصيل إضافية (اختياري)',
-        checkedStepsLabel: 'الخطوات التي تم فحصها قبل الإرسال:',
-        btnSubmitTicket: 'إرسال التذكرة إلى IT Admin',
-        adminQueueTitle: 'لوحة تحكم التذاكر (IT Admin Queue)',
-        adminQueueSub: 'تصل التذاكر هنا فوراً مع ملخص الخطوات التي جربها المعلم',
-        filterAll: 'الكل',
-        filterOpen: 'مفتوحة',
-        filterResolved: 'محلولة',
+        lblCat: 'القسم التقني',
+        lblUrgency: 'الأولوية',
+        urgHigh: 'عاجل (حصة حالية)',
+        urgMed: 'متوسط',
+        urgLow: 'عادي',
+        lblIssue: 'المشكلة المحددة *',
+        lblDetails: 'ملاحظات إضافية أو رقم تحويلة الهاتف / اسم المستخدم',
+        stepsTestedLabel: 'الخطوات التي تم فحصها:',
+        submitBtn: 'إرسال التذكرة إلى IT Admin',
+        adminPanelTitle: 'لوحة تحكم الـ IT Admin (Ticket Queue)',
+        adminPanelSub: 'إدارة البلاغات الواردة وتحديث حالتها فور الإصلاح',
+        fltAll: 'الكل',
+        fltOpen: 'مفتوحة',
+        fltResolved: 'مغلقة',
         statusOpen: 'قيد المعالجة',
         statusResolved: 'تم الحل',
-        btnMarkResolved: 'إغلاق التذكرة (تم الحل)',
-        btnReopen: 'إعادة فتح',
-        btnDelete: 'حذف',
-        emptyTickets: 'لا توجد تذاكر في هذا القسم حالياً.',
-        toastSolved: 'رائع! تم تسجيل حل المشكلة ذاتياً وتحديث الإحصائيات.',
-        toastSubmitted: 'تم إرسال التذكرة بنجاح إلى قائمة الـ IT Admin!',
-        toastUpdated: 'تم تحديث حالة التذكرة.',
-        stepsCountSuffix: 'خطوات'
+        btnCloseTicket: 'تم الإصلاح (إغلاق)',
+        btnReopenTicket: 'إعادة فتح',
+        btnRemoveTicket: 'حذف',
+        noTicketsMsg: 'لا توجد تذاكر مطابقة للفلتر الحالي.',
+        toastFixed: 'ممتاز! تم تسجيل الحل الذاتي وتحديث الإحصائيات.',
+        toastTicketSent: 'تم إرسال التذكرة بنجاح إلى قائمة الـ IT Admin!',
+        toastStatusChanged: 'تم تحديث حالة التذكرة.'
       },
       en: {
-        brandName: 'EduDesk IT',
-        brandSub: 'Classroom Quick-Fix & Ticket Hub',
-        navIssues: 'Common Issues',
-        navSteps: 'Guided Fixes',
-        navQueue: 'Ticket Queue (IT Admin)',
-        btnOpenTicket: 'Open Support Ticket',
-        heroBadge: 'Teacher Self-Service & Smart IT Ticketing Portal',
-        heroTitle: 'Fix classroom tech glitches in seconds, or dispatch a ticket to IT',
-        heroDesc: 'Select the classroom device or issue below to follow verified step-by-step checks. If the issue persists after trying the steps, escalate a ticket directly to the IT Admin console with your room and class details.',
-        statSelfFixed: 'Self-Resolved Issues',
-        statOpenTickets: 'Open Tickets',
-        statResolvedTickets: 'Resolved Tickets',
-        step1Label: 'Step 1',
-        step1Title: 'Select the Classroom Technical Issue',
-        step1Hint: 'Click any tile to view specific scenarios and troubleshooting steps',
-        step2Label: 'Step 2: Guided Troubleshooting',
-        verifyBadge: 'Verify Outcome',
-        didItWorkTitle: 'Did these steps resolve the issue?',
-        didItWorkDesc: 'Follow the checklist in order. If everything works normally now, mark it resolved—otherwise submit a ticket for on-site IT support.',
-        proTipLabel: 'IT Admin Note:',
-        btnSolved: 'Yes, Issue Resolved',
-        btnEscalate: 'Still Not Working — Send IT Ticket',
-        step3Label: 'Step 3: Ticketing System (Frontend + Admin Backend)',
-        step3Title: 'Submit a Support Ticket & Monitor Admin Queue',
-        formTitle: 'Create IT Support Ticket',
-        formTeacherTag: 'Teacher View',
-        lblTeacherName: 'Teacher Name *',
+        appTitle: 'EduDesk IT Pro',
+        appBadge: 'Command Center',
+        appSubtitle: 'Smart Classroom Diagnostics & IT Support Ticketing Hub',
+        navTicketsBtn: 'Tickets',
+        kpiCategories: 'Tech Categories',
+        kpiScenarios: 'Troubleshooting Cases',
+        kpiSelfFixed: 'Self-Resolved',
+        kpiOpenTickets: 'Open Tickets (Admin)',
+        clearSearch: 'Close Search',
+        sidebarTitle: '1. Select Affected Device or System',
+        sidebarHint: '7 Systems',
+        selectCaseLabel: '2. Select the exact symptom you are experiencing:',
+        adminTipTitle: 'IT Admin Technical Note:',
+        btnFixed: 'Issue Resolved Successfully',
+        btnNeedTicket: 'Still Broken — Send Ticket to IT Admin',
+        ticketSectionTag: 'Maintenance & Escalation',
+        ticketSectionTitle: 'Submit Support Ticket & Monitor IT Admin Queue',
+        formHeader: 'Open Support Ticket (Teacher View)',
+        autoFilledBadge: 'Synced with Diagnostics',
+        lblName: 'Teacher Name *',
         lblRoom: 'Room Number *',
         lblClass: 'Class / Section *',
-        lblCategory: 'Issue Category',
-        lblPriority: 'Priority Level',
-        prioHigh: 'Urgent (Class in Session)',
-        prioMed: 'Medium',
-        prioLow: 'Low',
-        lblSubissue: 'Specific Issue',
-        lblNotes: 'Additional Notes (Optional)',
-        checkedStepsLabel: 'Troubleshooting steps verified:',
-        btnSubmitTicket: 'Submit Ticket to IT Admin',
-        adminQueueTitle: 'IT Admin Ticket Queue',
-        adminQueueSub: 'Tickets arrive here immediately with teacher troubleshooting logs',
-        filterAll: 'All',
-        filterOpen: 'Open',
-        filterResolved: 'Resolved',
+        lblCat: 'Technical Category',
+        lblUrgency: 'Priority',
+        urgHigh: 'Urgent (Class in Session)',
+        urgMed: 'Medium',
+        urgLow: 'Low',
+        lblIssue: 'Specific Issue *',
+        lblDetails: 'Additional Notes (Extension #, Username, or Error Code)',
+        stepsTestedLabel: 'Steps verified before escalation:',
+        submitBtn: 'Dispatch Ticket to IT Admin',
+        adminPanelTitle: 'IT Admin Ticket Queue',
+        adminPanelSub: 'Manage incoming classroom tickets and update resolution status',
+        fltAll: 'All',
+        fltOpen: 'Open',
+        fltResolved: 'Resolved',
         statusOpen: 'Open',
         statusResolved: 'Resolved',
-        btnMarkResolved: 'Mark Resolved',
-        btnReopen: 'Reopen',
-        btnDelete: 'Delete',
-        emptyTickets: 'No tickets found in this view.',
-        toastSolved: 'Great! Logged as self-resolved and updated stats.',
-        toastSubmitted: 'Ticket submitted to the IT Admin queue!',
-        toastUpdated: 'Ticket status updated.',
-        stepsCountSuffix: 'steps'
+        btnCloseTicket: 'Mark Resolved',
+        btnReopenTicket: 'Reopen',
+        btnRemoveTicket: 'Delete',
+        noTicketsMsg: 'No tickets match the selected filter.',
+        toastFixed: 'Great! Self-resolution recorded in dashboard metrics.',
+        toastTicketSent: 'Ticket dispatched to the IT Admin queue!',
+        toastStatusChanged: 'Ticket status updated.'
       }
     };
 
-    const categoriesData = [
+    const techCatalog = [
       {
         id: 'smartboard',
-        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+        badge: 'Android & OPS PC',
         ar: {
-          title: 'السمارت بورد (Smart Board)',
-          tag: 'Android & OPS PC',
-          desc: 'حلول تعليق الشاشة (Factory Reset) وأعطال نظام الويندوز المدمج (OPS).'
+          name: 'السمارت بورد (Smart Board)',
+          short: 'تعليق الشاشة، نظام OPS، اللمس والقلم',
+          desc: 'تشخيص أعطال السمارت بورد بنظاميه: نظام الأندرويد المدمج ونظام الكمبيوتر (OPS).'
         },
         en: {
-          title: 'Smart Board',
-          tag: 'Android & OPS PC',
-          desc: 'Fixes for screen freezing (Factory Reset) and built-in OPS PC mode failures.'
+          name: 'Smart Board',
+          short: 'Freezing, OPS PC mode, touch & pen',
+          desc: 'Diagnostics for dual-OS Smart Boards: built-in Android OS and slotted OPS PC module.'
         },
-        subissues: [
+        cases: [
           {
             ar: {
-              title: 'السمارت بورد يعلّق أو لا يستجيب للمس',
-              tip: 'إجراء Factory Reset يعيد ضبط نظام الأندرويد في السمارت بورد ويعمل إعادة تشغيل تلقائية لحل التعليق.',
+              title: 'السمارت بورد يعلّق أو بطيء جداً (نظام Android)',
+              tip: 'إجراء Factory Reset يعيد ضبط نظام الأندرويد في السمارت بورد ويعمل Restart تلقائي.',
               steps: [
-                'افتح قائمة الإعدادات (Settings) في نظام السمارت بورد.',
-                'انتقل إلى قسم النظام (System).',
-                'اختر إعادة ضبط المصنع (Factory Reset) وأكّد العملية.',
-                'انتظر حتى يقوم السمارت بورد بعمل Restart تلقائي ويعود للعمل بسلاسة.'
+                'افتح قائمة الإعدادات (Settings) في السمارت بورد.',
+                'ادخل إلى قسم النظام (System).',
+                'اختر إعادة ضبط المصنع (Factory Reset) واضغط تأكيد.',
+                'انتظر حتى يقوم السمارت بورد بعمل Restart تلقائي ويعود للعمل.'
               ]
             },
             en: {
-              title: 'Smart Board is freezing or unresponsive',
-              tip: 'Performing a Factory Reset refreshes the Smart Board Android OS and automatically restarts the board.',
+              title: 'Smart Board is freezing or lagging (Android OS)',
+              tip: 'Factory Reset clears Android OS cache glitches and automatically restarts the board.',
               steps: [
                 'Open Settings on the Smart Board.',
                 'Navigate to System.',
-                'Select Factory Reset and confirm the prompt.',
-                'Wait for the Smart Board to automatically restart and boot back up.'
+                'Select Factory Reset and confirm.',
+                'Wait for the Smart Board to automatically restart.'
               ]
             }
           },
           {
             ar: {
-              title: 'خيار الـ PC لا يعمل (مشكلة OPS)',
-              tip: 'وحدة الـ OPS هي الكمبيوتر المدمج داخل السمارت بورد؛ يجب التأكد من إضاءة لمبة التشغيل الخاصة بها.',
+              title: 'خيار الـ PC لا يعمل أو شاشة سوداء (مشكلة OPS)',
+              tip: 'جهاز الـ OPS هو الكمبيوتر المدمج داخل السمارت بورد؛ تأكد من تشغيله وإعادة تشغيله عند التوقف.',
               steps: [
-                'تأكد أن جهاز الـ OPS المثبّت في جانب/خلف السمارت بورد شغّال (اللمبة مضيئة).',
-                'إذا كان الـ OPS طافئاً، اضغط زر التشغيل الخاص به لتشغيله.',
-                'إذا كان شغالاً لكن الشاشة سوداء أو لا يفتح نظام الكمبيوتر، اعمل Restart للـ OPS.',
-                'تأكد من اختيار مصدر الإدخال (Input / Source) على خيار PC / OPS.'
+                'تأكد أن وحدة الـ OPS المثبتة في السمارت بورد شغالة (لمبة التشغيل مضيئة).',
+                'إذا كان الـ OPS طافئاً، اضغط زر التشغيل الخاص به لتشغيل نظام الـ PC.',
+                'إذا كان الـ OPS شغالاً لكن الشاشة سوداء أو معلّقة، اعمل Restart للـ OPS.',
+                'تأكد من اختيار مصدر العرض (Source / Input) على خيار PC / OPS.'
               ]
             },
             en: {
-              title: 'PC Mode is broken / not loading (OPS Issue)',
-              tip: 'The OPS module runs the Windows PC environment inside the Smart Board.',
+              title: 'PC Mode broken / black screen (OPS Module)',
+              tip: 'The OPS unit runs the Windows PC environment inside the Smart Board.',
               steps: [
-                'Check the OPS unit slotted into the Smart Board to verify it is powered ON.',
+                'Verify the OPS unit slotted into the Smart Board is powered ON (LED lit).',
                 'If the OPS is off, press its power button to boot the PC system.',
-                'If it is on but frozen/blank, restart the OPS unit and test again.',
-                'Verify the Smart Board Input/Source is switched to PC / OPS.'
+                'If the OPS is on but frozen/blank, restart the OPS unit.',
+                'Confirm the Smart Board Input/Source is switched to PC / OPS.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'اللمس (Touch) أو القلم لا يستجيب في وضع الـ PC',
+              tip: 'كيبل الـ Touch USB هو المسؤول عن نقل حركة اللمس من الشاشة إلى الكمبيوتر.',
+              steps: [
+                'امسح إطار الشاشة الداخلي بقطعة جافة لإزالة أي غبار يحجب حساسات اللمس.',
+                'تأكد أن سلك Touch USB موصول بإحكام إذا كنت تستخدم كمبيوتر خارجي.',
+                'أعد تشغيل السمارت بورد من زر الطاقة الرئيسي.'
+              ]
+            },
+            en: {
+              title: 'Touch or stylus unresponsive in PC mode',
+              tip: 'Ensure the Touch USB cable is connected if using an external PC, and keep bezel sensors clean.',
+              steps: [
+                'Wipe the inner bezel frame with a dry cloth to clear dust blocking IR touch sensors.',
+                'Verify the Touch USB cable is firmly connected if using an external computer.',
+                'Power-cycle the Smart Board using the main power button.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'لا يوجد صوت من السمارت بورد أثناء عرض الفيديو',
+              tip: 'تأكد من عدم تفعيل زر كتم الصوت (Mute) في ريموت السمارت بورد أو في شريط الويندوز.',
+              steps: [
+                'ارفع مستوى الصوت من أزرار السمارت بورد الجانبية وتأكد أن رمز الكتم غير ظاهر.',
+                'في وضع الـ PC، اضغط أيقونة السماعة بجانب الساعة واختر مخرج صوت الشاشة (Intel/Display Audio).',
+                'تأكد أن الصوت داخل الفيديو أو المتصفح غير مكتوم.'
+              ]
+            },
+            en: {
+              title: 'No audio output from Smart Board',
+              tip: 'Check both the physical board volume and the Windows taskbar audio output device.',
+              steps: [
+                'Increase volume using the Smart Board side buttons and verify Mute is off.',
+                'In PC mode, click the taskbar speaker icon and select the Smart Board HDMI/Display audio output.',
+                'Verify the browser tab or media player is not muted.'
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'yealink',
+        badge: 'Yealink IP Phone',
+        ar: {
+          name: 'هاتف الآي بي فون (Yealink IP Phone)',
+          short: 'الشاشة مطفأة، No Service، الصوت و DND',
+          desc: 'حلول أعطال هواتف Yealink المكتبية في الفصول والغرف الإدارية.'
+        },
+        en: {
+          name: 'Yealink IP Phone',
+          short: 'Dead screen, No Service, DND & handset audio',
+          desc: 'Troubleshooting steps for classroom and office Yealink VoIP desk phones.'
+        },
+        cases: [
+          {
+            ar: {
+              title: 'شاشة هاتف Yealink مطفأة بالكامل (لا يعمل)',
+              tip: 'يعمل هاتف Yealink عبر تقنية PoE من سلك الشبكة؛ يجب تركيب السلك في منفذ Internet وليس PC.',
+              steps: [
+                'اقلب الهاتف وتأكد أن سلك الشبكة موصول في منفذ (Internet) وليس منفذ (PC).',
+                'افصل سلك الشبكة من خلف الهاتف لمدة 10 ثوانٍ ثم أعد تركيبه بقوة حتى تسمع صوت الطقة.',
+                'تأكد أن سلك الشبكة موصول في مقبس الجدار الصحيح، وانتظر دقيقة لإقلاع شاشة Yealink.'
+              ]
+            },
+            en: {
+              title: 'Yealink phone screen is completely blank / dead',
+              tip: 'Yealink phones use Power-over-Ethernet (PoE) via the Internet port—never the PC pass-through port.',
+              steps: [
+                'Check the back of the Yealink phone and ensure the LAN cable is in the "Internet" port (not "PC").',
+                'Unplug the cable for 10 seconds and reinsert firmly until it clicks.',
+                'Verify the wall jack connection and wait 60 seconds for the Yealink screen to boot.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'الهاتف يظهر No Service أو No Account / لا يتصل',
+              tip: 'رسالة No Service تعني أن الهاتف يعمل كهربائياً لكنه فقد الاتصال بسيرفر السنترال.',
+              steps: [
+                'اضغط زر (OK) على لوحة هاتف Yealink للتحقق من وجود عنوان IP.',
+                'افصل سلك الشبكة (Internet) وأعد توصيله لإجبار الهاتف على طلب IP جديد.',
+                'إذا بقي يظهر No Service، أرسل تذكرة مع كتابة رقم التحويلة (Extension) المطبوع على الهاتف.'
+              ]
+            },
+            en: {
+              title: 'Display shows "No Service" or "No Account"',
+              tip: 'This means the phone has power but lost SIP registration with the PBX server.',
+              steps: [
+                'Press the OK button on the Yealink keypad to verify whether an IPv4 address is assigned.',
+                'Unplug and reconnect the Internet cable to force a DHCP network refresh.',
+                'If "No Service" persists, submit a ticket with the phone Extension number.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'الهاتف لا يرن عند ورود مكالمات (مشكلة DND)',
+              tip: 'تفعيل وضع عدم الإزعاج (DND) يحوّل المكالمات مباشرة دون رنين.',
+              steps: [
+                'انظر أعلى شاشة هاتف Yealink؛ إذا ظهر رمز (DND) اضغط زر DND على الشاشة لإلغائه.',
+                'ارفع مستوى صوت الرنين باستخدام أزرار (+) و (-) أثناء وضع السماعة في مكانها.',
+                'اطلب من زميل الاتصال بتحويلتك للتأكد من عودة الرنين.'
+              ]
+            },
+            en: {
+              title: 'Phone does not ring on incoming calls (DND mode)',
+              tip: 'Do Not Disturb (DND) silences and rejects incoming calls immediately.',
+              steps: [
+                'Look at the top status bar of the Yealink screen; if "DND" is shown, press the DND softkey to disable it.',
+                'Press the (+) volume button while the handset is on-hook to raise ringtone volume.',
+                'Have a colleague call your extension to confirm ringing works.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'الطرف الآخر لا يسمع صوتي أو يوجد تشويش بالسماعة',
+              tip: 'تأكد من أن سلك السماعة الحلزوني موصول في منفذ رمز السماعة وليس منفذ الهيدسيت.',
+              steps: [
+                'تأكد أن زر كتم المايكروفون (Mute الأحمر) غير مضيء أثناء المكالمة.',
+                'افصل سلك السماعة الحلزوني من قاعدة الهاتف وأعد تركيبه في منفذ رمز السماعة (Handset).',
+                'جرّب زر مكبر الصوت (Speakerphone) لتحديد ما إذا كانت المشكلة في السماعة اليدوية فقط.'
+              ]
+            },
+            en: {
+              title: 'Caller cannot hear me or handset audio crackles',
+              tip: 'Make sure the coiled handset cord is plugged into the Handset icon jack, not the Headset jack.',
+              steps: [
+                'Verify the red Mute button is not lit during an active call.',
+                'Unplug the coiled handset cord from the base and reseat it into the Handset icon port.',
+                'Test using Speakerphone to isolate whether the handset cord needs replacement.'
               ]
             }
           }
@@ -515,59 +652,99 @@
       },
       {
         id: 'printer',
-        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+        badge: 'Print & Network',
         ar: {
-          title: 'الطابعة (Printer)',
-          tag: 'طباعة وشبكة',
-          desc: 'الطابعة لا تطبع، تطبع ورقاً فارغاً، أو غير متصلة بالشبكة.'
+          name: 'الطابعة (Printer)',
+          short: 'Offline، ورق فارغ، انحشار الورق، طابور الطباعة',
+          desc: 'جميع حلول الطابعات الشبكية والمكتبية في المدرسة.'
         },
         en: {
-          title: 'Printer',
-          tag: 'Print & Network',
-          desc: 'Printer offline, blank pages, or paper jam troubleshooting.'
+          name: 'Printer',
+          short: 'Offline status, blank pages, paper jam, stuck queue',
+          desc: 'Troubleshooting for classroom and department network printers.'
         },
-        subissues: [
+        cases: [
           {
             ar: {
-              title: 'الطابعة لا تطبع أو تظهر Offline',
-              tip: 'تأكد من اختيار اسم الطابعة الصحيح الخاص بالقسم وليس طابعة افتراضية مثل Microsoft Print to PDF.',
+              title: 'الطابعة تظهر Offline أو لا تستجيب لأمر الطباعة',
+              tip: 'تأكد من اختيار الطابعة الصحيحة وليس خيار Save as PDF.',
               steps: [
-                'تأكد أن الطابعة موصولة بالكهرباء وتعمل بدون رسائل تحذير على شاشتها.',
-                'تأكد من توصيل سلك الشبكة (Ethernet) أو اتصال الطابعة بالواي فاي.',
-                'من الكمبيوتر اختر الطابعة الصحيحة وتأكد أنها ليست على وضع Use Printer Offline.',
-                'أعد تشغيل الطابعة (Off ثم On) وأعد إرسال أمر الطباعة.'
+                'تأكد أن الطابعة تعمل ولا توجد لمبة حمراء أو رسالة خطأ على شاشتها.',
+                'تأكد من توصيل سلك الشبكة (Ethernet) خلف الطابعة وإضاءة لمبة المنفذ.',
+                'في الكمبيوتر افتح Printers & Scanners وتأكد من إلغاء علامة Use Printer Offline.',
+                'أطفئ الطابعة لمدة 10 ثوانٍ ثم أعد تشغيلها.'
               ]
             },
             en: {
-              title: 'Printer not printing or showing Offline',
-              tip: 'Verify the exact classroom/department printer is selected rather than a virtual PDF printer.',
+              title: 'Printer shows Offline or will not print',
+              tip: 'Ensure the physical network printer is selected rather than Microsoft Print to PDF.',
               steps: [
-                'Verify the printer is powered on with no warning alerts on its display.',
-                'Check that the network cable (Ethernet) or Wi-Fi connection is active.',
-                'Ensure "Use Printer Offline" is unchecked in the Windows print queue.',
-                'Power-cycle the printer (Off/On) and resend the print job.'
+                'Verify the printer is powered on with no error indicators on its screen.',
+                'Check the Ethernet cable behind the printer and verify the link LED is lit.',
+                'In Windows Printers & Scanners, open the queue and uncheck "Use Printer Offline".',
+                'Power-cycle the printer (Off for 10s, then On).'
               ]
             }
           },
           {
             ar: {
-              title: 'الطابعة تطبع ورقاً فارغاً (Blank Pages)',
-              tip: 'غالباً ما يكون السبب نفاد الحبر أو وجود شريط حماية على خرطوشة الحبر الجديدة.',
+              title: 'الطابعة تخرج ورقاً أبيض فارغاً (Blank Pages)',
+              tip: 'يحدث ذلك عند انتهاء الحبر تماماً أو وجود شريط حماية برتقالي على خرطوشة الحبر الجديدة.',
               steps: [
-                'افتح غطاء الطابعة وتأكد من وجود حبر (Toner / Ink) كافٍ.',
-                'أخرج خرطوشة الحبر وهزّها بلطف أفقياً ثم أعد تركيبها بإحكام.',
-                'تأكد من عدم وجود ورق محشور أو شريط برتقالي عالق على الحبر.',
+                'افتح باب الطابعة الأمامي واسحب خرطوشة الحبر (Toner) للخارج.',
+                'تأكد من إزالة أي شريط بلاستيكي برتقالي أو ختم حماية من الخرطوشة.',
+                'هزّ خرطوشة الحبر بلطف يميناً ويساراً لتوزيع الحبر المتبقي ثم أعد تركيبها حتى تثبت.',
                 'اطبع صفحة اختبار (Test Page) للتأكد من وضوح الطباعة.'
               ]
             },
             en: {
-              title: 'Printer outputs blank pages',
-              tip: 'Usually caused by an empty toner cartridge or protective seal left on a new cartridge.',
+              title: 'Printer outputs completely blank pages',
+              tip: 'Usually caused by an empty toner cartridge or protective sealing tape left on a new cartridge.',
               steps: [
-                'Open the printer cover and check toner/ink levels.',
-                'Remove the toner cartridge, gently rock it side-to-side, and reseat it.',
-                'Verify no protective tape remains on the cartridge drum.',
-                'Run a Test Page print to verify output quality.'
+                'Open the front printer cover and slide out the toner cartridge.',
+                'Check for and remove any orange plastic clip or protective sealing strip.',
+                'Gently rock the toner cartridge side-to-side and reinsert until it clicks.',
+                'Print a Test Page to confirm ink/toner transfer.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'انحشار الورق داخل الطابعة (Paper Jam)',
+              tip: 'اسحب الورقة المحشورة ببطء وبكلتا اليدين في اتجاه خروج الورق حتى لا تتمزق بالداخل.',
+              steps: [
+                'افتح الغطاء الأمامي والخلفي للطابعة حسب الرسم التوضيحي على شاشة الطابعة.',
+                'اسحب الورقة العالقة برفق وبشكل مستقيم لتجنب تمزقها.',
+                'أغلق جميع الأبواب بإحكام لتختفي رسالة Paper Jam وتستأنف الطابعة العمل.'
+              ]
+            },
+            en: {
+              title: 'Paper Jam inside printer',
+              tip: 'Pull jammed paper slowly with both hands along the paper path to avoid tearing.',
+              steps: [
+                'Open the front and rear access doors indicated on the printer screen.',
+                'Gently pull the jammed sheet straight out without tearing.',
+                'Close all doors firmly so the Paper Jam alert clears.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'أوامر الطباعة معلّقة في القائمة (Stuck Print Queue)',
+              tip: 'ملف PDF كبير أو تالف قد يوقف جميع الأوراق التي تليه في طابور الطباعة.',
+              steps: [
+                'اضغط على أيقونة الطابعة الصغيرة بجانب الساعة في شريط المهام.',
+                'اضغط بزر الفأرة الأيمن على المستند المعلّق واختر Cancel (إلغاء).',
+                'أعد إرسال الملف للطباعة أو احفظه كـ PDF جديد ثم اطبعه.'
+              ]
+            },
+            en: {
+              title: 'Print jobs stuck in queue',
+              tip: 'A single corrupted spool file can block all subsequent documents in the queue.',
+              steps: [
+                'Click the printer icon in the Windows system tray near the clock.',
+                'Right-click the stalled document and choose Cancel.',
+                'Resend the print job or re-export the file as a clean PDF first.'
               ]
             }
           }
@@ -575,73 +752,57 @@
       },
       {
         id: 'internet',
-        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>`,
+        badge: 'Ethernet & Wi-Fi',
         ar: {
-          title: 'الإنترنت والشبكة (Internet)',
-          tag: 'Ethernet & Wi-Fi',
-          desc: 'انقطاع الإنترنت عن السمارت بورد أو جهاز الكمبيوتر في الفصل.'
+          name: 'الإنترنت والشبكة (Internet)',
+          short: 'انقطاع النت، لمبة المنفذ، تعارض Wi-Fi و Ethernet',
+          desc: 'تشخيص اتصال الشبكة السلكية واللاسلكية في السمارت بورد وأجهزة الفصول.'
         },
         en: {
-          title: 'Internet & Network',
-          tag: 'Ethernet & Wi-Fi',
-          desc: 'No internet access on Smart Board or classroom desktop PC.'
+          name: 'Internet & Network',
+          short: 'No internet, port link light, Wi-Fi vs Ethernet',
+          desc: 'Diagnosing wired and wireless network drops on classroom boards and PCs.'
         },
-        subissues: [
+        cases: [
           {
             ar: {
-              title: 'لا يوجد إنترنت في الفصل',
-              tip: 'في الفصول الدراسية يُفضّل الاعتماد على كيبل الشبكة (Ethernet) وإغلاق الواي فاي لتجنب التعارض.',
+              title: 'لا يوجد إنترنت في السمارت بورد أو الكمبيوتر',
+              tip: 'في الفصول الدراسية، إغلاق Wi-Fi والاعتماد على Ethernet يمنع انقطاع الاتصال المفاجئ.',
               steps: [
-                'تأكد أن لمبة منفذ الإنترنت (Internet Lighting) مضيئة عند مدخل السلك.',
-                'تأكد أن كيبل الإنترنت موصول بإحكام في مقبس الجدار وفي السمارت بورد/الكمبيوتر.',
-                'افتح إعدادات الشبكة واجعل الـ Wi-Fi في وضع إيقاف (OFF).',
-                'تأكد أن خيار السلكي (Ethernet) في وضع تشغيل (ON) ثم افتح المتصفح للتجربة.'
+                'تأكد أن لمبة منفذ الإنترنت (Internet Lighting) مضيئة عند مدخل الكيبل.',
+                'تأكد أن كيبل الشبكة موصول بإحكام في مقبس الجدار وفي الجهاز.',
+                'ادخل إلى إعدادات الشبكة واجعل الـ Wi-Fi في وضع إيقاف (OFF).',
+                'تأكد أن خيار السلكي (Ethernet) في وضع تشغيل (ON) ثم حدّث المتصفح.'
               ]
             },
             en: {
-              title: 'No internet connection in classroom',
-              tip: 'Wired Ethernet provides stable classroom connectivity; disable Wi-Fi to avoid routing conflicts.',
+              title: 'No internet connection on Smart Board or PC',
+              tip: 'Disabling Wi-Fi while on wired Ethernet prevents dual-interface routing drops.',
               steps: [
-                'Check that the Ethernet port link light (Internet lighting) is blinking.',
-                'Confirm the Ethernet cable is firmly plugged into both the wall jack and the board/PC.',
-                'Open Network Settings and switch Wi-Fi to OFF.',
-                'Ensure Ethernet is switched ON and test loading a webpage.'
+                'Check that the Ethernet port link light (Internet lighting) is active.',
+                'Ensure the Ethernet cable is firmly seated in both the wall outlet and the device.',
+                'Open Network Settings and toggle Wi-Fi OFF.',
+                'Verify Ethernet is toggled ON and reload a webpage.'
               ]
             }
-          }
-        ]
-      },
-      {
-        id: 'password',
-        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>`,
-        ar: {
-          title: 'الحساب وكلمة المرور (Password)',
-          tag: 'تسجيل الدخول',
-          desc: 'نسيان كلمة المرور، قفل الحساب، أو تعذر الدخول للمنصة.'
-        },
-        en: {
-          title: 'Account & Password',
-          tag: 'Login & Access',
-          desc: 'Forgotten password, locked account, or portal sign-in errors.'
-        },
-        subissues: [
+          },
           {
             ar: {
-              title: 'نسيت كلمة المرور أو الحساب مقفل (Locked)',
-              tip: 'إدخال كلمة المرور بشكل خاطئ أكثر من 5 مرات يقفل الحساب مؤقتاً لحمايته.',
+              title: 'علامة الشبكة متصلة لكن المواقع والمنصة لا تفتح',
+              tip: 'قد يكون السبب تعليق جلسة المتصفح أو التوقيت غير الصحيح في الجهاز.',
               steps: [
-                'تأكد أن زر الحروف الكبيرة (Caps Lock) مغلق وأن لغة لوحة المفاتيح إنجليزية (EN).',
-                'أعد تشغيل الجهاز (Restart) لتحديث جلسة الدخول على الشبكة.',
-                'إذا استمرت رسالة كلمة المرور خاطئة أو الحساب مقفل، أرسل تذكرة لعمل Password Reset.'
+                'تأكد أن التاريخ والوقت في أسفل الشاشة صحيحان (الوقت الخاطئ يوقف شهادات المواقع).',
+                'أغلق المتصفح بالكامل وافتح نافذة جديدة أو جرّب متصفحاً آخر (Chrome / Edge).',
+                'افصل سلك الشبكة لمدة 5 ثوانٍ وأعد توصيله لتجديد عنوان الـ IP.'
               ]
             },
             en: {
-              title: 'Forgot password or account locked',
-              tip: 'More than 5 failed login attempts temporarily locks the domain account.',
+              title: 'Connected to network, but websites/portal fail to load',
+              tip: 'An incorrect system clock breaks HTTPS security certificates on school portals.',
               steps: [
-                'Verify Caps Lock is OFF and the keyboard input language is set to English (EN).',
-                'Restart the PC to refresh domain authentication.',
-                'If the account remains locked or password is forgotten, submit a ticket for a Password Reset.'
+                'Verify the system date and time in the bottom corner are accurate.',
+                'Close all browser windows completely or test in another browser (Chrome/Edge).',
+                'Unplug and replug the Ethernet cable for 5 seconds to renew DHCP lease.'
               ]
             }
           }
@@ -649,91 +810,207 @@
       },
       {
         id: 'pc',
-        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 12h6"/></svg>`,
+        badge: 'Classroom Desktop',
         ar: {
-          title: 'كمبيوتر الفصل والآي بي فون (PC & IP Phone)',
-          tag: 'أجهزة المكتب',
-          desc: 'بطء الكمبيوتر، عدم وجود صوت، أو تعطل هاتف الفصل الداخلي.'
+          name: 'كمبيوتر الفصل (Classroom PC)',
+          short: 'الجهاز لا يعمل، بطء وتجميد، الكيبورد والماوس',
+          desc: 'حلول أعطال التشغيل والأداء والملحقات في كمبيوتر المعلم.'
         },
         en: {
-          title: 'Classroom PC & IP Phone',
-          tag: 'Desk Hardware',
-          desc: 'PC sluggishness, audio routing, or IP phone dial-tone issues.'
+          name: 'Classroom PC',
+          short: 'Won’t power on, freezing/lag, keyboard & mouse',
+          desc: 'Power, performance, and peripheral troubleshooting for classroom desktops.'
         },
-        subissues: [
+        cases: [
           {
             ar: {
-              title: 'الكمبيوتر بطيء أو لا يوجد صوت',
-              tip: 'تأكد من اختيار مخرج الصوت الصحيح (السماعات الخارجية أو السمارت بورد) من أيقونة الصوت.',
+              title: 'كمبيوتر الفصل لا يعمل نهائياً عند الضغط على زر التشغيل',
+              tip: 'تحقق من مفتاح مشترك الكهرباء (Power Strip) أسفل المكتب قبل طلب الصيانة.',
               steps: [
-                'اضغط على أيقونة الصوت بجانب الساعة واختر السماعة الصحيحة (Speakers / Smart Board).',
-                'تأكد من توصيل سلك الصوت (AUX / HDMI) بإحكام وعدم وجود كتم (Mute).',
-                'أغلق البرامج غير المستخدمة واعمل Restart للكمبيوتر.'
+                'تأكد أن سلك الكهرباء موصول بإحكام خلف صندوق الكمبيوتر (Case) وفي مقبس الجدار.',
+                'تأكد أن مفتاح مشترك الكهرباء (On/Off) مضيء وفي وضع التشغيل.',
+                'اضغط زر التشغيل في مقدمة الكمبيوتر لمدة ثانيتين وتأكد من إضاءة لمبة الجهاز.'
               ]
             },
             en: {
-              title: 'PC is slow or has no audio',
-              tip: 'Check the Windows taskbar audio output selector to ensure external speakers are active.',
+              title: 'Classroom PC will not turn on at all',
+              tip: 'Check the under-desk power strip switch before escalating.',
               steps: [
-                'Click the speaker icon on the taskbar and select the correct output device.',
-                'Verify AUX/HDMI audio cables are firmly connected and unmuted.',
-                'Close unused applications and restart the PC.'
+                'Verify the power cord is firmly seated in the back of the PC tower and wall socket.',
+                'Confirm the power strip switch is turned ON and lit.',
+                'Press the PC front power button firmly and check for fan/LED activity.'
               ]
             }
           },
           {
             ar: {
-              title: 'الآي بي فون (IP Phone) لا يستقبل أو يرسل مكالمات',
-              tip: 'يعمل الآي بي فون عبر كيبل الشبكة (PoE)؛ فصل السلك وإعادته يعيد تشغيل الهاتف.',
+              title: 'الكمبيوتر معلّق أو بطيء جداً أثناء الحصة',
+              tip: 'إغلاق البرامج المفتوحة وإعادة التشغيل ينظف الذاكرة المؤقتة (RAM) فوراً.',
               steps: [
-                'تأكد أن شاشة الهاتف مضيئة وأن زر عدم الإزعاج (DND) غير مفعّل.',
-                'افصل سلك الشبكة (LAN) من خلف الهاتف لمدة 5 ثوانٍ ثم أعد توصيله.',
-                'انتظر دقيقة حتى يأخذ الهاتف رقم التحويلة (Extension) ويعود للعمل.'
+                'اضغط (Ctrl + Alt + Delete) واختر مدير المهام (Task Manager) لإغلاق البرنامج المعلّق.',
+                'أغلق تبويبات المتصفح الكثيرة غير المستخدمة.',
+                'إذا استمر التجميد، اضغط زر التشغيل لمدة 5 ثوانٍ لإغلاق الجهاز ثم أعد تشغيله.'
               ]
             },
             en: {
-              title: 'IP Phone not receiving or placing calls',
-              tip: 'IP Phones run on Power-over-Ethernet (PoE); replugging the LAN cable reboots the phone.',
+              title: 'PC is frozen or extremely sluggish during class',
+              tip: 'Closing heavy browser tabs and restarting clears RAM bottlenecks.',
               steps: [
-                'Check that the phone screen is lit and Do Not Disturb (DND) is disabled.',
-                'Unplug the LAN cable from the back of the phone for 5 seconds, then reconnect.',
-                'Wait 60 seconds for the extension number to re-register.'
+                'Press Ctrl + Alt + Delete, open Task Manager, and End Task on frozen apps.',
+                'Close unnecessary browser tabs running background media.',
+                'If completely unresponsive, hold the power button for 5 seconds to force reboot.'
               ]
             }
-          }
-        ]
-      },
-      {
-        id: 'display',
-        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
-        ar: {
-          title: 'الشاشة والعرض (Display & HDMI)',
-          tag: 'صورة وكوابل',
-          desc: 'رسالة No Signal، عدم تطابق الشاشة، أو اهتزاز الصورة.'
-        },
-        en: {
-          title: 'Display & HDMI',
-          tag: 'Video & Cables',
-          desc: 'No Signal message, duplicate/extend screen settings, or flickering.'
-        },
-        subissues: [
+          },
           {
             ar: {
-              title: 'الشاشة سوداء وتظهر رسالة No Signal',
-              tip: 'استخدم اختصار Windows + P للتبديل السريع بين وضع التكرار (Duplicate) والتمديد.',
+              title: 'الكيبورد أو الماوس لا يستجيبان',
+              tip: 'إذا كان الماوس لاسلكياً، تأكد من وجود قطعة USB الصغيرة (Receiver) وبطارية الماوس.',
               steps: [
-                'تأكد أن الشاشة موصولة بالكهرباء ولمبة التشغيل مضيئة.',
-                'افصل كيبل HDMI / DisplayPort من الطرفين وأعد تثبيته بإحكام.',
-                'من لوحة المفاتيح اضغط (Windows + P) واختر Duplicate لعرض الصورة.'
+                'افصل سلك الكيبورد أو الماوس وأعد تركيبه في منفذ USB آخر في الكمبيوتر.',
+                'إذا كان لاسلكياً، تأكد أن زر التشغيل أسفل الماوس على وضع ON وبدّل البطارية إن لزم.',
+                'انتظر 5 ثوانٍ حتى يتعرف الويندوز على الجهاز.'
               ]
             },
             en: {
-              title: 'Screen is black / shows "No Signal"',
-              tip: 'Press Windows + P to quickly toggle between Duplicate and Extend display modes.',
+              title: 'Keyboard or mouse is unresponsive',
+              tip: 'For wireless peripherals, verify the USB dongle is seated and the bottom power switch is ON.',
               steps: [
-                'Verify the display power cable is connected and the power LED is lit.',
-                'Unplug and firmly reseat the HDMI / DisplayPort cable at both ends.',
-                'Press Windows + P on the keyboard and select Duplicate.'
+                'Unplug the USB cable or wireless receiver and move it to another USB port.',
+                'If wireless, ensure the bottom power switch is ON and check battery level.',
+                'Wait 5 seconds for Windows plug-and-play detection.'
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'screen',
+        badge: 'Monitor & HDMI',
+        ar: {
+          name: 'الشاشة والعرض (Screen & Display)',
+          short: 'رسالة No Signal، تكرار الشاشة، اهتزاز الصورة',
+          desc: 'ضبط العرض بين شاشة الكمبيوتر والسمارت بورد أو البروجكتر.'
+        },
+        en: {
+          name: 'Screen & Display',
+          short: 'No Signal alert, Duplicate screen, flickering',
+          desc: 'Display output, HDMI cable, and multi-screen projection fixes.'
+        },
+        cases: [
+          {
+            ar: {
+              title: 'الشاشة سوداء وتظهر عبارة No Signal / Cable Not Connected',
+              tip: 'تأكد من أن مصدر الإدخال في الشاشة (HDMI 1 / HDMI 2 / VGA) يطابق المنفذ الموصول به السلك.',
+              steps: [
+                'تأكد أن الشاشة موصولة بالكهرباء ولمبة التشغيل مضيئة.',
+                'افصل كيبل HDMI / VGA من خلف الشاشة ومن الكمبيوتر وأعد تثبيته بقوة.',
+                'اضغط زر (Input / Source) في الشاشة واختر منفذ HDMI الصحيح.'
+              ]
+            },
+            en: {
+              title: 'Monitor is black and displays "No Signal"',
+              tip: 'Make sure the monitor Input source matches the physical port (HDMI 1 vs HDMI 2).',
+              steps: [
+                'Confirm the monitor power cable is plugged in and the power LED is lit.',
+                'Reseat both ends of the HDMI / DisplayPort / VGA cable firmly.',
+                'Press the monitor Input/Source button to select the active HDMI port.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'صورة الكمبيوتر لا تظهر على السمارت بورد (وضع Extend)',
+              tip: 'اختصار (Windows + P) هو أسرع طريقة لتكرار الشاشة أمام الطلاب.',
+              steps: [
+                'اضغط على مفتاح (Windows + P) معاً في لوحة المفاتيح.',
+                'اختر (Duplicate / تكرار) لتظهر نفس شاشة الكمبيوتر على السمارت بورد.',
+                'تأكد من توصيل سلك HDMI الواصل بين الكمبيوتر والسمارت بورد.'
+              ]
+            },
+            en: {
+              title: 'Desktop image does not mirror onto Smart Board',
+              tip: 'Windows + P lets you switch between Duplicate and Extend display modes instantly.',
+              steps: [
+                'Press the Windows key + P together on the keyboard.',
+                'Select "Duplicate" so both screens show the exact same desktop.',
+                'Verify the HDMI cable connecting the PC to the Smart Board is secure.'
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'account',
+        badge: 'Email, Password & Lock',
+        ar: {
+          name: 'الإيميل وكلمة المرور وقفل الحساب (Account)',
+          short: 'نسيان الباسورد، الحساب بلوك (Blocked)، تعطل الإيميل',
+          desc: 'حلول تسجيل الدخول، فك قفل الحساب، واستعادة كلمة المرور للمعلمين.'
+        },
+        en: {
+          name: 'Email, Password & Account Block',
+          short: 'Forgot password, Account Blocked, Outlook/Email sync',
+          desc: 'Login recovery, account lockout resolution, and email access troubleshooting.'
+        },
+        cases: [
+          {
+            ar: {
+              title: 'الحساب مقفل / بلوك (Account Blocked or Locked Out)',
+              tip: 'إدخال كلمة المرور بشكل خاطئ عدة مرات يقفل الحساب تلقائياً لحمايته من الاختراق.',
+              steps: [
+                'توقف عن محاولة إدخال كلمة المرور لمدة 15 دقيقة لأن النظام يفك القفل التلقائي (Auto-Unlock) بعد 15 دقيقة.',
+                'تأكد أن زر (Caps Lock) مغلق وأن لغة الكتابة إنجليزية (EN) قبل المحاولة مجدداً.',
+                'إذا كنت في منتصف الحصة وتحتاج الدخول فوراً، أرسل تذكرة عاجلة ليفك الـ IT Admin القفل فوراً.'
+              ]
+            },
+            en: {
+              title: 'Account is Blocked / Locked Out',
+              tip: 'Multiple wrong password attempts trigger an automatic security lockout.',
+              steps: [
+                'Stop login attempts for 15 minutes to allow automatic domain lockout release.',
+                'Ensure Caps Lock is OFF and keyboard language is set to English (EN) before retrying.',
+                'If you need immediate access during class, submit an urgent ticket for instant IT unlock.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'نسيت كلمة المرور (Forgot Email / PC Password)',
+              tip: 'تغيير كلمة المرور يحدّث الدخول للكمبيوتر والإيميل المدرسي معاً.',
+              steps: [
+                'تأكد من كتابة البريد الإلكتروني المدرسي الكامل (example@school.edu) بشكل صحيح بدون مسافات.',
+                'إذا كان لديك خيار (Forgot my password) في صفحة الدخول، اضغطه لاستلام رمز التحقق على جوالك المسجل.',
+                'إذا لم تكن خدمة الاستعادة الذاتية مفعلة لحسابك، أرسل تذكرة لعمل Password Reset وتزويدك بكلمة مرور مؤقتة.'
+              ]
+            },
+            en: {
+              title: 'Forgot Password (Email or PC Login)',
+              tip: 'Resetting your domain password updates both workstation login and school email.',
+              steps: [
+                'Verify your full school email address is typed accurately with no trailing spaces.',
+                'Click "Forgot my password" on the sign-in portal if Self-Service Password Reset is enabled.',
+                'Otherwise, submit a ticket below so IT Admin can issue a temporary password reset.'
+              ]
+            }
+          },
+          {
+            ar: {
+              title: 'الإيميل لا يرسل ولا يستقبل رسائل جديدة (Outlook / Webmail)',
+              tip: 'بعد تغيير كلمة المرور، يطلب برنامج Outlook إدخال كلمة المرور الجديدة في الشريط السفلي.',
+              steps: [
+                'انظر أسفل نافذة Outlook؛ إذا ظهرت عبارة (Need Password) اضغط عليها وأدخل كلمة المرور الجديدة.',
+                'تأكد أن وضع العمل دون اتصال (Work Offline) في تبويب Send/Receive غير مفعّل.',
+                'جرّب فتح الإيميل عبر المتصفح (Webmail) للتأكد من وصول الرسائل.'
+              ]
+            },
+            en: {
+              title: 'Email not sending or receiving messages',
+              tip: 'After a password change, desktop Outlook requires re-entering the updated password.',
+              steps: [
+                'Check the bottom status bar in Outlook; if it says "Need Password", click it to sign in again.',
+                'In the Send/Receive tab, verify "Work Offline" is not enabled.',
+                'Open school Webmail in a browser to verify incoming mail flow.'
               ]
             }
           }
@@ -741,324 +1018,375 @@
       }
     ];
 
-    const defaultTickets = [
+    const initialTickets = [
       {
-        id: 'TKT-1042',
-        teacher: 'أ. ريم العتيبي',
-        room: 'Room 108',
-        className: 'Grade 5-A',
-        categoryId: 'smartboard',
-        subissue: 'خيار الـ PC لا يعمل (مشكلة OPS)',
+        id: 'TKT-2084',
+        teacher: 'أ. نورة القحطاني',
+        room: 'Room 104',
+        className: 'Grade 6-A',
+        catId: 'yealink',
+        issue: 'شاشة هاتف Yealink مطفأة بالكامل (لا يعمل)',
         priority: 'high',
-        notes: 'تم تشغيل الـ OPS وعمل Restart لكن لا يزال يعطي شاشة سوداء.',
-        checkedSteps: '4 / 4',
+        notes: 'تحويلة 412 - تم فحص سلك Internet ولا يزال الهاتف لا يعمل.',
+        stepsDone: '3 / 3',
         status: 'open',
-        createdAt: '08:15 AM'
+        time: '08:20 AM'
       },
       {
-        id: 'TKT-1041',
-        teacher: 'أ. طارق الحربي',
-        room: 'Room 212',
-        className: 'Grade 9-C',
-        categoryId: 'printer',
-        subissue: 'الطابعة لا تطبع أو تظهر Offline',
+        id: 'TKT-2083',
+        teacher: 'أ. خالد السبيعي',
+        room: 'Room 209',
+        className: 'Grade 10-B',
+        catId: 'account',
+        issue: 'الحساب مقفل / بلوك (Account Blocked or Locked Out)',
+        priority: 'high',
+        notes: 'اسم المستخدم k.alsubaie - أحتاج فك القفل بسرعة لبدء الاختبار.',
+        stepsDone: '2 / 3',
+        status: 'open',
+        time: '08:05 AM'
+      },
+      {
+        id: 'TKT-2082',
+        teacher: 'أ. سارة الشهري',
+        room: 'Room 112',
+        className: 'Grade 4-C',
+        catId: 'smartboard',
+        issue: 'خيار الـ PC لا يعمل أو شاشة سوداء (مشكلة OPS)',
         priority: 'medium',
-        notes: 'طابعة قسم العلوم لا تستجيب لأوامر الطباعة.',
-        checkedSteps: '4 / 4',
+        notes: 'تم تشغيل الـ OPS وعمل Restart وعاد للعمل بعد ضبط Source.',
+        stepsDone: '4 / 4',
         status: 'resolved',
-        createdAt: '07:45 AM'
+        time: '07:40 AM'
       }
     ];
 
-    let tickets = JSON.parse(localStorage.getItem('edudesk_tickets') || 'null') || defaultTickets;
+    let tickets = JSON.parse(localStorage.getItem('edudesk_pro_tickets') || 'null') || initialTickets;
 
-    function saveTickets() {
-      localStorage.setItem('edudesk_tickets', JSON.stringify(tickets));
-      updateStats();
+    function persistTickets() {
+      localStorage.setItem('edudesk_pro_tickets', JSON.stringify(tickets));
+      refreshKPIs();
     }
 
     function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('lang-toggle').textContent = currentLang === 'ar' ? 'English' : 'العربية';
-      applyTranslations();
-      renderCategories();
-      renderStudio();
-      populateCategoryDropdown();
-      renderTickets();
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-btn').textContent = lang === 'ar' ? 'English' : 'العربية';
+
+      const searchPlaceholder = lang === 'ar'
+        ? 'ابحث عن عطل (مثال: Yealink, OPS, Factory Reset, بلوك, طابعة...)'
+        : 'Search any issue (e.g., Yealink, OPS, Factory Reset, Blocked, Printer...)';
+      document.getElementById('global-search').placeholder = searchPlaceholder;
+      document.getElementById('mobile-search').placeholder = searchPlaceholder;
+
+      applyStaticI18n();
+      renderSidebar();
+      renderStage();
+      populateCategorySelect();
+      renderTicketQueue();
     }
 
-    function applyTranslations() {
-      const dict = i18n[currentLang];
+    function applyStaticI18n() {
+      const dict = uiText[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
       });
     }
 
-    function renderCategories() {
-      const grid = document.getElementById('category-grid');
-      grid.innerHTML = categoriesData.map(cat => {
-        const active = cat.id === selectedCategoryId;
-        const localized = cat[currentLang];
+    function renderSidebar() {
+      const rail = document.getElementById('category-rail');
+      rail.innerHTML = techCatalog.map(cat => {
+        const isSelected = cat.id === activeCatId;
+        const info = cat[lang];
         return `
-          <button onclick="selectCategory('${cat.id}')" class="issue-card text-start p-5 rounded-2xl border ${active ? 'active border-brand bg-white' : 'border-subtle bg-white/80 hover:bg-white'} flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl ${active ? 'bg-brand text-white' : 'bg-alabaster text-ink'} flex items-center justify-center shrink-0 transition-colors">
-              ${cat.icon}
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-zinc-100 text-muted">${localized.tag}</span>
-                <span class="text-xs text-muted">${cat.subissues.length} ${currentLang === 'ar' ? 'حالات' : 'cases'}</span>
+          <button onclick="chooseCategory('${cat.id}')" class="cat-btn w-full text-start p-4 rounded-2xl border ${isSelected ? 'active' : 'bg-panel border-borderLine hover:border-blue-300'} flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm truncate">${info.name}</span>
               </div>
-              <h3 class="font-bold text-base text-ink mt-1.5 truncate">${localized.title}</h3>
-              <p class="text-xs text-muted mt-1 line-clamp-2 leading-relaxed">${localized.desc}</p>
+              <p class="cat-sub text-xs ${isSelected ? 'text-blue-100' : 'text-slateText'} mt-0.5 truncate">${info.short}</p>
             </div>
+            <span class="cat-badge text-[11px] font-bold px-2.5 py-1 rounded-lg ${isSelected ? '' : 'bg-canvas text-slateText'} shrink-0">
+              ${cat.cases.length}
+            </span>
           </button>
         `;
       }).join('');
     }
 
-    function selectCategory(catId) {
-      selectedCategoryId = catId;
-      selectedSubissueIndex = 0;
-      renderCategories();
-      renderStudio();
-      populateCategoryDropdown();
+    function chooseCategory(catId, caseIndex = 0) {
+      activeCatId = catId;
+      activeCaseIdx = caseIndex;
+      renderSidebar();
+      renderStage();
+      syncTicketFormFields();
     }
 
-    function selectSubissue(idx) {
-      selectedSubissueIndex = idx;
-      renderStudio();
-      syncFormInputsWithCurrentSelection();
+    function chooseCase(idx) {
+      activeCaseIdx = idx;
+      renderStage();
+      syncTicketFormFields();
     }
 
-    function getStepKey(catId, subIdx, stepIdx) {
-      return `${catId}_${subIdx}_${stepIdx}`;
+    function getCheckKey(catId, cIdx, sIdx) {
+      return `${catId}__${cIdx}__${sIdx}`;
     }
 
-    function toggleStep(stepIdx) {
-      const key = getStepKey(selectedCategoryId, selectedSubissueIndex, stepIdx);
-      checkedStepsState[key] = !checkedStepsState[key];
-      updateChecklistProgress();
+    function toggleStepCheck(sIdx) {
+      const key = getCheckKey(activeCatId, activeCaseIdx, sIdx);
+      stepChecks[key] = !stepChecks[key];
+      renderChecklistOnly();
     }
 
-    function updateChecklistProgress() {
-      const cat = categoriesData.find(c => c.id === selectedCategoryId);
-      const sub = cat.subissues[selectedSubissueIndex];
-      const total = sub[currentLang].steps.length;
+    function renderChecklistOnly() {
+      const cat = techCatalog.find(c => c.id === activeCatId);
+      const currentCase = cat.cases[activeCaseIdx][lang];
+      const total = currentCase.steps.length;
       let checked = 0;
-      for (let i = 0; i < total; i++) {
-        if (checkedStepsState[getStepKey(selectedCategoryId, selectedSubissueIndex, i)]) checked++;
-      }
-      const text = `${checked} / ${total}`;
-      document.getElementById('checklist-progress-text').textContent = text;
-      document.getElementById('form-checked-summary').textContent = text;
+
+      const listEl = document.getElementById('checklist-cards');
+      listEl.innerHTML = currentCase.steps.map((step, idx) => {
+        const key = getCheckKey(activeCatId, activeCaseIdx, idx);
+        const isDone = !!stepChecks[key];
+        if (isDone) checked++;
+        return `
+          <div onclick="toggleStepCheck(${idx})" class="step-card ${isDone ? 'done' : 'bg-white hover:border-blue-300'} cursor-pointer p-4 rounded-2xl border border-borderLine flex items-start gap-3.5 select-none">
+            <div class="w-6 h-6 rounded-lg border ${isDone ? 'bg-emeraldBrand border-emeraldBrand text-white' : 'border-slate-300 bg-canvas text-navy'} flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+              ${isDone ? '✓' : idx + 1}
+            </div>
+            <p class="step-text text-xs sm:text-sm leading-relaxed text-navy flex-1">${step}</p>
+          </div>
+        `;
+      }).join('');
+
+      const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+      document.getElementById('progress-badge').textContent = `${pct}% (${checked}/${total})`;
+      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+      document.getElementById('form-steps-status').textContent = `${checked} / ${total}`;
     }
 
-    function renderStudio() {
-      const cat = categoriesData.find(c => c.id === selectedCategoryId);
-      const localizedCat = cat[currentLang];
-      const sub = cat.subissues[selectedSubissueIndex][currentLang];
+    function renderStage() {
+      const cat = techCatalog.find(c => c.id === activeCatId);
+      const catInfo = cat[lang];
+      const currentCase = cat.cases[activeCaseIdx][lang];
 
-      document.getElementById('selected-cat-icon').innerHTML = cat.icon;
-      document.getElementById('selected-cat-tag').textContent = localizedCat.tag;
-      document.getElementById('selected-cat-title').textContent = localizedCat.title;
-      document.getElementById('selected-cat-desc').textContent = localizedCat.desc;
+      document.getElementById('stage-badge').textContent = cat.badge;
+      document.getElementById('stage-case-counter').textContent = lang === 'ar'
+        ? `${cat.cases.length} حالات تشخيصية`
+        : `${cat.cases.length} Diagnostic Scenarios`;
+      document.getElementById('stage-title').textContent = catInfo.name;
+      document.getElementById('stage-desc').textContent = catInfo.desc;
 
-      // Render sub-issue tabs
-      const tabsEl = document.getElementById('subissue-tabs');
-      tabsEl.innerHTML = cat.subissues.map((s, idx) => {
-        const isActive = idx === selectedSubissueIndex;
+      const pillsEl = document.getElementById('subissue-pills');
+      pillsEl.innerHTML = cat.cases.map((c, idx) => {
+        const active = idx === activeCaseIdx;
         return `
-          <button onclick="selectSubissue(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive ? 'bg-ink text-white shadow-2xs' : 'bg-white text-muted border border-subtle hover:text-ink'}">
-            ${s[currentLang].title}
+          <button onclick="chooseCase(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${active ? 'bg-primary text-white shadow-sm' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+            ${c[lang].title}
           </button>
         `;
       }).join('');
 
-      document.getElementById('subissue-heading').textContent = sub.title;
-      document.getElementById('pro-tip-text').textContent = sub.tip;
+      document.getElementById('active-case-title').textContent = currentCase.title;
+      document.getElementById('active-case-tip').textContent = currentCase.tip;
 
-      const stepsContainer = document.getElementById('steps-container');
-      stepsContainer.innerHTML = sub.steps.map((stepText, idx) => {
-        const key = getStepKey(selectedCategoryId, selectedSubissueIndex, idx);
-        const isChecked = !!checkedStepsState[key];
-        return `
-          <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-subtle bg-alabaster/50 hover:bg-alabaster cursor-pointer transition-colors">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleStep(${idx})" class="step-checkbox mt-1 w-4 h-4 rounded border-zinc-300 text-brand focus:ring-brand accent-teal-600" />
-            <div class="step-label flex-1 text-sm leading-relaxed text-ink">
-              <span class="inline-block font-bold text-brandDark ml-1.5 mr-1.5">${idx + 1}.</span>
-              ${stepText}
-            </div>
-          </label>
-        `;
-      }).join('');
-
-      updateChecklistProgress();
-      syncFormInputsWithCurrentSelection();
+      renderChecklistOnly();
     }
 
-    function populateCategoryDropdown() {
-      const sel = document.getElementById('inp-category');
-      sel.innerHTML = categoriesData.map(c => `
-        <option value="${c.id}" ${c.id === selectedCategoryId ? 'selected' : ''}>${c[currentLang].title}</option>
-      `).join('');
-      syncFormInputsWithCurrentSelection();
-    }
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      const panel = document.getElementById('search-results-panel');
+      const list = document.getElementById('search-results-list');
 
-    function syncFormSubissues() {
-      const catId = document.getElementById('inp-category').value;
-      const cat = categoriesData.find(c => c.id === catId);
-      if (cat && cat.subissues[0]) {
-        document.getElementById('inp-subissue').value = cat.subissues[0][currentLang].title;
-      }
-    }
-
-    function syncFormInputsWithCurrentSelection() {
-      const sel = document.getElementById('inp-category');
-      if (sel) sel.value = selectedCategoryId;
-      const cat = categoriesData.find(c => c.id === selectedCategoryId);
-      if (cat && cat.subissues[selectedSubissueIndex]) {
-        document.getElementById('inp-subissue').value = cat.subissues[selectedSubissueIndex][currentLang].title;
-      }
-    }
-
-    function markSelfResolved() {
-      selfResolvedCount++;
-      localStorage.setItem('edudesk_deflected', String(selfResolvedCount));
-      updateStats();
-      showToast(i18n[currentLang].toastSolved);
-    }
-
-    function scrollToTicketForm() {
-      document.getElementById('ticket-backend').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('inp-teacher').focus();
-    }
-
-    function submitTicket(e) {
-      e.preventDefault();
-      const teacher = document.getElementById('inp-teacher').value.trim();
-      const room = document.getElementById('inp-room').value.trim();
-      const className = document.getElementById('inp-class').value.trim();
-      const categoryId = document.getElementById('inp-category').value;
-      const priority = document.getElementById('inp-priority').value;
-      const subissue = document.getElementById('inp-subissue').value.trim();
-      const notes = document.getElementById('inp-notes').value.trim();
-      const checkedSteps = document.getElementById('form-checked-summary').textContent;
-
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-      const newTicket = {
-        id: 'TKT-' + Math.floor(1050 + Math.random() * 8900),
-        teacher,
-        room,
-        className,
-        categoryId,
-        subissue,
-        priority,
-        notes,
-        checkedSteps,
-        status: 'open',
-        createdAt: timeStr
-      };
-
-      tickets.unshift(newTicket);
-      saveTickets();
-      renderTickets();
-
-      document.getElementById('inp-notes').value = '';
-      showToast(i18n[currentLang].toastSubmitted);
-    }
-
-    function toggleTicketStatus(id) {
-      tickets = tickets.map(t => {
-        if (t.id === id) {
-          return { ...t, status: t.status === 'open' ? 'resolved' : 'open' };
-        }
-        return t;
-      });
-      saveTickets();
-      renderTickets();
-      showToast(i18n[currentLang].toastUpdated);
-    }
-
-    function deleteTicket(id) {
-      tickets = tickets.filter(t => t.id !== id);
-      saveTickets();
-      renderTickets();
-    }
-
-    function setFilter(filter) {
-      currentTicketFilter = filter;
-      ['all', 'open', 'resolved'].forEach(f => {
-        const btn = document.getElementById('filter-' + f);
-        if (f === filter) {
-          btn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-ink shadow-2xs';
-        } else {
-          btn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-muted hover:text-ink';
-        }
-      });
-      renderTickets();
-    }
-
-    function renderTickets() {
-      const container = document.getElementById('tickets-list');
-      const dict = i18n[currentLang];
-
-      const filtered = tickets.filter(t => {
-        if (currentTicketFilter === 'all') return true;
-        return t.status === currentTicketFilter;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-12 text-sm text-muted bg-alabaster/60 rounded-2xl border border-dashed border-subtle">${dict.emptyTickets}</div>`;
+      if (!q) {
+        panel.classList.add('hidden');
         return;
       }
 
-      container.innerHTML = filtered.map(t => {
-        const cat = categoriesData.find(c => c.id === t.categoryId);
-        const catName = cat ? cat[currentLang].title : t.categoryId;
+      const matches = [];
+      techCatalog.forEach(cat => {
+        cat.cases.forEach((c, cIdx) => {
+          const arBlob = `${cat.ar.name} ${c.ar.title} ${c.ar.tip} ${c.ar.steps.join(' ')}`.toLowerCase();
+          const enBlob = `${cat.en.name} ${c.en.title} ${c.en.tip} ${c.en.steps.join(' ')}`.toLowerCase();
+          if (arBlob.includes(q) || enBlob.includes(q)) {
+            matches.push({ cat, cIdx, caseObj: c[lang] });
+          }
+        });
+      });
+
+      panel.classList.remove('hidden');
+      document.getElementById('search-results-heading').textContent = lang === 'ar'
+        ? `نتائج البحث (${matches.length})`
+        : `Search Matches (${matches.length})`;
+
+      if (matches.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slateText col-span-2 py-3">${lang === 'ar' ? 'لا توجد نتائج مطابقة، جرّب كلمة أخرى أو افتح تذكرة.' : 'No matching cases found. Try another keyword or open a ticket.'}</p>`;
+        return;
+      }
+
+      list.innerHTML = matches.map(m => `
+        <button onclick="selectSearchMatch('${m.cat.id}', ${m.cIdx})" class="text-start p-3.5 rounded-2xl border border-borderLine hover:border-primary bg-canvas/50 hover:bg-primarySoft/40 transition-colors">
+          <span class="text-[11px] font-bold text-primary block">${m.cat[lang].name}</span>
+          <span class="text-xs sm:text-sm font-bold text-navy mt-0.5 block">${m.caseObj.title}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectSearchMatch(catId, cIdx) {
+      chooseCategory(catId, cIdx);
+      clearSearch();
+    }
+
+    function clearSearch() {
+      document.getElementById('global-search').value = '';
+      document.getElementById('mobile-search').value = '';
+      document.getElementById('search-results-panel').classList.add('hidden');
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById('t-cat');
+      sel.innerHTML = techCatalog.map(c => `
+        <option value="${c.id}" ${c.id === activeCatId ? 'selected' : ''}>${c[lang].name}</option>
+      `).join('');
+      syncTicketFormFields();
+    }
+
+    function syncFormCaseInput() {
+      const catId = document.getElementById('t-cat').value;
+      const cat = techCatalog.find(c => c.id === catId);
+      if (cat && cat.cases[0]) {
+        document.getElementById('t-issue').value = cat.cases[0][lang].title;
+      }
+    }
+
+    function syncTicketFormFields() {
+      const sel = document.getElementById('t-cat');
+      if (sel) sel.value = activeCatId;
+      const cat = techCatalog.find(c => c.id === activeCatId);
+      if (cat && cat.cases[activeCaseIdx]) {
+        document.getElementById('t-issue').value = cat.cases[activeCaseIdx][lang].title;
+      }
+    }
+
+    function confirmSelfFix() {
+      selfFixedCounter++;
+      localStorage.setItem('edudesk_pro_fixed', String(selfFixedCounter));
+      refreshKPIs();
+      showToast(uiText[lang].toastFixed);
+    }
+
+    function escalateToForm() {
+      document.getElementById('ticketing-hub').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('t-name').focus();
+    }
+
+    function createNewTicket(e) {
+      e.preventDefault();
+      const teacher = document.getElementById('t-name').value.trim();
+      const room = document.getElementById('t-room').value.trim();
+      const className = document.getElementById('t-class').value.trim();
+      const catId = document.getElementById('t-cat').value;
+      const priority = document.getElementById('t-priority').value;
+      const issue = document.getElementById('t-issue').value.trim();
+      const notes = document.getElementById('t-notes').value.trim();
+      const stepsDone = document.getElementById('form-steps-status').textContent;
+
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      tickets.unshift({
+        id: 'TKT-' + Math.floor(2100 + Math.random() * 7800),
+        teacher,
+        room,
+        className,
+        catId,
+        issue,
+        priority,
+        notes,
+        stepsDone,
+        status: 'open',
+        time: timeStr
+      });
+
+      persistTickets();
+      renderTicketQueue();
+      document.getElementById('t-notes').value = '';
+      showToast(uiText[lang].toastTicketSent);
+    }
+
+    function toggleTicketState(id) {
+      tickets = tickets.map(t => t.id === id ? { ...t, status: t.status === 'open' ? 'resolved' : 'open' } : t);
+      persistTickets();
+      renderTicketQueue();
+      showToast(uiText[lang].toastStatusChanged);
+    }
+
+    function removeTicket(id) {
+      tickets = tickets.filter(t => t.id !== id);
+      persistTickets();
+      renderTicketQueue();
+    }
+
+    function filterTickets(flt) {
+      ticketFilter = flt;
+      ['all', 'open', 'resolved'].forEach(k => {
+        const b = document.getElementById('flt-' + k);
+        b.className = k === flt
+          ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-navy shadow-2xs'
+          : 'px-3 py-1 rounded-lg text-xs font-semibold text-slateText';
+      });
+      renderTicketQueue();
+    }
+
+    function renderTicketQueue() {
+      const box = document.getElementById('admin-ticket-list');
+      const dict = uiText[lang];
+      const list = tickets.filter(t => ticketFilter === 'all' ? true : t.status === ticketFilter);
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="text-center py-10 text-xs text-slateText bg-canvas/60 rounded-2xl border border-dashed border-borderLine">${dict.noTicketsMsg}</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(t => {
+        const cat = techCatalog.find(c => c.id === t.catId);
+        const catLabel = cat ? cat[lang].name : t.catId;
         const isOpen = t.status === 'open';
 
-        const prioBadge = t.priority === 'high'
-          ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">${dict.prioHigh}</span>`
+        const prioTag = t.priority === 'high'
+          ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">${dict.urgHigh}</span>`
           : t.priority === 'medium'
-          ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">${dict.prioMed}</span>`
-          : `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-zinc-100 text-zinc-600">${dict.prioLow}</span>`;
+          ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amberSoft text-amberBrand border border-amber-200">${dict.urgMed}</span>`
+          : `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-600">${dict.urgLow}</span>`;
 
         return `
-          <div class="p-4 rounded-2xl border ${isOpen ? 'border-subtle bg-alabaster/40' : 'border-emerald-200/70 bg-emerald-50/20'} transition-all">
+          <div class="p-4 rounded-2xl border ${isOpen ? 'border-borderLine bg-canvas/40' : 'border-emerald-200 bg-emeraldSoft/30'}">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-bold text-ink bg-white px-2 py-0.5 rounded border border-subtle">${t.id}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isOpen ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white border border-borderLine text-navy">${t.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isOpen ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
                   ${isOpen ? dict.statusOpen : dict.statusResolved}
                 </span>
-                ${prioBadge}
+                ${prioTag}
               </div>
-              <span class="text-xs text-muted">${t.createdAt}</span>
+              <span class="text-[11px] text-slateText">${t.time}</span>
             </div>
 
-            <div class="mb-2">
-              <div class="text-sm font-bold text-ink">${t.subissue}</div>
-              <div class="text-xs text-muted mt-0.5">
-                <strong class="text-ink">${t.teacher}</strong> • ${t.room} (${t.className}) • <span class="text-brandDark font-medium">${catName}</span>
-              </div>
+            <div class="text-sm font-bold text-navy">${t.issue}</div>
+            <div class="text-xs text-slateText mt-0.5">
+              <strong class="text-navy">${t.teacher}</strong> • ${t.room} (${t.className}) • <span class="text-primary font-semibold">${catLabel}</span>
             </div>
 
-            ${t.notes ? `<p class="text-xs text-muted bg-white p-2.5 rounded-xl border border-subtle mb-3">${t.notes}</p>` : ''}
+            ${t.notes ? `<p class="mt-2 text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-borderLine">${t.notes}</p>` : ''}
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-subtle/70 text-xs">
-              <span class="text-muted">${dict.checkedStepsLabel} <strong class="text-ink">${t.checkedSteps}</strong></span>
+            <div class="mt-3 pt-2.5 border-t border-borderLine/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slateText">${dict.stepsTestedLabel} <strong class="text-navy">${t.stepsDone}</strong></span>
               <div class="flex items-center gap-2">
-                <button onclick="toggleTicketStatus('${t.id}')" class="px-3 py-1.5 rounded-lg font-semibold ${isOpen ? 'bg-brand text-white hover:bg-brandDark' : 'bg-white border border-subtle text-ink hover:bg-zinc-50'} transition-colors">
-                  ${isOpen ? dict.btnMarkResolved : dict.btnReopen}
+                <button onclick="toggleTicketState('${t.id}')" class="px-3 py-1.5 rounded-lg font-semibold ${isOpen ? 'bg-emeraldBrand text-white hover:bg-emerald-700' : 'bg-white border border-borderLine text-navy hover:bg-slate-50'} transition-colors">
+                  ${isOpen ? dict.btnCloseTicket : dict.btnReopenTicket}
                 </button>
-                <button onclick="deleteTicket('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 font-medium transition-colors">
-                  ${dict.btnDelete}
+                <button onclick="removeTicket('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 font-medium transition-colors">
+                  ${dict.btnRemoveTicket}
                 </button>
               </div>
             </div>
@@ -1067,35 +1395,35 @@
       }).join('');
     }
 
-    function updateStats() {
-      const openCount = tickets.filter(t => t.status === 'open').length;
-      const resolvedCount = tickets.filter(t => t.status === 'resolved').length;
+    function refreshKPIs() {
+      const totalCases = techCatalog.reduce((acc, c) => acc + c.cases.length, 0);
+      const openTickets = tickets.filter(t => t.status === 'open').length;
 
-      document.getElementById('stat-deflected').textContent = selfResolvedCount;
-      document.getElementById('stat-open').textContent = openCount;
-      document.getElementById('stat-resolved').textContent = resolvedCount;
-      document.getElementById('nav-open-badge').textContent = openCount;
+      document.getElementById('kpi-total-cases').textContent = totalCases;
+      document.getElementById('kpi-self-fixed').textContent = selfFixedCounter;
+      document.getElementById('kpi-open-tickets').textContent = openTickets;
+      document.getElementById('header-open-count').textContent = openTickets;
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = message;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
       }, 3200);
     }
 
-    // Initialize App
-    applyTranslations();
-    renderCategories();
-    renderStudio();
-    populateCategoryDropdown();
-    renderTickets();
-    updateStats();
+    // Boot Application
+    applyStaticI18n();
+    renderSidebar();
+    renderStage();
+    populateCategorySelect();
+    renderTicketQueue();
+    refreshKPIs();
   </script>
 </body>
 </html>
