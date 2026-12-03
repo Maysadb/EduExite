@@ -176,14 +176,14 @@
       <div class="brand">EduExit</div>
     </div>
     <nav class="nav-links">
-      <a href="index.html">Home / Parent</a>
-      <a href="teacher.html" class="active">Teacher</a>
-      <a href="admin.html">Admin</a>
+      <a href="./index.html">Home / Parent</a>
+      <a href="./teacher.html" class="active">Teacher</a>
+      <a href="./admin.html">Admin</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="panel" id="loginCard">
+    <form class="panel" id="loginCard">
       <h1>Teacher Sign In</h1>
       <p class="subtitle">Enter your Employee Number, password (1234), and select your class.</p>
 
@@ -201,10 +201,10 @@
           <select id="classSelect"></select>
         </div>
         <div class="field">
-          <button class="btn btn-primary" id="loginBtn" style="width:100%;">Open Classroom</button>
+          <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;">Open Classroom</button>
         </div>
       </div>
-    </section>
+    </form>
 
     <section id="classroomSection" style="display:none;">
       <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
@@ -215,7 +215,7 @@
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <select id="switchClassSelect" style="width:auto; min-width:130px;"></select>
-          <button class="btn btn-secondary" id="logoutBtn">Sign Out</button>
+          <button type="button" class="btn btn-secondary" id="logoutBtn">Sign Out</button>
         </div>
       </div>
       <div id="rosterGrid" class="roster-grid"></div>
@@ -253,7 +253,6 @@
     const classroomSection = document.getElementById("classroomSection");
     const empNumberInput = document.getElementById("empNumberInput");
     const teacherPassInput = document.getElementById("teacherPassInput");
-    const loginBtn = document.getElementById("loginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const classHeading = document.getElementById("classHeading");
     const teacherMeta = document.getElementById("teacherMeta");
@@ -321,7 +320,7 @@
             </div>
             ${
               status === "requested"
-                ? `<button class="btn btn-send">Send Student</button>`
+                ? `<button type="button" class="btn btn-send">Send Student</button>`
                 : ""
             }
           `;
@@ -348,7 +347,8 @@
       });
     }
 
-    loginBtn.addEventListener("click", () => {
+    loginCard.addEventListener("submit", (e) => {
+      e.preventDefault();
       const empNo = empNumberInput.value.trim();
       const pass = teacherPassInput.value.trim();
 
