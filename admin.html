@@ -4,146 +4,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduExit - Admin Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>EduExit — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --primary: #0f4c81;
-      --primary-dark: #093357;
-      --danger: #dc2626;
-      --success: #059669;
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --navy: #0b2545;
+      --navy-mid: #13315c;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --danger: #b91c1c;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 12px 30px rgba(15, 76, 129, 0.08);
+      --shadow-sm: 0 2px 10px rgba(11, 37, 69, 0.04);
+      --shadow-md: 0 14px 34px rgba(11, 37, 69, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
 
     .topbar {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(120deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
-      padding: 16px 24px;
+      padding: 16px 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 6px 22px rgba(11, 37, 69, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .brand { font-size: 1.3rem; font-weight: 800; }
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .nav-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 10px;
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
     }
-    .nav-links a.active { background: #fff; color: var(--primary-dark); }
+    .brand { font-size: 1.25rem; font-weight: 800; }
 
-    .container { max-width: 1060px; margin: 32px auto; padding: 0 16px 48px; }
-    .card {
-      background: var(--card);
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #e2e8f0; text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 8px 15px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: 0.2s;
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .nav-links a.active { background: #fff; color: var(--navy); border-color: #fff; }
+
+    .container { max-width: 1100px; margin: 36px auto; padding: 0 18px 56px; }
+    .panel {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
       margin-bottom: 22px;
     }
-    .card h2 { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
+    .panel h1, .panel h2 { color: var(--navy); font-weight: 800; margin-bottom: 6px; }
+    .panel h2 { font-size: 1.2rem; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; }
+
+    .login-box { max-width: 440px; margin: 24px auto; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 14px;
     }
     input, select {
       width: 100%;
-      padding: 11px 13px;
-      border: 2px solid var(--border);
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       font-weight: 600;
-      background: #fff;
-      outline: none;
+      color: var(--text);
+      background: var(--surface-subtle);
     }
-    input:focus, select:focus { border-color: var(--primary); }
+    input:focus, select:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
+    }
 
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 11px 18px;
+      padding: 12px 20px;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.2s;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--blue); }
+    .btn-success { background: var(--emerald); color: #fff; }
+    .btn-success:hover { filter: brightness(0.94); }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { filter: brightness(0.94); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
-    th, td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f8fafc; font-weight: 800; color: var(--primary-dark); }
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      background: var(--surface-subtle);
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .s-idle { background: #f1f5f9; color: #475569; }
+    .s-req { background: var(--amber-soft); color: var(--amber); }
+    .s-sent { background: var(--emerald-soft); color: var(--emerald); }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">EduExit</div>
+    <div class="brand-wrap">
+      <div class="brand-badge">EE</div>
+      <div class="brand">EduExit</div>
+    </div>
     <nav class="nav-links">
-      <a href="index.html">Parent / Roles</a>
+      <a href="index.html">Home / Parent</a>
       <a href="teacher.html">Teacher</a>
       <a href="admin.html" class="active">Admin</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="card">
-      <h2>1. Import Students & Parents from Excel</h2>
-      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">
-        Required columns: <code>parent_id</code>, <code>parent_name</code>, <code>student_id</code>, <code>student_name</code>, <code>class_name</code> (e.g., <code>KG-A</code>, <code>1A</code>, <code>9C</code>)
-      </p>
-      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-        <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="max-width:340px;" />
-        <button class="btn btn-success" id="uploadExcelBtn">Upload to Database</button>
-        <button class="btn btn-danger" id="resetAllBtn">Reset All Statuses</button>
+    <section class="panel login-box" id="adminLoginCard">
+      <h1>Admin Sign In</h1>
+      <p class="subtitle" style="margin-bottom:20px;">Enter administrator credentials to manage student data.</p>
+      <div class="field">
+        <label for="adminUserInput">Username</label>
+        <input type="text" id="adminUserInput" placeholder="Enter username" autocomplete="off" />
       </div>
-      <div id="uploadStatus" style="margin-top:10px; font-weight:700; color:var(--primary);"></div>
+      <div class="field">
+        <label for="adminPassInput">Password</label>
+        <input type="password" id="adminPassInput" placeholder="Enter password" />
+      </div>
+      <button class="btn btn-primary" id="adminLoginBtn" style="width:100%; margin-top:6px;">Sign In</button>
     </section>
 
-    <section class="card">
-      <h2>2. Add Student Manually</h2>
-      <div class="form-grid">
-        <input type="text" id="mParentId" placeholder="Parent ID" />
-        <input type="text" id="mParentName" placeholder="Parent Name" />
-        <input type="text" id="mStudentId" placeholder="Student ID" />
-        <input type="text" id="mStudentName" placeholder="Student Name" />
-        <select id="mClassSelect"></select>
+    <section id="adminDashboard" style="display:none;">
+      <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h1>Admin Control Center</h1>
+          <p class="subtitle">Import Excel rosters, add students by class, and monitor live pickup status.</p>
+        </div>
+        <button class="btn btn-secondary" id="adminLogoutBtn">Sign Out</button>
       </div>
-      <button class="btn btn-primary" id="addManualBtn" style="margin-top:14px;">Add Student</button>
-    </section>
 
-    <section class="card">
-      <h2>3. Live Students & Dismissal Status</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Student</th>
-              <th>Class</th>
-              <th>Parent Name</th>
-              <th>Parent ID</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="adminTableBody"></tbody>
-        </table>
+      <div class="panel">
+        <h2>1. Import Students & Parents from Excel</h2>
+        <p class="subtitle" style="margin-bottom:14px;">
+          Columns: <code>parent_id</code>, <code>parent_name</code>, <code>student_id</code>, <code>student_name</code>, <code>class_name</code> (e.g., <code>KG-A</code>, <code>1A</code>, <code>9C</code>)
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="max-width:340px;" />
+          <button class="btn btn-success" id="uploadExcelBtn">Upload Excel</button>
+          <button class="btn btn-danger" id="resetAllBtn">Reset All Statuses</button>
+        </div>
+        <div id="uploadStatus" style="margin-top:12px; font-weight:700; color:var(--blue); font-size:0.9rem;"></div>
+      </div>
+
+      <div class="panel">
+        <h2>2. Add Student Manually</h2>
+        <div class="form-grid">
+          <input type="text" id="mParentId" placeholder="Parent ID" />
+          <input type="text" id="mParentName" placeholder="Parent Name" />
+          <input type="text" id="mStudentId" placeholder="Student ID" />
+          <input type="text" id="mStudentName" placeholder="Student Name" />
+          <select id="mClassSelect"></select>
+        </div>
+        <button class="btn btn-primary" id="addManualBtn" style="margin-top:16px;">Add Student</button>
+      </div>
+
+      <div class="panel">
+        <h2>3. Live Student Roster & Dismissal Status</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Class</th>
+                <th>Parent Name</th>
+                <th>Parent ID</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
@@ -153,6 +240,9 @@
     import {
       collection, addDoc, onSnapshot, writeBatch, doc, getDocs
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ADMIN_USER = "ميساء";
+    const ADMIN_PASS = "1991";
 
     const CLASSES = [
       "KG-A", "KG-B", "KG-C",
@@ -170,6 +260,13 @@
     const mClassSelect = document.getElementById("mClassSelect");
     CLASSES.forEach((cls) => mClassSelect.add(new Option(cls, cls)));
 
+    const adminLoginCard = document.getElementById("adminLoginCard");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const adminUserInput = document.getElementById("adminUserInput");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const adminLoginBtn = document.getElementById("adminLoginBtn");
+    const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+
     const excelFileInput = document.getElementById("excelFileInput");
     const uploadExcelBtn = document.getElementById("uploadExcelBtn");
     const uploadStatus = document.getElementById("uploadStatus");
@@ -178,19 +275,68 @@
     const adminTableBody = document.getElementById("adminTableBody");
 
     const studentsCol = collection(db, "students");
+    let unsubAdmin = null;
+
+    function startAdminListener() {
+      if (unsubAdmin) unsubAdmin();
+      unsubAdmin = onSnapshot(studentsCol, (snapshot) => {
+        adminTableBody.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const s = docSnap.data();
+          const st = s.status || "idle";
+          const pill =
+            st === "requested"
+              ? `<span class="status-pill s-req">Waiting for Teacher</span>`
+              : st === "sent"
+              ? `<span class="status-pill s-sent">Sent</span>`
+              : `<span class="status-pill s-idle">In Class</span>`;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${s.student_name || "-"}</strong></td>
+            <td>${s.class_name || "-"}</td>
+            <td>${s.parent_name || "-"}</td>
+            <td>${s.parent_id || "-"}</td>
+            <td>${pill}</td>
+          `;
+          adminTableBody.appendChild(tr);
+        });
+      });
+    }
+
+    adminLoginBtn.addEventListener("click", () => {
+      const user = adminUserInput.value.trim();
+      const pass = adminPassInput.value.trim();
+
+      if (user !== ADMIN_USER || pass !== ADMIN_PASS) {
+        return alert("Invalid username or password.");
+      }
+
+      adminLoginCard.style.display = "none";
+      adminDashboard.style.display = "block";
+      startAdminListener();
+    });
+
+    adminLogoutBtn.addEventListener("click", () => {
+      if (unsubAdmin) unsubAdmin();
+      adminUserInput.value = "";
+      adminPassInput.value = "";
+      adminDashboard.style.display = "none";
+      adminLoginCard.style.display = "block";
+    });
 
     uploadExcelBtn.addEventListener("click", async () => {
       const file = excelFileInput.files[0];
       if (!file) return alert("Please select an Excel file first.");
 
-      uploadStatus.textContent = "Reading Excel file and uploading...";
+      uploadStatus.textContent = "Reading file and uploading records...";
       const data = await file.arrayBuffer();
       const workbook = XLSX.read(data);
       const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
       const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
 
       if (!rows.length) {
-        uploadStatus.textContent = "The Excel file is empty.";
+        uploadStatus.textContent = "The Excel file has no data rows.";
         return;
       }
 
@@ -211,7 +357,7 @@
       });
 
       await batch.commit();
-      uploadStatus.textContent = `Uploaded ${count} student record(s) successfully.`;
+      uploadStatus.textContent = `Successfully imported ${count} student record(s).`;
       excelFileInput.value = "";
     });
 
@@ -241,27 +387,11 @@
     });
 
     resetAllBtn.addEventListener("click", async () => {
-      if (!confirm("Reset all students back to In Class?")) return;
+      if (!confirm("Reset all student statuses back to In Class?")) return;
       const snap = await getDocs(studentsCol);
       const batch = writeBatch(db);
       snap.forEach((d) => batch.update(d.ref, { status: "idle" }));
       await batch.commit();
-    });
-
-    onSnapshot(studentsCol, (snapshot) => {
-      adminTableBody.innerHTML = "";
-      snapshot.forEach((docSnap) => {
-        const s = docSnap.data();
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${s.student_name || "-"}</strong></td>
-          <td>${s.class_name || "-"}</td>
-          <td>${s.parent_name || "-"}</td>
-          <td>${s.parent_id || "-"}</td>
-          <td>${s.status === "requested" ? "Waiting for Teacher" : s.status === "sent" ? "Sent" : "In Class"}</td>
-        `;
-        adminTableBody.appendChild(tr);
-      });
     });
   </script>
 </body>
