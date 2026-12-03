@@ -3,105 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduExit - Teacher Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>EduExit — Teacher Classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --primary: #0f4c81;
-      --primary-dark: #093357;
-      --success: #059669;
-      --alert-bg: #fffbeb;
-      --alert-border: #f59e0b;
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --navy: #0b2545;
+      --navy-mid: #13315c;
+      --blue: #1d4ed8;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #f59e0b;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 12px 30px rgba(15, 76, 129, 0.08);
+      --shadow-sm: 0 2px 10px rgba(11, 37, 69, 0.04);
+      --shadow-md: 0 14px 34px rgba(11, 37, 69, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
 
     .topbar {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(120deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
-      padding: 16px 24px;
+      padding: 16px 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 6px 22px rgba(11, 37, 69, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .brand { font-size: 1.3rem; font-weight: 800; }
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .nav-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 10px;
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
     }
-    .nav-links a.active { background: #fff; color: var(--primary-dark); }
+    .brand { font-size: 1.25rem; font-weight: 800; }
 
-    .container { max-width: 980px; margin: 32px auto; padding: 0 16px 48px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #e2e8f0; text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 8px 15px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: 0.2s;
     }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .nav-links a.active { background: #fff; color: var(--navy); border-color: #fff; }
+
+    .container { max-width: 1020px; margin: 36px auto; padding: 0 18px 56px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+    .panel h1, .panel h2 { color: var(--navy); font-weight: 800; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.94rem; }
+
     .login-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
     }
     input, select {
       width: 100%;
       padding: 12px 14px;
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      background: #fff;
-      outline: none;
+      color: var(--text);
+      background: var(--surface-subtle);
     }
-    input:focus, select:focus { border-color: var(--primary); }
+    input:focus, select:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
+    }
 
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 12px 18px;
+      padding: 12px 20px;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.2s;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-send { background: var(--success); color: #fff; width: 100%; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--blue); }
+    .btn-send { background: var(--emerald); color: #fff; width: 100%; }
+    .btn-send:hover { filter: brightness(0.94); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
 
     .roster-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
     }
     .student-box {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
     .student-box.is-requested {
-      background: var(--alert-bg);
-      border: 2px solid var(--alert-border);
+      background: var(--amber-soft);
+      border: 2px solid var(--amber-border);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.18);
       animation: pulseAlert 1.3s infinite alternate;
     }
     @keyframes pulseAlert {
@@ -110,48 +149,73 @@
     }
     .pill {
       display: inline-block;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
-    .p-req { background: #fef3c7; color: #b45309; }
-    .p-sent { background: #d1fae5; color: #047857; }
+    .p-req { background: #fef3c7; color: var(--amber); }
+    .p-sent { background: var(--emerald-soft); color: var(--emerald); }
     .p-idle { background: #f1f5f9; color: #475569; }
+    .empty-msg {
+      background: var(--surface);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+      grid-column: 1 / -1;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">EduExit</div>
+    <div class="brand-wrap">
+      <div class="brand-badge">EE</div>
+      <div class="brand">EduExit</div>
+    </div>
     <nav class="nav-links">
-      <a href="index.html">Parent / Roles</a>
+      <a href="index.html">Home / Parent</a>
       <a href="teacher.html" class="active">Teacher</a>
       <a href="admin.html">Admin</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="card" id="loginCard">
-      <h2>Teacher Classroom Access</h2>
-      <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">
-        Enter the shared password and select your class (KG to Grade 9).
-      </p>
+    <section class="panel" id="loginCard">
+      <h1>Teacher Sign In</h1>
+      <p class="subtitle">Enter your Employee Number, password (1234), and select your class.</p>
+
       <div class="login-grid">
-        <input type="password" id="sharedPassInput" placeholder="Shared Password" />
-        <select id="classSelect"></select>
-        <button class="btn btn-primary" id="loginBtn">Open Class</button>
+        <div class="field">
+          <label for="empNumberInput">Employee Number</label>
+          <input type="text" id="empNumberInput" placeholder="e.g., EMP-104" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="teacherPassInput">Password</label>
+          <input type="password" id="teacherPassInput" placeholder="Enter password" />
+        </div>
+        <div class="field">
+          <label for="classSelect">Class</label>
+          <select id="classSelect"></select>
+        </div>
+        <div class="field">
+          <button class="btn btn-primary" id="loginBtn" style="width:100%;">Open Classroom</button>
+        </div>
       </div>
     </section>
 
     <section id="classroomSection" style="display:none;">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
         <div>
           <h2 id="classHeading">Class Roster</h2>
-          <span id="alertCounter" style="color:#b45309; font-weight:700; font-size:0.9rem;"></span>
+          <div id="teacherMeta" class="subtitle" style="margin-bottom:4px;"></div>
+          <span id="alertCounter" style="color:var(--amber); font-weight:700; font-size:0.9rem;"></span>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <select id="switchClassSelect" style="width:auto; min-width:140px;"></select>
-          <button class="btn" style="background:#e2e8f0;" id="logoutBtn">Lock</button>
+          <select id="switchClassSelect" style="width:auto; min-width:130px;"></select>
+          <button class="btn btn-secondary" id="logoutBtn">Sign Out</button>
         </div>
       </div>
       <div id="rosterGrid" class="roster-grid"></div>
@@ -164,7 +228,7 @@
       collection, query, where, onSnapshot, doc, updateDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const SHARED_PASSWORD = "Dismissal@2026";
+    const TEACHER_PASS = "1234";
     const CLASSES = [
       "KG-A", "KG-B", "KG-C",
       "1A", "1B", "1C",
@@ -187,14 +251,17 @@
 
     const loginCard = document.getElementById("loginCard");
     const classroomSection = document.getElementById("classroomSection");
-    const sharedPassInput = document.getElementById("sharedPassInput");
+    const empNumberInput = document.getElementById("empNumberInput");
+    const teacherPassInput = document.getElementById("teacherPassInput");
     const loginBtn = document.getElementById("loginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const classHeading = document.getElementById("classHeading");
+    const teacherMeta = document.getElementById("teacherMeta");
     const alertCounter = document.getElementById("alertCounter");
     const rosterGrid = document.getElementById("rosterGrid");
 
     let unsub = null;
+    let activeEmpNumber = "";
     let previousRequestedCount = 0;
 
     function playChime() {
@@ -215,12 +282,19 @@
     function watchClass(className) {
       if (unsub) unsub();
       previousRequestedCount = 0;
-      classHeading.textContent = `Class: ${className}`;
+      classHeading.textContent = `Class ${className}`;
+      teacherMeta.textContent = `Employee No: ${activeEmpNumber}`;
 
       const q = query(collection(db, "students"), where("class_name", "==", className));
       unsub = onSnapshot(q, (snapshot) => {
         rosterGrid.innerHTML = "";
         let reqCount = 0;
+
+        if (snapshot.empty) {
+          rosterGrid.innerHTML = `<div class="empty-msg">No students assigned to Class ${className}.</div>`;
+          alertCounter.textContent = "0 pending pickup requests";
+          return;
+        }
 
         snapshot.forEach((docSnap) => {
           const s = docSnap.data();
@@ -239,9 +313,11 @@
 
           box.innerHTML = `
             <div>
-              <div style="margin-bottom:8px;">${pillHtml}</div>
-              <div style="font-size:1.1rem; font-weight:800;">${s.student_name}</div>
-              <div style="color:var(--muted); font-size:0.88rem;">Parent: ${s.parent_name || "-"} (ID: ${s.parent_id || "-"})</div>
+              <div style="margin-bottom:10px;">${pillHtml}</div>
+              <div style="font-size:1.12rem; font-weight:800; color:#0b2545;">${s.student_name}</div>
+              <div style="color:var(--muted); font-size:0.86rem; margin-top:4px;">
+                Parent: <strong>${s.parent_name || "-"}</strong> (ID: ${s.parent_id || "-"})
+              </div>
             </div>
             ${
               status === "requested"
@@ -256,7 +332,8 @@
               sendBtn.disabled = true;
               await updateDoc(doc(db, "students", docSnap.id), {
                 status: "sent",
-                sent_at: serverTimestamp()
+                sent_at: serverTimestamp(),
+                sent_by_emp: activeEmpNumber
               });
             });
           }
@@ -267,16 +344,21 @@
         if (reqCount > previousRequestedCount) playChime();
         previousRequestedCount = reqCount;
         alertCounter.textContent =
-          reqCount > 0 ? `${reqCount} pickup request(s) pending` : "No pending pickup requests";
+          reqCount > 0 ? `${reqCount} pickup request(s) waiting` : "No pending pickup requests";
       });
     }
 
     loginBtn.addEventListener("click", () => {
-      if (sharedPassInput.value !== SHARED_PASSWORD) {
-        return alert("Invalid shared password.");
-      }
+      const empNo = empNumberInput.value.trim();
+      const pass = teacherPassInput.value.trim();
+
+      if (!empNo) return alert("Please enter your Employee Number.");
+      if (pass !== TEACHER_PASS) return alert("Incorrect password.");
+
+      activeEmpNumber = empNo;
       const selectedClass = classSelect.value;
       switchClassSelect.value = selectedClass;
+
       loginCard.style.display = "none";
       classroomSection.style.display = "block";
       watchClass(selectedClass);
@@ -288,9 +370,10 @@
 
     logoutBtn.addEventListener("click", () => {
       if (unsub) unsub();
+      activeEmpNumber = "";
+      teacherPassInput.value = "";
       classroomSection.style.display = "none";
       loginCard.style.display = "block";
-      sharedPassInput.value = "";
     });
   </script>
 </body>
