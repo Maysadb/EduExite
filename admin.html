@@ -160,16 +160,16 @@
       <div class="brand">EduExit</div>
     </div>
     <nav class="nav-links">
-      <a href="index.html">Home / Parent</a>
-      <a href="teacher.html">Teacher</a>
-      <a href="admin.html" class="active">Admin</a>
+      <a href="./index.html">Home / Parent</a>
+      <a href="./teacher.html">Teacher</a>
+      <a href="./admin.html" class="active">Admin</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="panel login-box" id="adminLoginCard">
+    <form class="panel login-box" id="adminLoginCard">
       <h1>Admin Sign In</h1>
-      <p class="subtitle" style="margin-bottom:20px;">Enter administrator credentials to manage student data.</p>
+      <p class="subtitle" style="margin-bottom:20px;">Enter administrator username and password to open the dashboard.</p>
       <div class="field">
         <label for="adminUserInput">Username</label>
         <input type="text" id="adminUserInput" placeholder="Enter username" autocomplete="off" />
@@ -178,8 +178,8 @@
         <label for="adminPassInput">Password</label>
         <input type="password" id="adminPassInput" placeholder="Enter password" />
       </div>
-      <button class="btn btn-primary" id="adminLoginBtn" style="width:100%; margin-top:6px;">Sign In</button>
-    </section>
+      <button type="submit" class="btn btn-primary" id="adminLoginBtn" style="width:100%; margin-top:6px;">Sign In</button>
+    </form>
 
     <section id="adminDashboard" style="display:none;">
       <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -187,7 +187,7 @@
           <h1>Admin Control Center</h1>
           <p class="subtitle">Import Excel rosters, add students by class, and monitor live pickup status.</p>
         </div>
-        <button class="btn btn-secondary" id="adminLogoutBtn">Sign Out</button>
+        <button type="button" class="btn btn-secondary" id="adminLogoutBtn">Sign Out</button>
       </div>
 
       <div class="panel">
@@ -197,8 +197,8 @@
         </p>
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
           <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="max-width:340px;" />
-          <button class="btn btn-success" id="uploadExcelBtn">Upload Excel</button>
-          <button class="btn btn-danger" id="resetAllBtn">Reset All Statuses</button>
+          <button type="button" class="btn btn-success" id="uploadExcelBtn">Upload Excel</button>
+          <button type="button" class="btn btn-danger" id="resetAllBtn">Reset All Statuses</button>
         </div>
         <div id="uploadStatus" style="margin-top:12px; font-weight:700; color:var(--blue); font-size:0.9rem;"></div>
       </div>
@@ -212,7 +212,7 @@
           <input type="text" id="mStudentName" placeholder="Student Name" />
           <select id="mClassSelect"></select>
         </div>
-        <button class="btn btn-primary" id="addManualBtn" style="margin-top:16px;">Add Student</button>
+        <button type="button" class="btn btn-primary" id="addManualBtn" style="margin-top:16px;">Add Student</button>
       </div>
 
       <div class="panel">
@@ -264,7 +264,6 @@
     const adminDashboard = document.getElementById("adminDashboard");
     const adminUserInput = document.getElementById("adminUserInput");
     const adminPassInput = document.getElementById("adminPassInput");
-    const adminLoginBtn = document.getElementById("adminLoginBtn");
     const adminLogoutBtn = document.getElementById("adminLogoutBtn");
 
     const excelFileInput = document.getElementById("excelFileInput");
@@ -304,7 +303,8 @@
       });
     }
 
-    adminLoginBtn.addEventListener("click", () => {
+    adminLoginCard.addEventListener("submit", (e) => {
+      e.preventDefault();
       const user = adminUserInput.value.trim();
       const pass = adminPassInput.value.trim();
 
