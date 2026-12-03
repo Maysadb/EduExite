@@ -3,321 +3,671 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>maysadb | IT Programmer & Systems Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            surface: '#F8FAFC',
-            card: '#FFFFFF',
-            ink: '#0F172A',
-            muted: '#475569',
-            line: '#E2E8F0',
-            accent: '#2563EB',
-            accentDark: '#1D4ED8',
-            accentSoft: '#EFF6FF',
-            tealBrand: '#0F766E',
-            tealSoft: '#F0FDFA',
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <title>StudyPulse | Smart Learning & Readiness Hub</title>
   <style>
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: #F8FAFC;
-      color: #0F172A;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --green: #10b981;
+      --green-bg: #d1fae5;
+      --yellow: #f59e0b;
+      --yellow-bg: #fef3c7;
+      --red: #ef4444;
+      --red-bg: #fee2e2;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+
+    /* Header & Mode Switcher */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
+      color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px;
+    }
+    .brand h1 { font-size: 19px; font-weight: 700; }
+    .brand span { font-size: 12px; color: var(--muted); display: block; }
+
+    .mode-switch {
+      display: flex; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none; background: transparent; padding: 8px 16px; border-radius: 8px;
+      font-weight: 600; font-size: 13px; cursor: pointer; color: var(--muted); transition: 0.2s;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(79,70,229,0.25); }
+
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 18px; }
+
+    /* Top Stats & Readiness */
+    .top-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin-bottom: 22px;
+    }
+    @media (max-width: 768px) { .top-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+
+    .readiness-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .readiness-score { font-size: 28px; font-weight: 800; color: var(--primary); }
+    .progress-track {
+      width: 100%; height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #4f46e5, #10b981);
+      width: 0%; transition: width 0.4s ease;
+    }
+    .stats-row { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+    .pill { padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px; }
+    .pill.red { background: var(--red-bg); color: #b91c1c; }
+    .pill.yellow { background: var(--yellow-bg); color: #b45309; }
+    .pill.green { background: var(--green-bg); color: #047857; }
+
+    /* Priority Plan Box */
+    .priority-box h3 { font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .priority-list { list-style: none; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+    .priority-item {
+      padding: 8px 10px; border-radius: 8px; background: #fff5f5; border-left: 3px solid var(--red);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .priority-item.warn { background: #fffbeb; border-left-color: var(--yellow); }
+    .priority-empty { color: var(--green); font-weight: 600; font-size: 13px; padding: 10px 0; }
+
+    /* Subject Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+
+    /* Lesson Cards */
+    .lessons-grid { display: flex; flex-direction: column; gap: 14px; }
+    .lesson-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; transition: 0.2s;
+    }
+    .lesson-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .lesson-info h4 { font-size: 16px; margin-bottom: 3px; }
+    .lesson-info p { font-size: 13px; color: var(--muted); }
+
+    .status-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .status-btn {
+      border: 1px solid var(--border); background: #fff; padding: 6px 12px; border-radius: 8px;
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .status-btn.active-red { background: var(--red-bg); border-color: var(--red); color: #b91c1c; }
+    .status-btn.active-yellow { background: var(--yellow-bg); border-color: var(--yellow); color: #b45309; }
+    .status-btn.active-green { background: var(--green-bg); border-color: var(--green); color: #047857; }
+
+    .lesson-actions {
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 8px 14px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-video { background: #fee2e2; color: #b91c1c; }
+    .btn-video:hover { background: #fecaca; }
+    .btn-quiz { background: var(--primary-light); color: var(--primary); }
+    .btn-quiz:hover { background: #e0e7ff; }
+    .btn-success { background: var(--green); color: #fff; }
+
+    .quiz-badge { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: none; place-items: center; padding: 16px; z-index: 200;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff; width: 100%; max-width: 640px; border-radius: 16px;
+      padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+    .video-wrapper {
+      position: relative; padding-bottom: 56.25%; height: 0; border-radius: 10px; overflow: hidden;
+      background: #000; margin-bottom: 14px;
+    }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    .quiz-q { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .quiz-q p { font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+    .quiz-opt {
+      display: block; width: 100%; text-align: left; padding: 9px 12px; margin-bottom: 6px;
+      border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; font-size: 13px;
+    }
+    .quiz-opt.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+
+    /* Teacher View */
+    .hidden { display: none !important; }
+    .teacher-alert {
+      background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 16px; margin-bottom: 20px;
+    }
+    .teacher-alert h3 { color: #92400e; font-size: 16px; margin-bottom: 4px; }
+    .teacher-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 768px) { .teacher-grid { grid-template-columns: 1fr; } }
+    .bar-row { margin-bottom: 12px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .bar-bg { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .bar-val { height: 100%; border-radius: 99px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .form-group select, .form-group input {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+<body>
 
-  <!-- Header & Custom Logo (maysadb) -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo: maysadb -->
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <span class="w-9 h-9 rounded-xl bg-ink text-white font-mono text-sm font-semibold flex items-center justify-center group-hover:bg-accent transition-colors">
-          &lt;/&gt;
-        </span>
-        <span class="font-mono text-lg font-semibold tracking-tight text-ink">
-          maysa<span class="text-accent">db</span>
-        </span>
-      </a>
-
-      <!-- Navigation -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
-        <a href="#about" class="hover:text-ink transition-colors">About</a>
-        <a href="#skills" class="hover:text-ink transition-colors">Skills</a>
-        <a href="#projects" class="hover:text-ink transition-colors">Projects</a>
-        <a href="#cv-section" class="hover:text-ink transition-colors">CV</a>
-        <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
-      </nav>
-
-      <!-- Download CV Button -->
-      <a href="Maysa_CV.pdf" download="Maysa_CV.pdf" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentDark text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
-        Download CV
-      </a>
+<header>
+  <div class="brand">
+    <div class="brand-icon">SP</div>
+    <div>
+      <h1>StudyPulse</h1>
+      <span>Systems That Power Great Learning</span>
     </div>
-  </header>
+  </div>
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btnStudentMode" onclick="switchMode('student')">Student Hub</button>
+    <button class="mode-btn" id="btnTeacherMode" onclick="switchMode('teacher')">Teacher Insights</button>
+  </div>
+</header>
 
-  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+<div class="container">
 
-    <!-- Hero & About Section -->
-    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accentSoft text-accent border border-blue-200 text-xs font-mono font-medium">
-          <span>IT Programmer</span>
-          <span>•</span>
-          <span>Systems &amp; Web Tools</span>
+  <!-- ==================== STUDENT VIEW ==================== -->
+  <div id="studentView">
+    <div class="top-grid">
+      <div class="card">
+        <div class="readiness-header">
+          <div>
+            <h2 style="font-size:17px;">Overall Exam Readiness</h2>
+            <p style="font-size:13px; color:var(--muted);">Updates automatically as you review lessons & pass quick checks</p>
+          </div>
+          <div class="readiness-score" id="readinessPercent">0%</div>
         </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="readinessBar"></div>
+        </div>
+        <div class="stats-row" id="statusSummary"></div>
+      </div>
 
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.15]">
-          Building practical tools at the intersection of <span class="text-accent">IT operations</span> and <span class="text-tealBrand">programming</span>.
-        </h1>
+      <div class="card priority-box">
+        <h3>Today's Smart Priority Plan</h3>
+        <ul class="priority-list" id="priorityList"></ul>
+      </div>
+    </div>
 
-        <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-          I am an IT-focused programmer building clean, structured web utilities, diagnostic workflows, and support tools that reduce repetitive tickets and streamline daily operations.
-        </p>
+    <div class="tabs" id="subjectTabs"></div>
+    <div class="lessons-grid" id="lessonsContainer"></div>
+  </div>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#projects" class="px-5 py-3 rounded-xl bg-ink hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
-            View Projects
-          </a>
-          <a href="Maysa_CV.pdf" download="Maysa_CV.pdf" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-ink border border-line text-sm font-semibold transition-colors">
-            Download CV (PDF)
-          </a>
-          <a href="https://github.com/maysadb" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl text-muted hover:text-ink font-mono text-xs sm:text-sm font-medium transition-colors">
-            github.com/maysadb ↗
-          </a>
+  <!-- ==================== TEACHER VIEW ==================== -->
+  <div id="teacherView" class="hidden">
+    <div class="teacher-alert">
+      <h3>Classroom Actionable Alert — Grade 8 Science</h3>
+      <p style="font-size:13px; color:#78350f;">
+        <strong>64% of students</strong> flagged <em>"Chemical Equations & Balancing"</em> as <strong>Need Help (Red)</strong>. Recommended action: Dedicate the first 10 minutes of tomorrow's lesson to guided practice.
+      </p>
+    </div>
+
+    <div class="teacher-grid">
+      <div class="card">
+        <h3 style="font-size:16px; margin-bottom:14px;">Class Struggle Heatmap (Live Student Signals)</h3>
+        <div class="bar-row">
+          <div class="bar-label"><span>Science: Chemical Equations & Balancing</span><span style="color:var(--red);">64% Need Help</span></div>
+          <div class="bar-bg"><div class="bar-val" style="width:64%; background:var(--red);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Math: Linear Equations & Slope</span><span style="color:var(--yellow);">42% Need Review</span></div>
+          <div class="bar-bg"><div class="bar-val" style="width:42%; background:var(--yellow);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>CS: Loops & Conditional Logic</span><span style="color:var(--yellow);">35% Need Review</span></div>
+          <div class="bar-bg"><div class="bar-val" style="width:35%; background:var(--yellow);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Science: Cell Structure & Organelles</span><span style="color:var(--green);">88% Mastered</span></div>
+          <div class="bar-bg"><div class="bar-val" style="width:88%; background:var(--green);"></div></div>
         </div>
       </div>
 
-      <!-- Clean Visual Card -->
-      <div class="lg:col-span-5">
-        <div class="bg-card rounded-3xl border border-line p-3 shadow-sm">
-          <img
-            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80"
-            alt="Software development and IT programming workspace"
-            class="w-full h-64 sm:h-72 object-cover rounded-2xl"
-          />
-          <div class="p-4 flex items-center justify-between gap-4">
-            <div>
-              <p class="text-xs font-mono text-muted uppercase">Focus Area</p>
-              <p class="text-sm font-bold text-ink mt-0.5">Web Interfaces, Diagnostics &amp; Support Systems</p>
+      <div class="card">
+        <h3 style="font-size:16px; margin-bottom:6px;">Assign Curated Lesson Video</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+          Update the approved YouTube video embedded in the Student Hub for any lesson.
+        </p>
+        <div class="form-group">
+          <label>Select Lesson</label>
+          <select id="teacherLessonSelect"></select>
+        </div>
+        <div class="form-group">
+          <label>YouTube Video URL or ID</label>
+          <input type="text" id="teacherVideoInput" placeholder="e.g. https://www.youtube.com/watch?v=..." />
+        </div>
+        <button class="btn btn-success" onclick="saveTeacherVideo()">Update Lesson Video</button>
+        <p id="teacherSaveMsg" style="font-size:12px; color:var(--green); font-weight:600; margin-top:8px;"></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== MODAL (VIDEO & QUIZ) ==================== -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle" style="font-size:17px;">Modal Title</h3>
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  // Dynamic Curriculum Data (3 Subjects, 10 Lessons total)
+  const curriculum = [
+    {
+      id: "science",
+      name: "Science",
+      lessons: [
+        {
+          id: "sci-1",
+          title: "Chemical Equations & Balancing",
+          summary: "Conservation of mass, reactants, products, and balancing coefficients.",
+          status: "red",
+          quizPassed: false,
+          videoId: "zmdxMlb88Fs",
+          quiz: [
+            { q: "In a balanced chemical equation, what must be equal on both sides?", options: ["Number of molecules", "Number of atoms of each element", "Volume of gases"], answer: 1 },
+            { q: "Which coefficient balances: _H₂ + O₂ → 2H₂O?", options: ["1", "2", "4"], answer: 1 }
+          ]
+        },
+        {
+          id: "sci-2",
+          title: "States of Matter & Phase Changes",
+          summary: "Particle arrangement and thermal energy during melting, boiling, and condensation.",
+          status: "yellow",
+          quizPassed: false,
+          videoId: "wclY8F-UoTE",
+          quiz: [
+            { q: "What happens to particle motion when thermal energy increases?", options: ["Particles move faster", "Particles stop moving", "Mass decreases"], answer: 0 },
+            { q: "Transition from gas directly to solid is called:", options: ["Evaporation", "Deposition", "Sublimation"], answer: 1 }
+          ]
+        },
+        {
+          id: "sci-3",
+          title: "Cell Structure & Organelles",
+          summary: "Functions of the nucleus, mitochondria, cell membrane, and chloroplasts.",
+          status: "green",
+          quizPassed: true,
+          videoId: "URUJD5NEXC8",
+          quiz: [
+            { q: "Which organelle generates most of the cell's ATP energy?", options: ["Ribosome", "Mitochondria", "Vacuole"], answer: 1 }
+          ]
+        },
+        {
+          id: "sci-4",
+          title: "Renewable vs. Non-Renewable Energy",
+          summary: "Wind, solar, and fossil fuel energy transformations and environmental impact.",
+          status: "yellow",
+          quizPassed: false,
+          videoId: "1kUE0BZtTRc",
+          quiz: [
+            { q: "Wind turbines convert kinetic energy primarily into:", options: ["Chemical energy", "Electrical energy", "Nuclear energy"], answer: 1 }
+          ]
+        }
+      ]
+    },
+    {
+      id: "math",
+      name: "Mathematics",
+      lessons: [
+        {
+          id: "math-1",
+          title: "Linear Equations & Slope",
+          summary: "Finding slope (m) and y-intercept (b) in y = mx + b form.",
+          status: "red",
+          quizPassed: false,
+          videoId: "uk7gS3cZVp4",
+          quiz: [
+            { q: "In y = 3x - 4, what is the slope of the line?", options: ["-4", "3", "4"], answer: 1 },
+            { q: "A horizontal line has a slope equal to:", options: ["0", "1", "Undefined"], answer: 0 }
+          ]
+        },
+        {
+          id: "math-2",
+          title: "Ratios, Rates & Percentages",
+          summary: "Solving real-world proportion problems and percentage discounts.",
+          status: "green",
+          quizPassed: true,
+          videoId: "RQ2nYUBVvqI",
+          quiz: [
+            { q: "What is 25% of 80?", options: ["15", "20", "25"], answer: 1 }
+          ]
+        },
+        {
+          id: "math-3",
+          title: "Pythagorean Theorem",
+          summary: "Calculating missing side lengths in right-angled triangles (a² + b² = c²).",
+          status: "yellow",
+          quizPassed: false,
+          videoId: "AA6RfgP-AHU",
+          quiz: [
+            { q: "If a = 3 and b = 4 in a right triangle, what is the hypotenuse c?", options: ["5", "6", "7"], answer: 0 }
+          ]
+        }
+      ]
+    },
+    {
+      id: "cs",
+      name: "Computer Science",
+      lessons: [
+        {
+          id: "cs-1",
+          title: "Loops & Conditional Logic",
+          summary: "Using if/else statements, for loops, and while loops to control program flow.",
+          status: "yellow",
+          quizPassed: false,
+          videoId: "wxds6MAtUQ0",
+          quiz: [
+            { q: "Which loop is best when you know the exact number of iterations?", options: ["for loop", "if statement", "switch block"], answer: 0 },
+            { q: "What does an 'else' block execute?", options: ["Always runs first", "Runs when the 'if' condition is false", "Stops the program"], answer: 1 }
+          ]
+        },
+        {
+          id: "cs-2",
+          title: "Variables & Data Types",
+          summary: "Storing strings, integers, booleans, and arrays in memory.",
+          status: "green",
+          quizPassed: true,
+          videoId: "LKFrQXaoSMQ",
+          quiz: [
+            { q: "Which data type stores true or false values?", options: ["String", "Boolean", "Integer"], answer: 1 }
+          ]
+        },
+        {
+          id: "cs-3",
+          title: "Algorithms & Flowcharts",
+          summary: "Breaking problems into step-by-step instructions and visual logic diagrams.",
+          status: "green",
+          quizPassed: true,
+          videoId: "6hfOvs8pY1k",
+          quiz: [
+            { q: "What shape typically represents a decision (Yes/No) in a flowchart?", options: ["Diamond", "Circle", "Rectangle"], answer: 0 }
+          ]
+        }
+      ]
+    }
+  ];
+
+  let activeSubjectId = "science";
+  let selectedAnswers = {};
+
+  function getAllLessons() {
+    return curriculum.flatMap(sub => sub.lessons.map(l => ({ ...l, subjectName: sub.name })));
+  }
+
+  function findLesson(lessonId) {
+    for (const sub of curriculum) {
+      const found = sub.lessons.find(l => l.id === lessonId);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function renderTabs() {
+    const container = document.getElementById("subjectTabs");
+    container.innerHTML = curriculum.map(sub => `
+      <button class="tab-btn ${sub.id === activeSubjectId ? 'active' : ''}" onclick="selectSubject('${sub.id}')">
+        ${sub.name} (${sub.lessons.length})
+      </button>
+    `).join("");
+  }
+
+  function selectSubject(id) {
+    activeSubjectId = id;
+    renderTabs();
+    renderLessons();
+  }
+
+  function setLessonStatus(lessonId, status) {
+    const lesson = findLesson(lessonId);
+    if (!lesson) return;
+    lesson.status = status;
+    updateDashboard();
+    renderLessons();
+  }
+
+  function renderLessons() {
+    const subject = curriculum.find(s => s.id === activeSubjectId);
+    const container = document.getElementById("lessonsContainer");
+
+    container.innerHTML = subject.lessons.map(lesson => {
+      const showVideoPrompt = lesson.status === "red" || lesson.status === "yellow";
+      return `
+        <div class="lesson-card">
+          <div class="lesson-top">
+            <div class="lesson-info">
+              <h4>${lesson.title}</h4>
+              <p>${lesson.summary}</p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-tealSoft text-tealBrand font-mono text-xs font-semibold shrink-0">
-              Ready
+            <div class="status-group">
+              <button class="status-btn ${lesson.status === 'red' ? 'active-red' : ''}" onclick="setLessonStatus('${lesson.id}', 'red')">🔴 Need Help</button>
+              <button class="status-btn ${lesson.status === 'yellow' ? 'active-yellow' : ''}" onclick="setLessonStatus('${lesson.id}', 'yellow')">🟡 Review</button>
+              <button class="status-btn ${lesson.status === 'green' ? 'active-green' : ''}" onclick="setLessonStatus('${lesson.id}', 'green')">🟢 Mastered</button>
+            </div>
+          </div>
+
+          <div class="lesson-actions">
+            <div class="action-btns">
+              <button class="btn btn-video" onclick="openVideoModal('${lesson.id}')">
+                ▶ ${showVideoPrompt ? 'Recommended: Watch 3-Min Explanation' : 'Watch Lesson Video'}
+              </button>
+              <button class="btn btn-quiz" onclick="openQuizModal('${lesson.id}')">
+                ✔ Quick Concept Check
+              </button>
+            </div>
+            <span class="quiz-badge">
+              ${lesson.quizPassed ? '✅ Concept Check Passed' : '⏳ Concept Check Pending'}
             </span>
           </div>
         </div>
+      `;
+    }).join("");
+  }
+
+  function updateDashboard() {
+    const all = getAllLessons();
+    let points = 0;
+    let redCount = 0, yellowCount = 0, greenCount = 0;
+
+    all.forEach(l => {
+      if (l.status === "green") { points += 70; greenCount++; }
+      else if (l.status === "yellow") { points += 35; yellowCount++; }
+      else { redCount++; }
+      if (l.quizPassed) points += 30;
+    });
+
+    const maxPoints = all.length * 100;
+    const pct = Math.round((points / maxPoints) * 100);
+
+    document.getElementById("readinessPercent").textContent = pct + "%";
+    document.getElementById("readinessBar").style.width = pct + "%";
+
+    document.getElementById("statusSummary").innerHTML = `
+      <span class="pill red">${redCount} Need Help</span>
+      <span class="pill yellow">${yellowCount} Need Review</span>
+      <span class="pill green">${greenCount} Mastered</span>
+    `;
+
+    // Build Priority Queue (Red first, then Yellow)
+    const urgent = [
+      ...all.filter(l => l.status === "red"),
+      ...all.filter(l => l.status === "yellow")
+    ].slice(0, 3);
+
+    const priorityList = document.getElementById("priorityList");
+    if (urgent.length === 0) {
+      priorityList.innerHTML = `<li class="priority-empty">🎉 All topics mastered! Ready for mock exam.</li>`;
+    } else {
+      priorityList.innerHTML = urgent.map(l => `
+        <li class="priority-item ${l.status === 'yellow' ? 'warn' : ''}">
+          <span><strong>${l.subjectName}:</strong> ${l.title}</span>
+          <button class="btn btn-video" style="padding:4px 9px; font-size:11px;" onclick="openVideoModal('${l.id}')">Study Now</button>
+        </li>
+      `).join("");
+    }
+  }
+
+  // Video Modal
+  function openVideoModal(lessonId) {
+    const lesson = findLesson(lessonId);
+    if (!lesson) return;
+    document.getElementById("modalTitle").textContent = lesson.title + " — Focused Video";
+    document.getElementById("modalBody").innerHTML = `
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/${lesson.videoId}?rel=0" allowfullscreen></iframe>
       </div>
-    </section>
-
-    <!-- Core Skills Section -->
-    <section id="skills" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-line pb-4">
-        <div>
-          <span class="font-mono text-xs text-accent uppercase font-semibold">Capabilities</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1">Technical Skills</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-muted">Practical engineering paired with hands-on IT support knowledge.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <p style="font-size:13px; color:var(--muted);">Finished watching? Update your understanding status:</p>
+        <button class="btn btn-success" onclick="markUnderstood('${lesson.id}')">Mark as Understood (Green)</button>
       </div>
+    `;
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-card rounded-2xl border border-line p-6 space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-accentSoft text-accent font-mono font-bold flex items-center justify-center text-sm">01</div>
-          <h3 class="text-base font-bold text-ink">Frontend &amp; Web Development</h3>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed">
-            Responsive single-page applications, interactive UI states, form validation, client-side state, and bilingual (LTR/RTL) interfaces.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">HTML5</span>
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">CSS / Tailwind</span>
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">JavaScript</span>
-          </div>
-        </div>
+  function markUnderstood(lessonId) {
+    setLessonStatus(lessonId, "green");
+    closeModal();
+  }
 
-        <div class="bg-card rounded-2xl border border-line p-6 space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-tealSoft text-tealBrand font-mono font-bold flex items-center justify-center text-sm">02</div>
-          <h3 class="text-base font-bold text-ink">IT Operations &amp; Troubleshooting</h3>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed">
-            Structured root-cause analysis for classroom and office hardware, network connectivity, displays, VoIP endpoints, and user accounts.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">Diagnostics</span>
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">Ticketing Logic</span>
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">Account Support</span>
-          </div>
-        </div>
+  // Quiz Modal
+  function openQuizModal(lessonId) {
+    const lesson = findLesson(lessonId);
+    if (!lesson) return;
+    selectedAnswers = {};
+    document.getElementById("modalTitle").textContent = "Quick Check: " + lesson.title;
 
-        <div class="bg-card rounded-2xl border border-line p-6 space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-slate-100 text-ink font-mono font-bold flex items-center justify-center text-sm">03</div>
-          <h3 class="text-base font-bold text-ink">Workflows &amp; Version Control</h3>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed">
-            Clean documentation, reproducible project structure, LocalStorage persistence patterns, and deployment via Git &amp; GitHub Pages.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">Git / GitHub</span>
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">LocalStorage</span>
-            <span class="px-2.5 py-1 rounded-md bg-surface border border-line font-mono text-[11px] text-ink">GitHub Pages</span>
-          </div>
-        </div>
+    const qHtml = lesson.quiz.map((item, qIdx) => `
+      <div class="quiz-q">
+        <p>${qIdx + 1}. ${item.q}</p>
+        ${item.options.map((opt, oIdx) => `
+          <button class="quiz-opt" id="opt-${qIdx}-${oIdx}" onclick="pickOption(${qIdx}, ${oIdx})">${opt}</button>
+        `).join("")}
       </div>
-    </section>
+    `).join("");
 
-    <!-- Featured Projects Section -->
-    <section id="projects" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-line pb-4">
-        <div>
-          <span class="font-mono text-xs text-accent uppercase font-semibold">Portfolio</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1">Featured Work</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-muted">Selected builds demonstrating practical problem solving.</p>
-      </div>
+    document.getElementById("modalBody").innerHTML = `
+      ${qHtml}
+      <div id="quizFeedback" style="font-size:13px; font-weight:600; margin-bottom:12px;"></div>
+      <button class="btn btn-success" onclick="submitQuiz('${lesson.id}')">Submit Answers</button>
+    `;
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Project 1: EduDesk IT Pro -->
-        <article class="bg-card rounded-3xl border border-line overflow-hidden flex flex-col justify-between shadow-2xs">
-          <div>
-            <img
-              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80"
-              alt="Hardware and IT systems diagnostics"
-              class="w-full h-48 object-cover border-b border-line"
-            />
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-semibold text-accent">IT Support &amp; Ticketing</span>
-                <span class="text-xs font-mono text-muted">EN / AR (RTL)</span>
-              </div>
-              <h3 class="text-xl font-bold text-ink">EduDesk IT Pro — Classroom Diagnostics &amp; Ticket Hub</h3>
-              <p class="text-xs sm:text-sm text-muted leading-relaxed">
-                A dual-purpose web application combining a guided self-service troubleshooting portal across 7 IT categories with a LocalStorage-backed ticket queue and admin status workflow.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-md bg-accentSoft text-accent font-mono text-[11px]">HTML5</span>
-                <span class="px-2.5 py-1 rounded-md bg-accentSoft text-accent font-mono text-[11px]">Tailwind CSS</span>
-                <span class="px-2.5 py-1 rounded-md bg-accentSoft text-accent font-mono text-[11px]">JavaScript</span>
-                <span class="px-2.5 py-1 rounded-md bg-accentSoft text-accent font-mono text-[11px]">LocalStorage</span>
-              </div>
-            </div>
-          </div>
+  function pickOption(qIdx, oIdx) {
+    selectedAnswers[qIdx] = oIdx;
+    document.querySelectorAll(`[id^="opt-${qIdx}-"]`).forEach(el => el.classList.remove("selected"));
+    document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("selected");
+  }
 
-          <div class="px-6 py-4 bg-surface border-t border-line flex items-center justify-between gap-3">
-            <a href="https://maysadb.github.io/edudesk-it-portal/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-accent hover:text-accentDark">
-              Live Demo ↗
-            </a>
-            <a href="https://github.com/maysadb/edudesk-it-portal" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-mono text-muted hover:text-ink">
-              Source Code ↗
-            </a>
-          </div>
-        </article>
+  function submitQuiz(lessonId) {
+    const lesson = findLesson(lessonId);
+    let correct = 0;
+    lesson.quiz.forEach((item, idx) => {
+      if (selectedAnswers[idx] === item.answer) correct++;
+    });
 
-        <!-- Project 2: Placeholder / Upcoming Utility Card -->
-        <article class="bg-card rounded-3xl border border-line overflow-hidden flex flex-col justify-between shadow-2xs">
-          <div>
-            <img
-              src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80"
-              alt="Code editor and software development setup"
-              class="w-full h-48 object-cover border-b border-line"
-            />
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-semibold text-tealBrand">IT Automation &amp; Utilities</span>
-                <span class="text-xs font-mono text-muted">Portfolio Slot</span>
-              </div>
-              <h3 class="text-xl font-bold text-ink">Asset &amp; Incident Helper Tools</h3>
-              <p class="text-xs sm:text-sm text-muted leading-relaxed">
-                Reserved for your next IT programming build—such as a hardware inventory tracker, network checklist generator, or scripted diagnostic helper—with clear documentation and live preview.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-md bg-tealSoft text-tealBrand font-mono text-[11px]">JavaScript</span>
-                <span class="px-2.5 py-1 rounded-md bg-tealSoft text-tealBrand font-mono text-[11px]">JSON / CSV</span>
-                <span class="px-2.5 py-1 rounded-md bg-tealSoft text-tealBrand font-mono text-[11px]">Web UI</span>
-              </div>
-            </div>
-          </div>
+    const feedback = document.getElementById("quizFeedback");
+    if (correct === lesson.quiz.length) {
+      lesson.quizPassed = true;
+      if (lesson.status === "red") lesson.status = "yellow";
+      feedback.style.color = "var(--green)";
+      feedback.textContent = `Great job! ${correct}/${lesson.quiz.length} correct. Readiness score updated!`;
+      updateDashboard();
+      renderLessons();
+    } else {
+      feedback.style.color = "var(--red)";
+      feedback.textContent = `You got ${correct}/${lesson.quiz.length}. Watch the 3-minute explanation video and try again!`;
+    }
+  }
 
-          <div class="px-6 py-4 bg-surface border-t border-line flex items-center justify-between gap-3">
-            <a href="https://github.com/maysadb" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-tealBrand hover:underline">
-              Explore GitHub Repositories ↗
-            </a>
-            <span class="text-xs font-mono text-muted">maysadb</span>
-          </div>
-        </article>
-      </div>
-    </section>
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+    document.getElementById("modalBody").innerHTML = "";
+  }
 
-    <!-- CV Download Banner -->
-    <section id="cv-section" class="bg-ink text-white rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="space-y-2 max-w-xl">
-        <span class="font-mono text-xs text-blue-300 uppercase tracking-wider">Curriculum Vitae</span>
-        <h2 class="text-2xl sm:text-3xl font-bold">Looking for full technical details?</h2>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Download my latest CV in PDF format for a complete overview of my IT programming projects, technical skills, and system support experience.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a href="Maysa_CV.pdf" download="Maysa_CV.pdf" class="px-6 py-3.5 rounded-xl bg-accent hover:bg-accentDark text-white text-sm font-semibold transition-colors shadow-md">
-          Download CV (PDF)
-        </a>
-      </div>
-    </section>
+  // Teacher View Logic
+  function populateTeacherSelect() {
+    const select = document.getElementById("teacherLessonSelect");
+    select.innerHTML = getAllLessons().map(l => `
+      <option value="${l.id}">${l.subjectName} — ${l.title}</option>
+    `).join("");
+  }
 
-    <!-- Contact Section -->
-    <section id="contact" class="bg-card rounded-3xl border border-line p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div>
-        <span class="font-mono text-xs text-accent uppercase font-semibold">Get In Touch</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-ink mt-1">Open to IT Programmer &amp; Technical Roles</h2>
-        <p class="text-xs sm:text-sm text-muted mt-1">Reach out via email or connect on GitHub and LinkedIn.</p>
-      </div>
+  function extractYouTubeId(input) {
+    const trimmed = input.trim();
+    const match = trimmed.match(/(?:v=|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : trimmed;
+  }
 
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="mailto:contact@example.com" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-slate-100 border border-line text-xs sm:text-sm font-semibold text-ink transition-colors">
-          Email Me
-        </a>
-        <a href="https://github.com/maysadb" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-slate-100 border border-line text-xs sm:text-sm font-mono font-medium text-ink transition-colors">
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-slate-100 border border-line text-xs sm:text-sm font-semibold text-ink transition-colors">
-          LinkedIn
-        </a>
-      </div>
-    </section>
-  </main>
+  function saveTeacherVideo() {
+    const lessonId = document.getElementById("teacherLessonSelect").value;
+    const rawVal = document.getElementById("teacherVideoInput").value;
+    if (!rawVal.trim()) return;
 
-  <!-- Footer with maysadb Logo -->
-  <footer class="border-t border-line bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2">
-        <span class="w-7 h-7 rounded-lg bg-ink text-white font-mono text-xs font-semibold flex items-center justify-center">
-          &lt;/&gt;
-        </span>
-        <span class="font-mono text-sm font-semibold text-ink">
-          maysa<span class="text-accent">db</span>
-        </span>
-      </a>
+    const lesson = findLesson(lessonId);
+    lesson.videoId = extractYouTubeId(rawVal);
+    document.getElementById("teacherVideoInput").value = "";
+    const msg = document.getElementById("teacherSaveMsg");
+    msg.textContent = `Updated video for "${lesson.title}". Switch to Student Hub to test it!`;
+    setTimeout(() => { msg.textContent = ""; }, 4000);
+  }
 
-      <p class="text-xs text-muted text-center">
-        IT Programmer Portfolio — Practical Web Utilities &amp; Systems Support
-      </p>
+  function switchMode(mode) {
+    const isStudent = mode === "student";
+    document.getElementById("studentView").classList.toggle("hidden", !isStudent);
+    document.getElementById("teacherView").classList.toggle("hidden", isStudent);
+    document.getElementById("btnStudentMode").classList.toggle("active", isStudent);
+    document.getElementById("btnTeacherMode").classList.toggle("active", !isStudent);
+  }
 
-      <a href="Maysa_CV.pdf" download="Maysa_CV.pdf" class="text-xs font-semibold text-accent hover:underline">
-        Download CV ↓
-      </a>
-    </div>
-  </footer>
-
+  // Initialize
+  renderTabs();
+  renderLessons();
+  updateDashboard();
+  populateTeacherSelect();
+</script>
 </body>
 </html>
