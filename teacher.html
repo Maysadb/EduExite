@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>واجهة المعلمة - متابعة الانصراف</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>EduExit - Teacher Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f4f7fb;
@@ -19,7 +19,7 @@
       --border: #e2e8f0;
       --shadow: 0 12px 30px rgba(15, 76, 129, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
     .topbar {
@@ -32,50 +32,88 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand { font-size: 1.15rem; font-weight: 800; }
+    .brand { font-size: 1.3rem; font-weight: 800; }
     .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
     .nav-links a {
-      color: #e2e8f0; text-decoration: none; font-size: 0.9rem; font-weight: 600;
-      padding: 7px 14px; border-radius: 10px; background: rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
     }
     .nav-links a.active { background: #fff; color: var(--primary-dark); }
 
-    .container { max-width: 960px; margin: 32px auto; padding: 0 16px 48px; }
+    .container { max-width: 980px; margin: 32px auto; padding: 0 16px 48px; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
     }
-    .login-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
-    input {
-      width: 100%; padding: 12px 14px; border: 2px solid var(--border);
-      border-radius: 12px; font-size: 0.95rem; font-weight: 600; outline: none;
+    .login-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
-    input:focus { border-color: var(--primary); }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #fff;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
 
     .btn {
-      border: none; border-radius: 12px; padding: 12px 18px;
-      font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-send { background: var(--success); color: #fff; width: 100%; }
 
-    .roster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
     .student-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
     .student-box.is-requested {
       background: var(--alert-bg);
       border: 2px solid var(--alert-border);
-      animation: pulseAlert 1.4s infinite alternate;
+      animation: pulseAlert 1.3s infinite alternate;
     }
     @keyframes pulseAlert {
       from { transform: translateY(0); }
       to { transform: translateY(-3px); }
     }
     .pill {
-      display: inline-block; padding: 5px 11px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 700;
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
     .p-req { background: #fef3c7; color: #b45309; }
     .p-sent { background: #d1fae5; color: #047857; }
@@ -84,32 +122,37 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">👩‍🏫 بوابة المعلمة - متابعة الانصراف</div>
+    <div class="brand">EduExit</div>
     <nav class="nav-links">
-      <a href="index.html">ولي الأمر</a>
-      <a href="teacher.html" class="active">المعلمة</a>
-      <a href="admin.html">الأدمن</a>
+      <a href="index.html">Parent / Roles</a>
+      <a href="teacher.html" class="active">Teacher</a>
+      <a href="admin.html">Admin</a>
     </nav>
   </header>
 
   <main class="container">
     <section class="card" id="loginCard">
-      <h2>دخول المعلمة إلى الكلاس</h2>
-      <p style="color:var(--muted); font-size:0.9rem; margin-top:4px;">أدخلي الرقم الوظيفي وكلمة المرور الموحدة لفتح قائمة طلابكِ.</p>
+      <h2>Teacher Classroom Access</h2>
+      <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">
+        Enter the shared password and select your class (KG to Grade 9).
+      </p>
       <div class="login-grid">
-        <input type="text" id="empIdInput" placeholder="الرقم الوظيفي (مثال: T101)" />
-        <input type="password" id="sharedPassInput" placeholder="كلمة المرور الموحدة" />
-        <button class="btn btn-primary" id="loginBtn">فتح قائمة الطلاب</button>
+        <input type="password" id="sharedPassInput" placeholder="Shared Password" />
+        <select id="classSelect"></select>
+        <button class="btn btn-primary" id="loginBtn">Open Class</button>
       </div>
     </section>
 
     <section id="classroomSection" style="display:none;">
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
-          <h2 id="teacherTitle">قائمة الطلاب</h2>
+          <h2 id="classHeading">Class Roster</h2>
           <span id="alertCounter" style="color:#b45309; font-weight:700; font-size:0.9rem;"></span>
         </div>
-        <button class="btn" style="background:#e2e8f0;" id="logoutBtn">خروج</button>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <select id="switchClassSelect" style="width:auto; min-width:140px;"></select>
+          <button class="btn" style="background:#e2e8f0;" id="logoutBtn">Lock</button>
+        </div>
       </div>
       <div id="rosterGrid" class="roster-grid"></div>
     </section>
@@ -122,14 +165,32 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const SHARED_PASSWORD = "Dismissal@2026";
+    const CLASSES = [
+      "KG-A", "KG-B", "KG-C",
+      "1A", "1B", "1C",
+      "2A", "2B", "2C",
+      "3A", "3B", "3C",
+      "4A", "4B", "4C",
+      "5A", "5B", "5C",
+      "6A", "6B", "6C",
+      "7A", "7B", "7C",
+      "8A", "8B", "8C",
+      "9A", "9B", "9C"
+    ];
+
+    const classSelect = document.getElementById("classSelect");
+    const switchClassSelect = document.getElementById("switchClassSelect");
+    CLASSES.forEach((cls) => {
+      classSelect.add(new Option(cls, cls));
+      switchClassSelect.add(new Option(cls, cls));
+    });
 
     const loginCard = document.getElementById("loginCard");
     const classroomSection = document.getElementById("classroomSection");
-    const empIdInput = document.getElementById("empIdInput");
     const sharedPassInput = document.getElementById("sharedPassInput");
     const loginBtn = document.getElementById("loginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
-    const teacherTitle = document.getElementById("teacherTitle");
+    const classHeading = document.getElementById("classHeading");
     const alertCounter = document.getElementById("alertCounter");
     const rosterGrid = document.getElementById("rosterGrid");
 
@@ -151,20 +212,12 @@
       } catch (_) {}
     }
 
-    loginBtn.addEventListener("click", () => {
-      const empId = empIdInput.value.trim();
-      const pass = sharedPassInput.value;
-
-      if (!empId) return alert("يرجى إدخال الرقم الوظيفي.");
-      if (pass !== SHARED_PASSWORD) return alert("كلمة المرور الموحدة غير صحيحة.");
-
-      loginCard.style.display = "none";
-      classroomSection.style.display = "block";
-      teacherTitle.textContent = `طلاب المعلمة — رقم وظيفي: ${empId}`;
-
+    function watchClass(className) {
       if (unsub) unsub();
-      const q = query(collection(db, "students"), where("teacher_emp_id", "==", empId));
+      previousRequestedCount = 0;
+      classHeading.textContent = `Class: ${className}`;
 
+      const q = query(collection(db, "students"), where("class_name", "==", className));
       unsub = onSnapshot(q, (snapshot) => {
         rosterGrid.innerHTML = "";
         let reqCount = 0;
@@ -179,20 +232,20 @@
 
           const pillHtml =
             status === "requested"
-              ? `<span class="pill p-req">🔔 ولي الأمر بانتظاره الآن</span>`
+              ? `<span class="pill p-req">Parent Waiting</span>`
               : status === "sent"
-              ? `<span class="pill p-sent">✅ تم الإرسال</span>`
-              : `<span class="pill p-idle">في الفصل</span>`;
+              ? `<span class="pill p-sent">Sent</span>`
+              : `<span class="pill p-idle">In Class</span>`;
 
           box.innerHTML = `
             <div>
               <div style="margin-bottom:8px;">${pillHtml}</div>
               <div style="font-size:1.1rem; font-weight:800;">${s.student_name}</div>
-              <div style="color:var(--muted); font-size:0.88rem;">الصف: ${s.grade_class || "-"} | ولي الأمر: ${s.parent_name || "-"}</div>
+              <div style="color:var(--muted); font-size:0.88rem;">Parent: ${s.parent_name || "-"} (ID: ${s.parent_id || "-"})</div>
             </div>
             ${
               status === "requested"
-                ? `<button class="btn btn-send" data-id="${docSnap.id}">تم الإرسال (تأكيد الخروج)</button>`
+                ? `<button class="btn btn-send">Send Student</button>`
                 : ""
             }
           `;
@@ -211,12 +264,26 @@
           rosterGrid.appendChild(box);
         });
 
-        if (reqCount > previousRequestedCount) {
-          playChime();
-        }
+        if (reqCount > previousRequestedCount) playChime();
         previousRequestedCount = reqCount;
-        alertCounter.textContent = reqCount > 0 ? `يوجد (${reqCount}) طلب استدعاء بانتظار الإرسال` : "لا توجد طلبات معلقة حالياً";
+        alertCounter.textContent =
+          reqCount > 0 ? `${reqCount} pickup request(s) pending` : "No pending pickup requests";
       });
+    }
+
+    loginBtn.addEventListener("click", () => {
+      if (sharedPassInput.value !== SHARED_PASSWORD) {
+        return alert("Invalid shared password.");
+      }
+      const selectedClass = classSelect.value;
+      switchClassSelect.value = selectedClass;
+      loginCard.style.display = "none";
+      classroomSection.style.display = "block";
+      watchClass(selectedClass);
+    });
+
+    switchClassSelect.addEventListener("change", () => {
+      watchClass(switchClassSelect.value);
     });
 
     logoutBtn.addEventListener("click", () => {
