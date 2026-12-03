@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة ولي الأمر - استدعاء وانصراف الطلاب</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>EduExit - Safe Student Dismissal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f4f7fb;
       --card: #ffffff;
       --primary: #0f4c81;
       --primary-dark: #093357;
-      --accent: #0ea5e9;
+      --accent: #0284c7;
       --success: #059669;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --shadow: 0 12px 30px rgba(15, 76, 129, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
     .topbar {
@@ -32,23 +32,27 @@
       gap: 12px;
       box-shadow: 0 4px 18px rgba(9, 51, 87, 0.18);
     }
-    .brand { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.3px; }
     .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .nav-links a {
+    .nav-links button, .nav-links a {
       color: #e2e8f0;
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: 10px;
-      background: rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      cursor: pointer;
       transition: 0.2s;
     }
-    .nav-links a:hover, .nav-links a.active { background: #fff; color: var(--primary-dark); }
+    .nav-links button:hover, .nav-links button.active, .nav-links a:hover {
+      background: #fff;
+      color: var(--primary-dark);
+    }
 
-    .container { max-width: 880px; margin: 32px auto; padding: 0 16px 48px; }
-
-    .hero-card {
+    .container { max-width: 920px; margin: 36px auto; padding: 0 16px 48px; }
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -56,38 +60,60 @@
       box-shadow: var(--shadow);
       margin-bottom: 24px;
     }
-    .hero-card h1 { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; }
-    .hero-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .card h1, .card h2 { color: var(--primary-dark); font-weight: 800; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; }
 
-    .search-box { display: flex; gap: 12px; flex-wrap: wrap; }
-    .search-box input {
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .role-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .role-btn:hover {
+      border-color: var(--accent);
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+    .role-title { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .role-desc { font-size: 0.88rem; color: var(--muted); }
+
+    .search-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    input {
       flex: 1;
       min-width: 220px;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border: 2px solid var(--border);
-      border-radius: 14px;
-      font-size: 1rem;
+      border-radius: 12px;
+      font-size: 0.98rem;
       font-weight: 600;
       outline: none;
-      transition: 0.2s;
     }
-    .search-box input:focus { border-color: var(--accent); }
+    input:focus { border-color: var(--accent); }
 
     .btn {
       border: none;
-      border-radius: 14px;
-      padding: 14px 22px;
+      border-radius: 12px;
+      padding: 13px 20px;
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-call { background: var(--success); color: #fff; width: 100%; }
+    .btn-call:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
 
     .parent-banner {
       background: #eff6ff;
@@ -100,7 +126,11 @@
       display: none;
     }
 
-    .students-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
     .student-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -112,30 +142,25 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .student-name { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-    .student-meta { font-size: 0.88rem; color: var(--muted); }
+    .student-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .student-meta { font-size: 0.9rem; color: var(--muted); }
 
     .badge {
       display: inline-block;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
     .st-idle { background: #f1f5f9; color: #475569; }
     .st-requested { background: #fef3c7; color: #b45309; }
     .st-sent { background: #d1fae5; color: #047857; }
-
-    .btn-call { background: var(--success); color: #fff; width: 100%; }
-    .btn-call:hover { filter: brightness(0.95); }
-    .btn-call:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
-
     .empty-msg {
-      text-align: center;
-      padding: 28px;
       background: var(--card);
-      border-radius: 16px;
       border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 26px;
+      text-align: center;
       color: var(--muted);
       font-weight: 600;
     }
@@ -143,26 +168,48 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">🛡️ نظام الانصراف الآمن</div>
+    <div class="brand">EduExit</div>
     <nav class="nav-links">
-      <a href="index.html" class="active">ولي الأمر</a>
-      <a href="teacher.html">المعلمة</a>
-      <a href="admin.html">الأدمن</a>
+      <button id="navRoleBtn" class="active">Roles</button>
+      <button id="navParentBtn">Parent</button>
+      <a href="teacher.html">Teacher</a>
+      <a href="admin.html">Admin</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="hero-card">
-      <h1>استدعاء الأبناء عند الوصول</h1>
-      <p>أدخل رقم الهوية الوطنية أو الإقامة لعرض الأبناء المرتبطين بك وإرسال طلب استدعاء مباشر إلى المعلمة.</p>
-      <div class="search-box">
-        <input type="text" id="parentIdInput" placeholder="أدخل رقم الهوية (مثال: 1011223344)" autocomplete="off" />
-        <button class="btn btn-primary" id="searchBtn">عرض الأبناء</button>
+    <section class="card" id="roleSelectorSection">
+      <h1>Welcome to EduExit</h1>
+      <p class="subtitle">Select your role to continue to the dismissal portal.</p>
+      <div class="role-grid">
+        <button class="role-btn" id="chooseAdminBtn">
+          <span class="role-title">Admin</span>
+          <span class="role-desc">Upload Excel data, manage students by class, and reset daily status.</span>
+        </button>
+        <button class="role-btn" id="chooseTeacherBtn">
+          <span class="role-title">Teacher</span>
+          <span class="role-desc">Open your class roster (KG to Grade 9) and confirm student release.</span>
+        </button>
+        <button class="role-btn" id="chooseParentBtn">
+          <span class="role-title">Parent</span>
+          <span class="role-desc">Enter your ID number to view linked children and request pickup.</span>
+        </button>
       </div>
     </section>
 
-    <div id="parentBanner" class="parent-banner"></div>
-    <div id="studentsContainer" class="students-grid"></div>
+    <section id="parentPortalSection" style="display:none;">
+      <div class="card">
+        <h2>Parent Pickup Portal</h2>
+        <p class="subtitle">Enter your ID number to view your linked students and send a pickup request.</p>
+        <div class="search-row">
+          <input type="text" id="parentIdInput" placeholder="Enter Parent ID (e.g., 1011223344)" autocomplete="off" />
+          <button class="btn btn-primary" id="searchParentBtn">Find Students</button>
+        </div>
+      </div>
+
+      <div id="parentBanner" class="parent-banner"></div>
+      <div id="studentsContainer" class="students-grid"></div>
+    </section>
   </main>
 
   <script type="module">
@@ -171,17 +218,46 @@
       collection, query, where, onSnapshot, doc, updateDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    const roleSelectorSection = document.getElementById("roleSelectorSection");
+    const parentPortalSection = document.getElementById("parentPortalSection");
+    const navRoleBtn = document.getElementById("navRoleBtn");
+    const navParentBtn = document.getElementById("navParentBtn");
+
+    const chooseAdminBtn = document.getElementById("chooseAdminBtn");
+    const chooseTeacherBtn = document.getElementById("chooseTeacherBtn");
+    const chooseParentBtn = document.getElementById("chooseParentBtn");
+
     const parentIdInput = document.getElementById("parentIdInput");
-    const searchBtn = document.getElementById("searchBtn");
-    const studentsContainer = document.getElementById("studentsContainer");
+    const searchParentBtn = document.getElementById("searchParentBtn");
     const parentBanner = document.getElementById("parentBanner");
+    const studentsContainer = document.getElementById("studentsContainer");
 
     let unsubscribe = null;
 
+    function showRolesView() {
+      roleSelectorSection.style.display = "block";
+      parentPortalSection.style.display = "none";
+      navRoleBtn.classList.add("active");
+      navParentBtn.classList.remove("active");
+    }
+
+    function showParentView() {
+      roleSelectorSection.style.display = "none";
+      parentPortalSection.style.display = "block";
+      navParentBtn.classList.add("active");
+      navRoleBtn.classList.remove("active");
+    }
+
+    navRoleBtn.addEventListener("click", showRolesView);
+    navParentBtn.addEventListener("click", showParentView);
+    chooseParentBtn.addEventListener("click", showParentView);
+    chooseTeacherBtn.addEventListener("click", () => { window.location.href = "teacher.html"; });
+    chooseAdminBtn.addEventListener("click", () => { window.location.href = "admin.html"; });
+
     function statusBadge(status) {
-      if (status === "requested") return `<span class="badge st-requested">⏳ بانتظار إرسال المعلمة</span>`;
-      if (status === "sent") return `<span class="badge st-sent">✅ تم إرسال الطالب للخروج</span>`;
-      return `<span class="badge st-idle">جاهز للاستدعاء</span>`;
+      if (status === "requested") return `<span class="badge st-requested">Waiting for Teacher</span>`;
+      if (status === "sent") return `<span class="badge st-sent">Sent for Pickup</span>`;
+      return `<span class="badge st-idle">In Class</span>`;
     }
 
     function listenToParentStudents(parentId) {
@@ -193,13 +269,13 @@
 
         if (snapshot.empty) {
           parentBanner.style.display = "none";
-          studentsContainer.innerHTML = `<div class="empty-msg">لا توجد بيانات طلاب مرتبطة برقم الهوية المدخل.</div>`;
+          studentsContainer.innerHTML = `<div class="empty-msg">No students found for this Parent ID.</div>`;
           return;
         }
 
-        const firstDoc = snapshot.docs[0].data();
+        const firstStudent = snapshot.docs[0].data();
         parentBanner.style.display = "block";
-        parentBanner.textContent = `ولي الأمر: ${firstDoc.parent_name || "غير مسجل"} — عدد الأبناء: ${snapshot.size}`;
+        parentBanner.textContent = `Parent: ${firstStudent.parent_name \vert{}\vert{} "N/A"} \vert{} Children: ${snapshot.size}`;
 
         snapshot.forEach((docSnap) => {
           const s = docSnap.data();
@@ -216,10 +292,10 @@
                 <span style="font-size:0.8rem; color:#64748b;">#${s.student_id || ""}</span>
               </div>
               <div class="student-name">${s.student_name}</div>
-              <div class="student-meta">الصف: <strong>${s.grade_class || "-"}</strong></div>
+              <div class="student-meta">Class: <strong>${s.class_name || "-"}</strong></div>
             </div>
-            <button class="btn btn-call" data-id="${docSnap.id}" ${isRequested || isSent ? "disabled" : ""}>
-              ${isRequested ? "تم إرسال الطلب للمعلمة..." : isSent ? "تم إرسال الطالب" : "استدعاء الطالب"}
+            <button class="btn btn-call" ${isRequested || isSent ? "disabled" : ""}>
+              ${isRequested ? "Request Sent..." : isSent ? "Student Sent" : "Request Student"}
             </button>
           `;
 
@@ -237,14 +313,14 @@
       });
     }
 
-    searchBtn.addEventListener("click", () => {
+    searchParentBtn.addEventListener("click", () => {
       const pid = parentIdInput.value.trim();
-      if (!pid) return alert("يرجى إدخال رقم الهوية أولاً.");
+      if (!pid) return alert("Please enter a Parent ID.");
       listenToParentStudents(pid);
     });
 
     parentIdInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") searchBtn.click();
+      if (e.key === "Enter") searchParentBtn.click();
     });
   </script>
 </body>
