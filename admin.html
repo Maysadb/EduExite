@@ -1,1 +1,214 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الأدمن - إدارة البيانات والانصراف</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb; --card: #ffffff; --primary: #0f4c81; --primary-dark: #093357;
+      --danger: #dc2626; --success: #059669; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --shadow: 0 12px 30px rgba(15, 76, 129, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 16px 24px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 800; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #e2e8f0; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 10px; background: rgba(255,255,255,0.12);
+    }
+    .nav-links a.active { background: #fff; color: var(--primary-dark); }
+
+    .container { max-width: 1040px; margin: 32px auto; padding: 0 16px 48px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 22px;
+    }
+    .card h2 { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    input {
+      width: 100%; padding: 11px 13px; border: 2px solid var(--border);
+      border-radius: 12px; font-size: 0.92rem; font-weight: 600; outline: none;
+    }
+    input:focus { border-color: var(--primary); }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 18px;
+      font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: #f8fafc; font-weight: 800; color: var(--primary-dark); }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">⚙️ لوحة تحكم الأدمن - بيانات الطلاب وأولياء الأمور</div>
+    <nav class="nav-links">
+      <a href="index.html">ولي الأمر</a>
+      <a href="teacher.html">المعلمة</a>
+      <a href="admin.html" class="active">الأدمن</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. رفع بيانات الطلاب وأولياء الأمور من ملف Excel</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">
+        الأعمدة المطلوبة: <code>parent_id</code>, <code>parent_name</code>, <code>student_id</code>, <code>student_name</code>, <code>grade_class</code>, <code>teacher_emp_id</code>
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="max-width:340px;" />
+        <button class="btn btn-success" id="uploadExcelBtn">استيراد البيانات إلى قاعدة البيانات</button>
+        <button class="btn btn-danger" id="resetAllBtn">تصفير حالات اليوم للجميع</button>
+      </div>
+      <div id="uploadStatus" style="margin-top:10px; font-weight:700; color:var(--primary);"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. إضافة طالب يدوياً</h2>
+      <div class="form-grid">
+        <input type="text" id="mParentId" placeholder="رقم هوية ولي الأمر" />
+        <input type="text" id="mParentName" placeholder="اسم ولي الأمر" />
+        <input type="text" id="mStudentId" placeholder="رقم الطالب" />
+        <input type="text" id="mStudentName" placeholder="اسم الطالب" />
+        <input type="text" id="mGradeClass" placeholder="الصف والشعبة" />
+        <input type="text" id="mTeacherId" placeholder="الرقم الوظيفي للمعلمة" />
+      </div>
+      <button class="btn btn-primary" id="addManualBtn" style="margin-top:14px;">إضافة الطالب</button>
+    </section>
+
+    <section class="card">
+      <h2>3. سجل الطلاب وحالة الانصراف المباشرة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>الصف</th>
+              <th>هوية ولي الأمر</th>
+              <th>رقم المعلمة</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import {
+      collection, addDoc, onSnapshot, writeBatch, doc, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const excelFileInput = document.getElementById("excelFileInput");
+    const uploadExcelBtn = document.getElementById("uploadExcelBtn");
+    const uploadStatus = document.getElementById("uploadStatus");
+    const addManualBtn = document.getElementById("addManualBtn");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+    const adminTableBody = document.getElementById("adminTableBody");
+
+    const studentsCol = collection(db, "students");
+
+    uploadExcelBtn.addEventListener("click", async () => {
+      const file = excelFileInput.files[0];
+      if (!file) return alert("يرجى اختيار ملف Excel أولاً.");
+
+      uploadStatus.textContent = "جاري قراءة الملف ورفع البيانات...";
+      const data = await file.arrayBuffer();
+      const workbook = XLSX.read(data);
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+      if (!rows.length) {
+        uploadStatus.textContent = "الملف فارغ أو لا يحتوي على صفوف.";
+        return;
+      }
+
+      const batch = writeBatch(db);
+      let count = 0;
+
+      rows.forEach((row) => {
+        const ref = doc(studentsCol);
+        batch.set(ref, {
+          parent_id: String(row.parent_id || "").trim(),
+          parent_name: String(row.parent_name || "").trim(),
+          student_id: String(row.student_id || "").trim(),
+          student_name: String(row.student_name || "").trim(),
+          grade_class: String(row.grade_class || "").trim(),
+          teacher_emp_id: String(row.teacher_emp_id || "").trim(),
+          status: "idle"
+        });
+        count++;
+      });
+
+      await batch.commit();
+      uploadStatus.textContent = `تم رفع (${count}) سجل بنجاح إلى قاعدة البيانات.`;
+      excelFileInput.value = "";
+    });
+
+    addManualBtn.addEventListener("click", async () => {
+      const parent_id = document.getElementById("mParentId").value.trim();
+      const parent_name = document.getElementById("mParentName").value.trim();
+      const student_id = document.getElementById("mStudentId").value.trim();
+      const student_name = document.getElementById("mStudentName").value.trim();
+      const grade_class = document.getElementById("mGradeClass").value.trim();
+      const teacher_emp_id = document.getElementById("mTeacherId").value.trim();
+
+      if (!parent_id || !student_name || !teacher_emp_id) {
+        return alert("يرجى تعبئة هوية ولي الأمر، اسم الطالب، والرقم الوظيفي للمعلمة.");
+      }
+
+      await addDoc(studentsCol, {
+        parent_id, parent_name, student_id, student_name, grade_class, teacher_emp_id,
+        status: "idle"
+      });
+
+      ["mParentId", "mParentName", "mStudentId", "mStudentName", "mGradeClass", "mTeacherId"]
+        .forEach((id) => (document.getElementById(id).value = ""));
+    });
+
+    resetAllBtn.addEventListener("click", async () => {
+      if (!confirm("هل تريد تصفير حالات جميع الطلاب إلى (جاهز) لبداية يوم جديد؟")) return;
+      const snap = await getDocs(studentsCol);
+      const batch = writeBatch(db);
+      snap.forEach((d) => batch.update(d.ref, { status: "idle" }));
+      await batch.commit();
+    });
+
+    onSnapshot(studentsCol, (snapshot) => {
+      adminTableBody.innerHTML = "";
+      snapshot.forEach((docSnap) => {
+        const s = docSnap.data();
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${s.student_name || "-"}</strong></td>
+          <td>${s.grade_class || "-"}</td>
+          <td>${s.parent_id || "-"}</td>
+          <td>${s.teacher_emp_id || "-"}</td>
+          <td>${s.status === "requested" ? "⏳ بانتظار الإرسال" : s.status === "sent" ? "✅ تم الإرسال" : "جاهز"}</td>
+        `;
+        adminTableBody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>
